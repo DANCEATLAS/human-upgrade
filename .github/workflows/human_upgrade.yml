@@ -1,0 +1,65 @@
+name: human-upgrade
+# Reads full transcripts of a podcast once a day with a free model and saves ENCRYPTED results under data/.
+# No transcript is stored. A change to the code starts one short test run by itself.
+on:
+  schedule:
+    - cron: "30 20 * * *"
+  workflow_dispatch:
+    inputs:
+      max_episodes:
+        description: "episodes to read this run"
+        default: "24"
+      max_calls:
+        description: "ceiling on model calls this run"
+        default: "220"
+      only:
+        description: "episode numbers, comma-separated (optional)"
+        default: ""
+  push:
+    paths:
+      - "extract.py"
+      - ".github/workflows/human_upgrade.yml"
+permissions:
+  contents: write
+  actions: write
+concurrency:
+  group: human-upgrade
+  cancel-in-progress: false
+jobs:
+  read:
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: read and extract
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          HU_MAX_EPISODES: ${{ github.event.inputs.max_episodes || '' }}
+          HU_MAX_CALLS: ${{ github.event.inputs.max_calls || '' }}
+          HU_ONLY: ${{ github.event_name == 'push' && '1463,1464' || github.event.inputs.only || '' }}
+        run: python extract.py
+      - name: save results
+        if: always()
+        run: |
+          git config user.name "human-upgrade-bot"
+          git config user.email "actions@users.noreply.github.com"
+          for f in state.json modalities.json data; do
+            if [ -e "$f" ]; then git add "$f"; fi
+          done
+          if git diff --cached --quiet; then echo "nothing new"; exit 0; fi
+          git commit -q -m "read: $(date -u +%F)"
+          pushed=0
+          for attempt in 1 2 3; do
+            if git pull --rebase -q origin "${GITHUB_REF_NAME}" && git push -q; then pushed=1; break; fi
+            git rebase --abort 2>/dev/null || true
+            sleep 20
+          done
+          [ "$pushed" = "1" ]
+      - name: keep the daily schedule switched on
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api -X PUT "repos/${{ github.repository }}/actions/workflows/human_upgrade.yml/enable" >/dev/null 2>&1 || true
