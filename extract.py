@@ -1,0 +1,913 @@
+#!/usr/bin/env python3
+"""Human Upgrade reader.
+
+Reads full transcripts of Dave Asprey's podcast "The Human Upgrade" and takes out
+every MODALITY said in them: each single thing a person takes, does, uses, applies,
+measures or avoids, as one data point of its own, with who said it (Dave does /
+Dave did / Dave says / guest does / guest says), the protocol when it was said
+(dose, frequency, timing, duration) and the bigger rule it is an example of.
+
+Runs inside GitHub Actions on the Gemini free tier (flash-lite models only).
+Nothing readable is published: a transcript is never stored, and each episode's
+result is written encrypted with the public key below. Only the owner's assistant
+holds the private key. modalities.json holds generic names only ("cold plunge").
+
+Standard library only, plus the `openssl` command that every runner has.
+"""
+import difflib
+import html
+import io
+import json
+import os
+import re
+import subprocess
+import sys
+import tempfile
+import time
+import urllib.error
+import urllib.request
+import zipfile
+from datetime import datetime, timezone
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent
+DATA = HERE / "data"
+STATE_FILE = HERE / "state.json"
+INDEX_FILE = HERE / "episodes.json"
+NAMES_FILE = HERE / "modalities.json"
+
+PUBLIC_KEY_PEM = """-----BEGIN PUBLIC KEY-----
+MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAohRjYAzhRif+z1Gaaqam
++0FSGgl8l8gxFaGS7bgLabpVyckm8Ksp2kiMFOqsWjIqo+r220rswbIS/oMNXpvs
+6jOX1UCNv/02K+ZCC/fgmQSzg1T2+hBaRBaUhfWKnsj7rmWmjeNhVtbm6glOtIaP
+rX1bsYSHIPGeAGel1foGR16KwviFBmT85KmhmpIPeBY2NJ+M2tfUsVHPp2gHBHqm
+u2IFOarEDZp2eGwstQ8n6ocv1ylycs8zcaWYIkora45Mq8CCfF5yQKihkH1lkkMl
+8TR7/icoMRRuYBBZBUO4XzXw/sCdbPebAxU6KF/IlZTov2euOOFdghhPWS2xE3yO
+EQIDAQAB
+-----END PUBLIC KEY-----"""
+
+SITE = "https://daveasprey.com"
+SITEMAPS = ["/post-sitemap.xml", "/post-sitemap2.xml", "/post-sitemap3.xml"]
+API = "https://generativelanguage.googleapis.com/v1beta"
+UA = "Mozilla/5.0 (X11; Linux x86_64) personal-notes/1.0"
+
+MAX_EPISODES = int(os.environ.get("HU_MAX_EPISODES") or 24)
+MAX_CALLS = int(os.environ.get("HU_MAX_CALLS") or 220)
+ONLY = [s.strip() for s in (os.environ.get("HU_ONLY") or "").split(",") if re.fullmatch(r"[0-9a-z-]{1,12}", s.strip())]
+CHUNK_CHARS = 11000
+OVERLAP_CHARS = 700
+PAUSE_SECONDS = float(os.environ.get("HU_PAUSE") or 5)
+SCHEMA = 2
+
+AREAS = [
+    "supplement", "food_drink", "fitness", "teeth_mouth", "skin", "hair", "eyes_vision",
+    "sleep", "light", "breath_mind", "brain", "detox", "cell_renewal", "posture_joints",
+    "hormones", "environment", "measurement", "spirit_community", "other",
+]
+GOALS = [
+    "vision", "hair", "skin", "energy", "posture", "strength", "cell_renewal", "mitochondria",
+    "knees", "lower_back", "brain", "brain_aging", "sleep", "detox", "light", "spirit",
+    "community", "longevity", "other",
+]
+FOCUS_WORDS = [
+    "sleep", "brain", "detox", "toxin", "metal", "plastic", "liver", "light",
+    "mitochondria", "energy", "vision", "eye", "hair", "skin", "posture",
+    "strength", "muscle", "knee", "back", "joint", "spirit", "community",
+]
+WHO_RANK = {"dave_does": 0, "dave_did": 1, "dave_says": 2, "guest_does": 3, "guest_says": 4}
+
+PROMPT = """You are reading ONE PART of a transcript of Dave Asprey's podcast "The Human Upgrade".
+The owner is building a complete map of every MODALITY in the show: every single thing a person
+takes, does, uses, applies, measures or avoids for body, mind or a long life.
+Above all he wants to know what DAVE ASPREY HIMSELF DOES.
+
+Every line starts with who speaks: DAVE is Dave Asprey, the host. GUEST is the guest (the name, when known,
+is in brackets). OTHER is an advertisement or an announcer: ignore those lines.
+
+WHAT TO RETURN
+Every modality in this part that a person does or can do: supplements and foods; exercise and movement;
+care of teeth and mouth, of skin, of hair, of eyes; sleep; light; breathing, meditation and practices of
+the mind; detox; cell renewal and longevity treatments; devices, wearables and tests; things in the home
+(air, water, light, bed); things to stop or avoid.
+ONE ITEM PER MODALITY. A sentence that names three supplements gives three items. One modality used in
+two different ways (morning and night, two doses, two purposes) gives two items.
+The small things said in passing ("what I do is...", "I always...", "I take...", "every morning I...",
+"by the way...") are the MOST important items, even when they have nothing to do with the subject of the
+episode. Do not skip one because it sounds minor.
+SUPPLEMENTS: Dave is often vague about what he takes. Return a supplement item EVERY time one is named or
+plainly alluded to, even with no dose, even in half a sentence ("I take that too", "it is in my stack",
+"I have been on it for years"). The owner cross-references every mention across all episodes.
+
+WHAT NOT TO RETURN AS AN ITEM
+Opinions, ideas, statistics, study results with no action, explanations of how something works, stories
+with no action, product specifications, advertising, discount codes, business or money advice, books and
+events. A big idea belongs in "principles" (below), never in "items".
+A pure advertisement is not an item. But when a speaker says that he himself uses his own product or a
+sponsor's product, that is an item, with the right "tie" (below).
+
+FOR EACH ITEM
+- "modality": the generic name of the ONE thing, English, lower case, singular, 1 to 4 words, no brand:
+  "chlorella", "red light therapy", "cold plunge", "tongue scraping", "zone 2 cardio".
+- "area": what kind of thing it is, one of: %(areas)s.
+- "tool": "none" (done with the body alone), "product" (bought and used up: a supplement, a food, a cream),
+  "device" (a machine, wearable or gadget), "clinic" (done by a professional, a clinic or a lab).
+- "kind": "habit" (repeated in daily life), "treatment" (a session, a course or a procedure) or
+  "one_time" (done once: a test, a change in the home).
+- "direction": "do" or "avoid".
+- "who": "dave_does" (a DAVE line says he himself does or uses it now), "dave_did" (DAVE says he used to
+  and stopped, or tried it once), "dave_says" (DAVE recommends or explains it without saying he does it),
+  "guest_does" (the GUEST says he himself does it) or "guest_says" (the GUEST recommends it).
+  When DAVE and the GUEST both say it, use the Dave value.
+- "dave_reaction": for a guest item only, what DAVE says back: "agrees", "does_it_too", "doubts",
+  "disagrees" or "none". For a Dave item: "".
+- "speaker": the name of the person who says it.
+- "dose", "frequency", "timing", "duration": each as said in the text, short ("15 g", "daily",
+  "morning, empty stomach", "20 minutes"). Not said: "".
+- "product": the brand or product named, or "".
+- "form": for a supplement or a food, the form or type when said ("glycinate", "liposomal", "grass-fed"); else "".
+- "payment": how it is paid for: "none" (free), "one_time" (bought once and kept: a device or a tool),
+  "recurring" (used up and bought again, or a subscription) or "per_session" (paid at each visit).
+- "price": the price as said in the text ("$2,500"), or "".
+- "tie": "own" when it is a product or company of the speaker himself (for Dave: Danger Coffee, Upgrade Labs,
+  40 Years of Zen, TrueDark, and anything he calls his own), "sponsor" when it is presented as a sponsor
+  or with a discount code, otherwise "none".
+- "action_en": ONE plain imperative sentence that a person who is not an expert understands.
+- "action_he": the same sentence in simple everyday Hebrew.
+- "benefit_en": the benefit claimed, in a few words, or "".
+- "goals": what it is for, at most 4 of: %(goals)s.
+- "principle_en": when the speaker presents this as one example of a bigger rule he lives by, that rule
+  in at most 12 words. Otherwise "".
+- "cost": "free", "low", "product", "device" or "clinic".
+- "minutes": minutes a day it takes if that was said or is obvious, else null.
+- "where": "anywhere" (no special place), "home" (needs things kept at home), "outdoors" or "clinic".
+- "space": what a traveller must carry or keep for it: "none", "small" (fits in a bag) or "large" (needs room).
+- "effect": when the benefit shows, if said or obvious: "immediate" (the same day), "weeks" or "long_term"; else "".
+- "anchor": the moment of the day it attaches to most naturally: "brushing_teeth", "meditation", "morning",
+  "walk", "sleep", "meal", "workout", "shower" or "none".
+- "caution": true when it involves a prescription drug, a hormone, a peptide, nicotine, extreme fasting,
+  stopping a treatment or treating a serious illness; else false.
+- "ts": the nearest time stamp in the text, like "00:12:34", or "".
+
+PRINCIPLES
+Besides the items, give at most 3 big ideas of this part: a rule of life or a way of thinking that the
+speaker states or plainly lives by, of which single habits are only examples. For each:
+{"who": "dave" or "guest", "principle_en": "<one sentence>", "examples": ["<modality names from this part>"]}.
+None in this part: an empty list.
+
+Only what this text says. Invent nothing. Write in your own words; never copy sentences.
+Answer with JSON only: {"items": [ ... ], "principles": [ ... ]}
+
+EPISODE: %(title)s
+PART %(part)d OF %(parts)d:
+%(text)s
+"""
+
+CANON_PROMPT = """These names of health modalities were found in one podcast episode:
+%(found)s
+
+These canonical names are already in use:
+%(known)s
+
+For each found name give the canonical name that means the same thing, copied exactly from the list in use.
+When no name in use means the same thing, give a new canonical name: generic, English, lower case, singular,
+1 to 4 words, no brand. Forms of one thing share a name (magnesium glycinate and magnesium threonate are both
+"magnesium"). Different things stay different (red light therapy and infrared sauna are two names).
+Answer with JSON only: {"map": {"<found name>": "<canonical name>"}}
+"""
+
+
+class TooLong(RuntimeError):
+    """The answer was cut at the output limit: ask again with half the text."""
+
+
+class QuotaOver(RuntimeError):
+    """Every free model is over its quota for now: stop the run, nothing failed."""
+
+
+class Budget(RuntimeError):
+    """The run's own ceiling on calls was reached."""
+
+
+def log(*a):
+    print(*a, flush=True)
+
+
+def http_get(url, timeout=60):
+    req = urllib.request.Request(url, headers={"User-Agent": UA})
+    with urllib.request.urlopen(req, timeout=timeout) as r:
+        return r.read()
+
+
+def read_json(path, default):
+    try:
+        return json.loads(path.read_text())
+    except Exception:  # noqa: BLE001
+        return default
+
+
+def load_state():
+    state = read_json(STATE_FILE, {})
+    for k in ("done", "no_transcript", "failed"):
+        state.setdefault(k, {})
+    state.setdefault("runs", [])
+    return state
+
+
+def save_state(state):
+    STATE_FILE.write_text(json.dumps(state, indent=1, sort_keys=True) + "\n")
+
+
+# ---------------------------------------------------------------- the site
+
+def sitemap_pages(errors):
+    """Numbered episode pages from the site's sitemaps: {number: url}."""
+    pages = {}
+    for sm in SITEMAPS:
+        try:
+            xml = http_get(SITE + sm).decode("utf-8", "replace")
+        except Exception as e:  # noqa: BLE001
+            errors.append("sitemap %s: %s %s" % (sm, type(e).__name__, getattr(e, "code", "")))
+            continue
+        for m in re.finditer(r"<loc>(https://daveasprey\.com/(\d{2,4})-[^<]+)</loc>", xml):
+            n = int(m.group(2))
+            if n < 2000:
+                pages.setdefault(n, m.group(1))
+        time.sleep(1)
+    return pages
+
+
+def meta(page, url):
+    t = re.search(r'<meta property="og:title" content="([^"]+)"', page)
+    d = re.search(r'<meta property="article:published_time" content="([^"]+)"', page)
+    return (html.unescape(t.group(1)) if t else url), (d.group(1)[:10] if d else "")
+
+
+def probe(page, url):
+    """What one page offers: title, date, the kind of transcript (docx / html / inline / '') and its address."""
+    title, date = meta(page, url)
+    m = re.search(r'href="(https?://[^"]+\.docx)"', page, flags=re.I)
+    if m:
+        return title, date, "docx", m.group(1)
+    m = re.search(r'href="(https?://[^"]+transcript[^"]*\.html?)"', page, flags=re.I)
+    if m:
+        return title, date, "html", m.group(1)
+    if enough(speech(to_text(page), False)):
+        return title, date, "inline", ""
+    return title, date, "", ""
+
+
+def all_episodes(errors):
+    """{id: {url, title, date, src, link}}: the index that ships with the code, plus pages new on the site."""
+    eps = {}
+    for k, v in (read_json(INDEX_FILE, {}).get("episodes") or {}).items():
+        if isinstance(v, dict) and v.get("url"):
+            eps[str(k)] = dict(v)
+    known = {v["url"] for v in eps.values()}
+    for n, url in sitemap_pages(errors).items():
+        if url not in known and str(n) not in eps:
+            eps[str(n)] = {"url": url}
+    return eps
+
+
+def choose(eps, state):
+    if ONLY:
+        return [x for x in ONLY if x in eps]
+    skip = set(state["done"]) | set(state["no_transcript"])
+    # a page the index found no transcript on is not an episode we can read
+    left = [k for k, v in eps.items() if k not in skip and v.get("src", "?") != ""]
+    # an episode that failed three times waits for a person to look
+    left = [k for k in left if state["failed"].get(k, 0) < 3]
+    # the newest first: what Dave says now counts more than what he said years ago; unknown dates are new pages
+    left.sort(key=lambda k: (eps[k].get("date") or "9999", k), reverse=True)
+    head = left[:40]
+    focus = [k for k in head if any(w in eps[k]["url"].lower() for w in FOCUS_WORDS)]
+    rest = [k for k in left if k not in focus]
+    return (focus + rest)[:MAX_EPISODES]
+
+
+def read_episode(ep):
+    """Fills title, date and the kind of transcript when the index did not have them; returns the paragraphs or None."""
+    page = None
+    if "src" not in ep:
+        page = http_get(ep["url"]).decode("utf-8", "replace")
+        ep["title"], ep["date"], ep["src"], ep["link"] = probe(page, ep["url"])
+        time.sleep(2)
+    if ep["src"] == "docx":
+        return docx_paras(http_get(ep["link"], timeout=120))
+    if ep["src"] == "html":
+        return speech(to_text(http_get(ep["link"], timeout=120).decode("utf-8", "replace")), True)
+    if ep["src"] == "inline":
+        if page is None:
+            page = http_get(ep["url"]).decode("utf-8", "replace")
+        return speech(to_text(page), False)
+    return None
+
+
+LABEL = re.compile(r"^((?:Speaker|SPEAKER)(?: ?\d+)?|[A-Z][A-Za-z.'-]+(?: [A-Z][A-Za-z.'-]+){0,3}):\s+")
+
+
+def docx_paras(blob):
+    """[(time stamp, speaker label, words)]; a paragraph with no label continues the last speaker."""
+    x = zipfile.ZipFile(io.BytesIO(blob)).read("word/document.xml").decode("utf-8")
+    raw = []
+    for p in re.findall(r"<w:p[ >].*?</w:p>", x, flags=re.S):
+        t = html.unescape("".join(re.findall(r"<w:t(?: [^>]*)?>([^<]*)</w:t>", p))).strip()
+        if not t:
+            continue
+        stamps = re.findall(r"\[(\d\d:\d\d:\d\d)\]", t)
+        raw.append((stamps[0] if stamps else "", re.sub(r"\[\d\d:\d\d:\d\d\]\s*", "", t).strip()))
+    # a name before a colon is a speaker only when it keeps coming back ("Remember: ..." is not one)
+    seen = {}
+    for _, t in raw:
+        m = LABEL.match(t)
+        if m:
+            seen[m.group(1)] = seen.get(m.group(1), 0) + 1
+    real = {k for k, v in seen.items() if v >= 5 or k.lower().startswith("speaker")}
+    out, cur = [], ""
+    for ts, t in raw:
+        m = LABEL.match(t)
+        if m and m.group(1) in real:
+            cur, t = m.group(1), t[m.end():]
+        if t:
+            out.append((ts, cur, t))
+    return out
+
+TS = re.compile(r"[\[(](\d{1,2}:\d\d(?::\d\d)?)[\])]")
+MARK = re.compile("\x01([^\x02]{1,40})\x02")
+NAME = re.compile(r"^[A-Z][A-Za-z.'\u2019-]*(?: (?:[A-Z][A-Za-z.'\u2019-]*|\d{1,2})){0,3}$")
+
+
+def to_text(htm):
+    """A web page as plain text. A bold name before a colon becomes a speaker mark."""
+    htm = re.sub(r"(?is)<(script|style|noscript|svg|head|nav|footer|form)\b.*?</\1>", " ", htm)
+    htm = re.sub(r"(?is)<(b|strong)\b[^>]*>\s*([^<>:]{1,40}?)\s*(?::\s*</\1>|</\1>\s*:)",
+                 lambda m: "\x01%s\x02" % m.group(2).strip(), htm)
+    htm = re.sub(r"(?i)<(?:br|/p|/div|/h\d|/li|/tr|/section)\b[^>]*>", "\n", htm)
+    return html.unescape(re.sub(r"<[^>]+>", " ", htm)).replace("\xa0", " ")
+
+
+def stamp(s):
+    p = s.split(":")
+    p = ["0"] + p if len(p) == 2 else p
+    return "%02d:%02d:%02d" % (int(p[0]), int(p[1]), int(p[2]))
+
+
+def speech(text, whole):
+    """[(time stamp, speaker label, words)] from text that has speaker marks and time stamps in it.
+    whole: the text is a transcript and nothing else, so every mark in it is a speaker."""
+    lines = [ln.strip() for ln in text.split("\n")]
+    seen = {}
+    for ln in lines:
+        m = LABEL.match(ln)
+        if m:
+            seen[m.group(1)] = seen.get(m.group(1), 0) + 1
+    plain = {k for k, v in seen.items() if v >= 5 or k.lower().startswith("speaker")}
+    if plain:  # "Name: words" at the start of a line, when the name keeps coming back
+        for i, ln in enumerate(lines):
+            m = LABEL.match(ln)
+            if m and m.group(1) in plain:
+                lines[i] = "\x01%s\x02 %s" % (m.group(1), ln[m.end():])
+    text = "\n".join(lines)
+    count = {}
+    for m in MARK.finditer(text):
+        count[m.group(1)] = count.get(m.group(1), 0) + 1
+    main = {k for k, v in count.items() if v >= 5 and NAME.match(k)}
+    if not main:
+        return []
+    marks = [m for m in MARK.finditer(text) if m.group(1) in main]
+    start, last = marks[0].start(), marks[-1]
+    before = TS.search(text[max(0, start - 24):start])  # a time stamp just before the first mark belongs to it
+    if before:
+        start = max(0, start - 24) + before.start()
+    tail = text[last.end():]
+    gap = re.search(r"\n\s*\n\s*\n", tail)
+    body = text[start:last.end() + min(gap.start() if gap else len(tail), 3000)] if not whole else text[start:]
+    out, state = [], {"who": "", "ts": "", "buf": "", "pending": ""}
+
+    def flush():
+        t = re.sub(r"\s+", " ", state["buf"]).strip()
+        if t:
+            out.append((state["ts"], state["who"], t))
+            state["ts"] = ""
+        state["buf"] = ""
+
+    for tok in re.split("(\x01[^\x02]{1,40}\x02|[\\[(]\\d{1,2}:\\d\\d(?::\\d\\d)?[\\])]|\n)", body):
+        if not tok:
+            continue
+        m = MARK.fullmatch(tok)
+        if m:
+            name = m.group(1)
+            if name in main or (NAME.match(name) and (whole or count.get(name, 0) >= 2)):
+                flush()
+                state["who"] = name
+            else:
+                state["buf"] += name + ": "
+        elif TS.fullmatch(tok):
+            if len(state["buf"]) >= 600 and state["buf"].rstrip()[-1:] in ".?!\"\u201d":
+                flush()
+            state["pending"] = stamp(TS.fullmatch(tok).group(1))
+        elif tok == "\n":
+            if len(state["buf"]) >= 400:
+                flush()
+            elif state["buf"]:
+                state["buf"] += " "
+        elif tok.strip():
+            if state["pending"] and (not state["buf"].strip() or not state["ts"]):
+                state["ts"] = state["pending"]
+            state["pending"] = ""
+            state["buf"] += tok
+        elif state["buf"]:
+            state["buf"] += " "
+    flush()
+    return out
+
+
+def enough(paras):
+    """A real transcript: long, many turns, at least two voices."""
+    return (sum(len(b) for _, _, b in paras) >= 8000 and len(paras) >= 20
+            and len({lab for _, lab, _ in paras if lab}) >= 2)
+
+
+
+# ---------------------------------------------------------------- who speaks
+
+HOST_CUES = re.compile(r"i'?m dave asprey|human upgrade|my guest|welcome to the show|thanks for (?:joining|coming on)"
+                       r"|on the show today|upgrade collective|danger coffee|40 years of zen|upgrade labs|truedark", re.I)
+SAYS_DAVE = re.compile(r"\bDave\b(?!\s+Asprey)")
+
+
+def guess_dave(paras):
+    """Without a model: the host asks, names his own companies, and is not the one who says 'Dave'."""
+    st = {}
+    for _, lab, body in paras:
+        if not lab:
+            continue
+        a = st.setdefault(lab, {"chars": 0, "q": 0, "host": 0, "voc": 0})
+        a["chars"] += len(body)
+        a["q"] += body.count("?")
+        a["host"] += len(HOST_CUES.findall(body))
+        a["voc"] += len(SAYS_DAVE.findall(body))
+    big = {k: v for k, v in st.items() if v["chars"] > 2000}
+    if not big:
+        return "", 0.0, sorted(st)
+    score = {k: 2000.0 * v["q"] / v["chars"] + 1.5 * v["host"] - 3.0 * v["voc"] for k, v in big.items()}
+    order = sorted(score, key=score.get, reverse=True)
+    margin = score[order[0]] - (score[order[1]] if len(order) > 1 else -9)
+    return order[0], margin, sorted(st)
+
+
+WHO_PROMPT = """A podcast transcript labels its speakers only as %(labels)s.
+The host is Dave Asprey: he opens and closes the show, introduces and thanks the guest, asks most of the
+questions, and speaks of his own companies and books (Danger Coffee, Upgrade Labs, 40 Years of Zen, TrueDark).
+The guest is named in the title and often calls the host "Dave".
+EPISODE TITLE: %(title)s
+SAMPLES:
+%(sample)s
+
+Which label is Dave Asprey, and who are the others? Answer with JSON only:
+{"dave": "<one label, exactly as written>", "others": {"<label>": "<name, or 'unknown'>"}, "sure": true or false}
+"""
+
+
+def name_speakers(llm, title, paras):
+    """Which label is Dave. The model decides; the counting above is the check and the fallback."""
+    guess, margin, labels = guess_dave(paras)
+    if len(labels) < 2:
+        return ({labels[0]: "DAVE"} if labels else {}), "one speaker"
+    named = [x for x in labels if re.fullmatch(r"(?:dave(?: asprey)?|host)", x.strip().lower())]
+    if named:
+        size = {}
+        for _, lab, body in paras:
+            size[lab] = size.get(lab, 0) + len(body)
+        return {x: ("DAVE" if x in named else "OTHER" if size.get(x, 0) < 600 else "GUEST (%s)" % x[:40])
+                for x in labels}, "named in the transcript"
+    pick = list(paras[:30]) + list(paras[len(paras) // 2:len(paras) // 2 + 10])
+    pick += [p for p in paras[30:] if SAYS_DAVE.search(p[2]) or HOST_CUES.search(p[2])][:14] + list(paras[-8:])
+    sample = "\n".join("%s: %s" % (lab, body[:220]) for _, lab, body in pick if lab)[:8000]
+    dave, others, how = guess, {}, "counting only"
+    try:
+        ans, _ = llm.ask(WHO_PROMPT % {"labels": ", ".join('"%s"' % x for x in labels), "title": title, "sample": sample})
+        if isinstance(ans, dict) and ans.get("dave") in labels:
+            others = ans.get("others") if isinstance(ans.get("others"), dict) else {}
+            if ans["dave"] == guess:
+                dave, how = guess, "model and counting agree"
+            elif margin > 6:
+                dave, how = guess, "UNSURE: model said %s, counting said %s" % (ans["dave"], guess)
+            else:
+                dave, how = ans["dave"], "model (counting was close)"
+    except (QuotaOver, Budget):
+        raise
+    except RuntimeError:
+        pass
+    names, size = {}, {}
+    for _, lab, body in paras:
+        size[lab] = size.get(lab, 0) + len(body)
+    for lab in labels:
+        if lab != dave and size.get(lab, 0) < 600:
+            names[lab] = "OTHER"  # an announcer or an advertisement
+        elif lab == dave:
+            names[lab] = "DAVE"
+        else:
+            n = str(others.get(lab) or "").strip()
+            names[lab] = "GUEST (%s)" % n[:40] if n and n.lower() != "unknown" else "GUEST"
+    return names, how
+
+
+def render(paras, names):
+    return "\n".join("%s%s: %s" % (("[%s] " % ts) if ts else "", names.get(lab, "OTHER"), body) for ts, lab, body in paras)
+
+
+def chunks(text):
+    paras, parts, cur = text.split("\n"), [], ""
+    for p in paras:
+        if cur and len(cur) + len(p) > CHUNK_CHARS:
+            parts.append(cur)
+            cur = cur[-OVERLAP_CHARS:]
+        cur += p + "\n"
+    if cur.strip():
+        parts.append(cur)
+    return parts
+
+
+# ---------------------------------------------------------------- the free model
+
+def parse_json(text):
+    text = re.sub(r"^```(?:json)?\s*|\s*```$", "", text.strip())
+    try:
+        return json.loads(text)
+    except ValueError:
+        a, b = text.find("{"), text.rfind("}")
+        if a < 0 or b <= a:
+            raise
+        return json.loads(text[a:b + 1])
+
+
+class Gemini:
+    """Free tier only: flash-lite models, a hard ceiling on calls, no paid fallback."""
+
+    def __init__(self, key, errors):
+        self.key, self.errors = key, errors
+        self.calls = 0
+        self.dead = set()
+        self.models = self._models()
+
+    def note(self, *a):
+        msg = " ".join(str(x) for x in a).replace(self.key, "***")[:200]
+        log("  " + msg)
+        if len(self.errors) < 40:
+            self.errors.append(msg)
+
+    @staticmethod
+    def _why(e):
+        """The service's own short reason for an error, without anything of ours in it."""
+        try:
+            return str(json.loads(e.read().decode("utf-8", "replace")).get("error", {}).get("message", ""))[:300]
+        except Exception:  # noqa: BLE001
+            return ""
+
+    def _models(self):
+        req = urllib.request.Request("%s/models?pageSize=200" % API, headers={"x-goog-api-key": self.key})
+        try:
+            with urllib.request.urlopen(req, timeout=60) as r:
+                raw = json.loads(r.read())
+        except urllib.error.HTTPError as e:
+            self.note("the list of models answered", e.code, self._why(e)[:120])
+            return []
+        except Exception as e:  # noqa: BLE001
+            self.note("the list of models was not read:", type(e).__name__)
+            return []
+        names = []
+        for m in raw.get("models", []):
+            n = m.get("name", "").split("/")[-1]
+            if "flash-lite" not in n or "generateContent" not in m.get("supportedGenerationMethods", []):
+                continue
+            if any(w in n for w in ("tts", "image", "embedding", "live", "audio")):
+                continue
+            names.append(n)
+
+        def version(n):
+            v = re.search(r"gemini-(\d+)(?:\.(\d+))?", n)
+            return (int(v.group(1)), int(v.group(2) or 0)) if v else (0, 0)
+
+        names.sort(key=lambda n: (version(n), "preview" not in n), reverse=True)
+        return names
+
+    def budget_left(self):
+        return MAX_CALLS - self.calls
+
+    def ask(self, prompt):
+        body = json.dumps({
+            "contents": [{"parts": [{"text": prompt}]}],
+            "generationConfig": {"temperature": 0.1, "maxOutputTokens": 8192,
+                                 "responseMimeType": "application/json"},
+        }).encode()
+        for model in self.models:
+            if model in self.dead:
+                continue
+            for attempt in (1, 2, 3):
+                if self.calls >= MAX_CALLS:
+                    raise Budget("the run's ceiling on calls was reached")
+                self.calls += 1
+                req = urllib.request.Request(
+                    "%s/models/%s:generateContent" % (API, model),
+                    data=body, headers={"Content-Type": "application/json", "x-goog-api-key": self.key})
+                wait = PAUSE_SECONDS
+                try:
+                    with urllib.request.urlopen(req, timeout=180) as r:
+                        ans = json.loads(r.read())
+                    cand = (ans.get("candidates") or [{}])[0]
+                    reason = str(cand.get("finishReason") or "")
+                    parts = (cand.get("content") or {}).get("parts") or []
+                    text = "".join(p.get("text", "") for p in parts if isinstance(p, dict) and not p.get("thought"))
+                    if reason == "MAX_TOKENS":
+                        raise TooLong("the answer was cut at the output limit")
+                    if not text.strip():
+                        self.note(model, "gave no text:", reason or (ans.get("promptFeedback") or {}).get("blockReason") or "empty")
+                        break
+                    return parse_json(text), model
+                except TooLong:
+                    raise
+                except urllib.error.HTTPError as e:
+                    why = self._why(e)
+                    if e.code == 429:
+                        day = "perday" in why.lower().replace(" ", "").replace("_", "")
+                        if attempt == 1 and not day:
+                            d = re.search(r"retry in (\d+)", why)
+                            wait = min(70, (int(d.group(1)) if d else 40) + 3)  # the per-minute limit
+                            continue
+                        self.dead.add(model)
+                        self.note(model, "is over its quota:", why[:110])
+                        break
+                    if e.code >= 500 and attempt < 3:
+                        wait = 20
+                        continue
+                    if e.code in (400, 403, 404):
+                        self.dead.add(model)
+                    self.note(model, "answered", e.code, why[:110])
+                    break
+                except ValueError:
+                    if attempt == 1:
+                        continue
+                    self.note(model, "gave no usable JSON")
+                    break
+                except Exception as e:  # noqa: BLE001
+                    if attempt < 3:
+                        wait = 15
+                        continue
+                    self.note(model, "failed:", type(e).__name__)
+                    break
+                finally:
+                    time.sleep(wait)
+        if all(m in self.dead for m in self.models):
+            raise QuotaOver("every free model is over its quota or refused")
+        raise RuntimeError("no free model gave a usable answer")
+
+
+# ---------------------------------------------------------------- the items
+
+def short(v, n):
+    return re.sub(r"\s+", " ", str(v if v is not None else "")).strip()[:n]
+
+
+def pick(v, allowed, default):
+    return v if v in allowed else default
+
+
+def clean(item):
+    if not isinstance(item, dict):
+        return None
+    a, mod = short(item.get("action_en"), 400), short(item.get("modality"), 60).lower()
+    if len(a) < 8 or len(mod) < 2:
+        return None
+    who = pick(item.get("who"), WHO_RANK, "guest_says")
+    mins = item.get("minutes")
+    goals = item.get("goals") if isinstance(item.get("goals"), list) else []
+    return {
+        "modality": mod,
+        "area": pick(item.get("area"), AREAS, "other"),
+        "tool": pick(item.get("tool"), ("none", "product", "device", "clinic"), ""),
+        "kind": pick(item.get("kind"), ("habit", "treatment", "one_time"), "habit"),
+        "direction": pick(item.get("direction"), ("do", "avoid"), "do"),
+        "who": who,
+        "dave_reaction": short(item.get("dave_reaction"), 20) if who.startswith("guest") else "",
+        "speaker": short(item.get("speaker"), 60),
+        "dose": short(item.get("dose"), 80),
+        "frequency": short(item.get("frequency"), 80),
+        "timing": short(item.get("timing"), 80),
+        "duration": short(item.get("duration"), 80),
+        "product": short(item.get("product"), 80),
+        "form": short(item.get("form"), 60),
+        "payment": pick(item.get("payment"), ("none", "one_time", "recurring", "per_session"), ""),
+        "price": short(item.get("price"), 40),
+        "tie": pick(item.get("tie"), ("own", "sponsor", "none"), "none"),
+        "action_en": a,
+        "action_he": short(item.get("action_he"), 400),
+        "benefit_en": short(item.get("benefit_en"), 200),
+        "goals": [g for g in goals if g in GOALS][:4],
+        "principle_en": short(item.get("principle_en"), 160),
+        "cost": pick(item.get("cost"), ("free", "low", "product", "device", "clinic"), ""),
+        "where": pick(item.get("where"), ("anywhere", "home", "outdoors", "clinic"), ""),
+        "space": pick(item.get("space"), ("none", "small", "large"), ""),
+        "effect": pick(item.get("effect"), ("immediate", "weeks", "long_term"), ""),
+        "anchor": pick(item.get("anchor"), ("brushing_teeth", "meditation", "morning", "walk", "sleep", "meal",
+                                            "workout", "shower", "none"), ""),
+        "minutes": mins if isinstance(mins, (int, float)) and not isinstance(mins, bool) else None,
+        "caution": bool(item.get("caution")),
+        "ts": short(item.get("ts"), 8),
+    }
+
+
+def clean_principle(p):
+    if not isinstance(p, dict):
+        return None
+    s = short(p.get("principle_en"), 300)
+    if len(s) < 12:
+        return None
+    ex = p.get("examples") if isinstance(p.get("examples"), list) else []
+    return {"who": pick(p.get("who"), ("dave", "guest"), "guest"), "principle_en": s,
+            "examples": [short(x, 60).lower() for x in ex][:8]}
+
+
+def norm(s):
+    return re.sub(r"[^a-z0-9 ]", "", s.lower())
+
+
+def detail(it):
+    return sum(1 for k in ("dose", "frequency", "timing", "duration", "product") if it[k])
+
+
+def merge(items):
+    """Overlapping parts repeat items: keep one, the Dave version first, then the one with more protocol."""
+    kept = []
+    for it in items:
+        twin = None
+        for k in kept:
+            r = difflib.SequenceMatcher(None, norm(it["action_en"]), norm(k["action_en"])).ratio()
+            same = it["modality"] == k["modality"] and it["direction"] == k["direction"]
+            if r > 0.82 or (same and r > 0.6 and (it["dose"], it["timing"]) == (k["dose"], k["timing"])):
+                twin = k
+                break
+        if twin is None:
+            kept.append(it)
+        elif (WHO_RANK[it["who"]], -detail(it)) < (WHO_RANK[twin["who"]], -detail(twin)):
+            kept[kept.index(twin)] = it
+    return kept
+
+
+def merge_principles(ps):
+    kept = []
+    for p in ps:
+        if not any(difflib.SequenceMatcher(None, norm(p["principle_en"]), norm(k["principle_en"])).ratio() > 0.75 for k in kept):
+            kept.append(p)
+    return kept
+
+
+def canon(llm, items, names):
+    """One name per modality across all episodes. names: {canonical name: area}, kept in the open."""
+    found = sorted({it["modality"] for it in items})
+    for it in items:
+        it["modality_raw"] = it["modality"]
+    new = [f for f in found if f not in names]
+    if new and names:
+        try:
+            ans, _ = llm.ask(CANON_PROMPT % {"found": json.dumps(new, ensure_ascii=False),
+                                             "known": json.dumps(sorted(names), ensure_ascii=False)})
+            table = ans.get("map") if isinstance(ans, dict) and isinstance(ans.get("map"), dict) else {}
+        except (QuotaOver, Budget):
+            raise
+        except RuntimeError:
+            table = {}
+        for it in items:
+            to = short(table.get(it["modality"]), 60).lower()
+            if to and len(to) >= 2:
+                it["modality"] = to
+    for it in items:
+        names.setdefault(it["modality"], it["area"])
+    return items
+
+
+def extract(llm, title, text, sn):
+    """Every part of one episode. Returns items, principles, the models used, parts that gave nothing, parts."""
+    parts = chunks(text)
+    queue = [(i + 1, p) for i, p in enumerate(parts)]
+    items, principles, used, bad = [], [], set(), 0
+    while queue:
+        i, part = queue.pop(0)
+        try:
+            ans, model = llm.ask(PROMPT % {"areas": ", ".join(AREAS), "goals": ", ".join(GOALS), "title": title,
+                                           "part": i, "parts": len(parts), "text": part})
+        except TooLong:
+            lines = part.split("\n")
+            if len(part) > 3000 and len(lines) > 3:
+                h = len(lines) // 2
+                queue[:0] = [(i, "\n".join(lines[:h]) + "\n"), (i, "\n".join(lines[h:]))]
+            else:
+                bad += 1
+                llm.note(sn, "part", i, "is too long for the model even in halves")
+            continue
+        except (QuotaOver, Budget):
+            raise
+        except RuntimeError as e:
+            bad += 1
+            llm.note(sn, "part", i, "not done:", e)
+            continue
+        used.add(model)
+        if isinstance(ans, dict):
+            got = ans.get("items") if isinstance(ans.get("items"), list) else []
+            big = ans.get("principles") if isinstance(ans.get("principles"), list) else []
+            items += [c for c in (clean(x) for x in got) if c]
+            principles += [c for c in (clean_principle(x) for x in big) if c]
+    return merge(items), merge_principles(principles), used, bad, len(parts)
+
+
+def seal(name, obj):
+    """Encrypt for the owner's assistant: an AES key per file, wrapped with the RSA public key."""
+    DATA.mkdir(exist_ok=True)
+    with tempfile.TemporaryDirectory() as tmp:
+        plain, key, pub = Path(tmp) / "p.json", Path(tmp) / "k.txt", Path(tmp) / "pub.pem"
+        plain.write_text(json.dumps(obj, ensure_ascii=False))
+        pub.write_text(PUBLIC_KEY_PEM.strip() + "\n")
+        key.write_text(subprocess.run(["openssl", "rand", "-hex", "32"], check=True,
+                                      capture_output=True, text=True).stdout.strip())
+        subprocess.run(["openssl", "enc", "-aes-256-cbc", "-pbkdf2", "-salt", "-in", str(plain),
+                        "-out", str(DATA / (name + ".json.enc")), "-pass", "file:" + str(key)], check=True)
+        subprocess.run(["openssl", "pkeyutl", "-encrypt", "-pubin", "-inkey", str(pub),
+                        "-pkeyopt", "rsa_padding_mode:oaep", "-in", str(key),
+                        "-out", str(DATA / (name + ".key.enc"))], check=True)
+
+
+def main():
+    state = load_state()
+    names = read_json(NAMES_FILE, {}).get("names") or {}
+    errors = []
+    run = {"at": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%MZ"), "event": os.environ.get("GITHUB_EVENT_NAME", ""),
+           "episodes": [], "calls": 0, "note": "", "errors": errors}
+    llm = None
+    try:
+        key = (os.environ.get("GEMINI_API_KEY") or "").strip()
+        if not key:
+            run["note"] = "no GEMINI_API_KEY"
+            return
+        eps = all_episodes(errors)
+        if not eps:
+            run["note"] = "no list of episodes: the index is missing and the site's sitemaps were not read"
+            return
+        state["episodes_known"] = len(eps)
+        llm = Gemini(key, errors)
+        if not llm.models:
+            run["note"] = "no free flash-lite model could be used with this key"
+            return
+        run["models"] = llm.models[:6]
+        for sn in choose(eps, state):
+            ep = eps[sn]
+            if llm.budget_left() < 10:
+                run["note"] = "stopped: the ceiling on calls for this run"
+                break
+            try:
+                paras = read_episode(ep)
+            except Exception as e:  # noqa: BLE001
+                state["failed"][sn] = state["failed"].get(sn, 0) + 1
+                llm.note(sn, "page or transcript not read:", type(e).__name__, getattr(e, "code", ""))
+                continue
+            if not paras or sum(len(b) for _, _, b in paras) < 3000:
+                state["no_transcript"][sn] = ep.get("date", "")
+                log(sn, "has no transcript")
+                continue
+            title = ep.get("title") or ep["url"]
+            try:
+                who, how = name_speakers(llm, title, paras)
+                text = render(paras, who)
+                items, principles, used, bad, nparts = extract(llm, title, text, sn)
+                if not bad:
+                    items = canon(llm, items, names)
+            except QuotaOver:
+                run["note"] = "stopped: the free models are over their quota; the rest waits for the next run"
+                break
+            except Budget:
+                run["note"] = "stopped: the ceiling on calls for this run"
+                break
+            if bad:
+                state["failed"][sn] = state["failed"].get(sn, 0) + 1
+                llm.note(sn, "left for another run:", bad, "of", nparts, "parts gave nothing")
+                continue
+            seal("ep_" + sn, {"schema": SCHEMA, "episode": sn, "source": ep.get("src", ""), "date": ep.get("date", ""), "title": title,
+                              "url": ep["url"], "read_at": run["at"], "chars": len(text), "parts": nparts,
+                              "speakers": who, "speakers_how": how, "models": sorted(used),
+                              "items": items, "principles": principles})
+            state["done"][sn] = {"schema": SCHEMA, "date": ep.get("date", ""), "items": len(items), "parts": nparts,
+                                 "dave": sum(1 for x in items if x["who"].startswith("dave")),
+                                 "principles": len(principles), "speakers_how": how, "read_at": run["at"]}
+            state["failed"].pop(sn, None)
+            run["episodes"].append(sn)
+            log(sn, "done:", len(items), "items,", len(principles), "principles,", nparts, "parts")
+            NAMES_FILE.write_text(json.dumps({"names": dict(sorted(names.items()))}, indent=1, ensure_ascii=False) + "\n")
+            save_state(state)
+    finally:
+        run["calls"] = llm.calls if llm else 0
+        state["runs"] = (state.get("runs") or [])[-29:] + [run]
+        save_state(state)
+        log("run:", json.dumps(run))
+
+
+if __name__ == "__main__":
+    sys.exit(main())
