@@ -1,0 +1,15 @@
+{
+ "done": {},
+ "failed": {},
+ "no_transcript": {},
+ "runs": [
+  {
+   "at": "2026-12-22T02:32Z",
+   "calls": 0,
+   "episodes": [],
+   "errors": [],
+   "event": "push",
+   "note": "no GEMINI_API_KEY"
+  }
+ ]
+}
