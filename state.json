@@ -152,22 +152,24 @@
   },
   "1463": {
    "date": "2026-12-15",
-   "dave": 15,
-   "items": 26,
+   "dave": 19,
+   "items": 34,
    "parts": 6,
-   "principles": 2,
-   "read_at": "2026-12-22T02:40Z",
-   "schema": 2,
+   "principles": 6,
+   "read_at": "2026-12-22T03:46Z",
+   "schema": 3,
+   "second_look": 9,
    "speakers_how": "model and counting agree"
   },
   "1464": {
    "date": "2026-12-17",
-   "dave": 19,
-   "items": 30,
+   "dave": 21,
+   "items": 40,
    "parts": 6,
-   "principles": 5,
-   "read_at": "2026-12-22T02:40Z",
-   "schema": 2,
+   "principles": 4,
+   "read_at": "2026-12-22T03:46Z",
+   "schema": 3,
+   "second_look": 8,
    "speakers_how": "model and counting agree"
   }
  },
@@ -219,6 +221,24 @@
     "gemini-flash-lite-latest"
    ],
    "note": "stopped: the ceiling on calls for this run"
+  },
+  {
+   "at": "2026-12-22T03:46Z",
+   "calls": 31,
+   "episodes": [
+    "1463",
+    "1464"
+   ],
+   "errors": [],
+   "event": "push",
+   "models": [
+    "gemini-3.5-flash-lite",
+    "gemini-3.1-flash-lite",
+    "gemini-3.1-flash-lite-preview",
+    "gemini-2.5-flash-lite",
+    "gemini-flash-lite-latest"
+   ],
+   "note": ""
   }
  ]
 }
