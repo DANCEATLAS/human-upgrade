@@ -1,5 +1,177 @@
 {
- "done": {},
+ "done": {
+  "1437": {
+   "date": "2026-09-15",
+   "dave": 18,
+   "items": 26,
+   "parts": 6,
+   "principles": 7,
+   "read_at": "2026-12-22T02:40Z",
+   "schema": 2,
+   "speakers_how": "counting only"
+  },
+  "1440": {
+   "date": "2026-09-22",
+   "dave": 19,
+   "items": 35,
+   "parts": 9,
+   "principles": 8,
+   "read_at": "2026-12-22T02:40Z",
+   "schema": 2,
+   "speakers_how": "model and counting agree"
+  },
+  "1441": {
+   "date": "2026-09-29",
+   "dave": 23,
+   "items": 34,
+   "parts": 8,
+   "principles": 12,
+   "read_at": "2026-12-22T02:40Z",
+   "schema": 2,
+   "speakers_how": "model and counting agree"
+  },
+  "1450": {
+   "date": "2026-10-29",
+   "dave": 15,
+   "items": 21,
+   "parts": 6,
+   "principles": 3,
+   "read_at": "2026-12-22T02:40Z",
+   "schema": 2,
+   "speakers_how": "model and counting agree"
+  },
+  "1451": {
+   "date": "2026-11-03",
+   "dave": 23,
+   "items": 51,
+   "parts": 11,
+   "principles": 9,
+   "read_at": "2026-12-22T02:40Z",
+   "schema": 2,
+   "speakers_how": "model and counting agree"
+  },
+  "1452": {
+   "date": "2026-11-05",
+   "dave": 8,
+   "items": 12,
+   "parts": 8,
+   "principles": 5,
+   "read_at": "2026-12-22T02:40Z",
+   "schema": 2,
+   "speakers_how": "model and counting agree"
+  },
+  "1453": {
+   "date": "2026-11-10",
+   "dave": 15,
+   "items": 38,
+   "parts": 8,
+   "principles": 7,
+   "read_at": "2026-12-22T02:40Z",
+   "schema": 2,
+   "speakers_how": "model (counting was close)"
+  },
+  "1455": {
+   "date": "2026-11-12",
+   "dave": 57,
+   "items": 94,
+   "parts": 9,
+   "principles": 9,
+   "read_at": "2026-12-22T02:40Z",
+   "schema": 2,
+   "speakers_how": "model and counting agree"
+  },
+  "1455b": {
+   "date": "2026-11-17",
+   "dave": 4,
+   "items": 11,
+   "parts": 9,
+   "principles": 2,
+   "read_at": "2026-12-22T02:40Z",
+   "schema": 2,
+   "speakers_how": "model and counting agree"
+  },
+  "1456": {
+   "date": "2026-11-19",
+   "dave": 14,
+   "items": 28,
+   "parts": 8,
+   "principles": 10,
+   "read_at": "2026-12-22T02:40Z",
+   "schema": 2,
+   "speakers_how": "model and counting agree"
+  },
+  "1457": {
+   "date": "2026-11-24",
+   "dave": 29,
+   "items": 35,
+   "parts": 6,
+   "principles": 4,
+   "read_at": "2026-12-22T02:40Z",
+   "schema": 2,
+   "speakers_how": "model and counting agree"
+  },
+  "1458": {
+   "date": "2026-12-01",
+   "dave": 6,
+   "items": 9,
+   "parts": 4,
+   "principles": 5,
+   "read_at": "2026-12-22T02:40Z",
+   "schema": 2,
+   "speakers_how": "counting only"
+  },
+  "1460": {
+   "date": "2026-12-03",
+   "dave": 2,
+   "items": 4,
+   "parts": 4,
+   "principles": 1,
+   "read_at": "2026-12-22T02:40Z",
+   "schema": 2,
+   "speakers_how": "model and counting agree"
+  },
+  "1461": {
+   "date": "2026-12-08",
+   "dave": 22,
+   "items": 46,
+   "parts": 7,
+   "principles": 6,
+   "read_at": "2026-12-22T02:40Z",
+   "schema": 2,
+   "speakers_how": "model and counting agree"
+  },
+  "1462": {
+   "date": "2026-12-10",
+   "dave": 14,
+   "items": 31,
+   "parts": 6,
+   "principles": 8,
+   "read_at": "2026-12-22T02:40Z",
+   "schema": 2,
+   "speakers_how": "model and counting agree"
+  },
+  "1463": {
+   "date": "2026-12-15",
+   "dave": 15,
+   "items": 26,
+   "parts": 6,
+   "principles": 2,
+   "read_at": "2026-12-22T02:40Z",
+   "schema": 2,
+   "speakers_how": "model and counting agree"
+  },
+  "1464": {
+   "date": "2026-12-17",
+   "dave": 19,
+   "items": 30,
+   "parts": 6,
+   "principles": 5,
+   "read_at": "2026-12-22T02:40Z",
+   "schema": 2,
+   "speakers_how": "model and counting agree"
+  }
+ },
+ "episodes_known": 397,
  "failed": {},
  "no_transcript": {},
  "runs": [
@@ -10,6 +182,43 @@
    "errors": [],
    "event": "push",
    "note": "no GEMINI_API_KEY"
+  },
+  {
+   "at": "2026-12-22T02:40Z",
+   "calls": 214,
+   "episodes": [
+    "1464",
+    "1463",
+    "1441",
+    "1440",
+    "1437",
+    "1462",
+    "1461",
+    "1460",
+    "1458",
+    "1457",
+    "1456",
+    "1455b",
+    "1455",
+    "1453",
+    "1452",
+    "1451",
+    "1450"
+   ],
+   "errors": [
+    "gemini-3.5-flash-lite gave no usable JSON",
+    "gemini-3.5-flash-lite answered 503 This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again lat",
+    "gemini-3.5-flash-lite answered 503 This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again lat"
+   ],
+   "event": "workflow_dispatch",
+   "models": [
+    "gemini-3.5-flash-lite",
+    "gemini-3.1-flash-lite",
+    "gemini-3.1-flash-lite-preview",
+    "gemini-2.5-flash-lite",
+    "gemini-flash-lite-latest"
+   ],
+   "note": "stopped: the ceiling on calls for this run"
   }
  ]
 }
