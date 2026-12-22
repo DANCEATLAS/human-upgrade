@@ -51,13 +51,14 @@ SITEMAPS = ["/post-sitemap.xml", "/post-sitemap2.xml", "/post-sitemap3.xml"]
 API = "https://generativelanguage.googleapis.com/v1beta"
 UA = "Mozilla/5.0 (X11; Linux x86_64) personal-notes/1.0"
 
-MAX_EPISODES = int(os.environ.get("HU_MAX_EPISODES") or 24)
-MAX_CALLS = int(os.environ.get("HU_MAX_CALLS") or 220)
+MAX_EPISODES = int(os.environ.get("HU_MAX_EPISODES") or 30)
+MAX_CALLS = int(os.environ.get("HU_MAX_CALLS") or 450)
+MAX_MINUTES = int(os.environ.get("HU_MAX_MINUTES") or 125)  # the job itself is cut at 150
 ONLY = [s.strip() for s in (os.environ.get("HU_ONLY") or "").split(",") if re.fullmatch(r"[0-9a-z-]{1,12}", s.strip())]
 CHUNK_CHARS = 11000
 OVERLAP_CHARS = 700
 PAUSE_SECONDS = float(os.environ.get("HU_PAUSE") or 5)
-SCHEMA = 2
+SCHEMA = 3
 
 AREAS = [
     "supplement", "food_drink", "fitness", "teeth_mouth", "skin", "hair", "eyes_vision",
@@ -97,6 +98,10 @@ episode. Do not skip one because it sounds minor.
 SUPPLEMENTS: Dave is often vague about what he takes. Return a supplement item EVERY time one is named or
 plainly alluded to, even with no dose, even in half a sentence ("I take that too", "it is in my stack",
 "I have been on it for years"). The owner cross-references every mention across all episodes.
+KNOWN RULES AND WARNINGS count too. A thing said as common knowledge is an item ("we know that sleeping in
+a cold bedroom improves sleep" gives: sleep in a cold bedroom). A warning is an item with direction "avoid"
+("try sleeping next to a Wi-Fi router and look at your data, it is not good" gives: do not sleep next to a
+Wi-Fi router).
 
 WHAT NOT TO RETURN AS AN ITEM
 Opinions, ideas, statistics, study results with no action, explanations of how something works, stories
@@ -106,8 +111,14 @@ A pure advertisement is not an item. But when a speaker says that he himself use
 sponsor's product, that is an item, with the right "tie" (below).
 
 FOR EACH ITEM
-- "modality": the generic name of the ONE thing, English, lower case, singular, 1 to 4 words, no brand:
-  "chlorella", "red light therapy", "cold plunge", "tongue scraping", "zone 2 cardio".
+- "modality": the exact name of the ONE thing, as specific as the text is, English, lower case, singular,
+  1 to 4 words, no brand: "chlorella", "far infrared sauna", "cold plunge", "tongue scraping", "zone 2 cardio".
+  Never a whole class such as "supplement", "device" or "therapy" when the text names the thing.
+- "base": the family of this thing, used to group it across episodes: the plain substance, movement, practice
+  or type of device, 1 or 2 words, with no brand, form, dose or adjective. "magnesium glycinate" gives
+  "magnesium"; "far infrared sauna" gives "sauna"; "red light face mask" gives "red light"; "zone 2 cardio"
+  gives "cardio". A thing that is already plain keeps its name: "chlorella" gives "chlorella". Never a whole
+  class: not "supplement", "device", "therapy", "exercise", "drug" or "food".
 - "area": what kind of thing it is, one of: %(areas)s.
 - "tool": "none" (done with the body alone), "product" (bought and used up: a supplement, a food, a cream),
   "device" (a machine, wearable or gadget), "clinic" (done by a professional, a clinic or a lab).
@@ -125,13 +136,15 @@ FOR EACH ITEM
   "morning, empty stomach", "20 minutes"). Not said: "".
 - "product": the brand or product named, or "".
 - "form": for a supplement or a food, the form or type when said ("glycinate", "liposomal", "grass-fed"); else "".
-- "payment": how it is paid for: "none" (free), "one_time" (bought once and kept: a device or a tool),
-  "recurring" (used up and bought again, or a subscription) or "per_session" (paid at each visit).
+- "payment": how it is paid for: "none" (free, nothing to buy), "one_time" (a thing bought once and kept:
+  a device, a tool, glasses, a mask, a filter, a mattress), "recurring" (used up and bought again: a supplement,
+  a food, a cream; or a subscription) or "per_session" (paid at each visit or session).
 - "price": the price as said in the text ("$2,500"), or "".
 - "tie": "own" when it is a product or company of the speaker himself (for Dave: Danger Coffee, Upgrade Labs,
   40 Years of Zen, TrueDark, and anything he calls his own), "sponsor" when it is presented as a sponsor
   or with a discount code, otherwise "none".
-- "action_en": ONE plain imperative sentence that a person who is not an expert understands.
+- "action_en": ONE plain imperative sentence that a person who is not an expert understands. Describe the
+  use itself; never write a discount code or an instruction to buy.
 - "action_he": the same sentence in simple everyday Hebrew.
 - "benefit_en": the benefit claimed, in a few words, or "".
 - "goals": what it is for, at most 4 of: %(goals)s.
@@ -162,19 +175,31 @@ PART %(part)d OF %(parts)d:
 %(text)s
 """
 
-CANON_PROMPT = """These names of health modalities were found in one podcast episode:
+FIELDS = PROMPT[PROMPT.index("FOR EACH ITEM"):PROMPT.index("PRINCIPLES\n")]
+
+SECOND_PROMPT = """You are checking another reader's work on ONE PART of a transcript of Dave Asprey's podcast
+"The Human Upgrade". The reader had to list EVERY modality in this part: every single thing a person takes,
+does, uses, applies, measures or avoids for body, mind or a long life. Lines start with DAVE (Dave Asprey, the
+host), GUEST (the guest) or OTHER (an advertisement: ignore).
+
+Readers usually miss: things said in passing or in half a sentence; things said as common knowledge ("we know
+that..."); warnings, which are things to avoid; the second or third thing named in one sentence; what a speaker
+says he himself does inside a story.
+
+ALREADY FOUND IN THIS PART:
 %(found)s
 
-These canonical names are already in use:
-%(known)s
+Read the part again slowly. Return ONLY modalities that are missing from that list. Do not repeat one that is
+already there in other words. Not items: opinions, ideas, statistics, explanations, stories with no action,
+advertising. Nothing is missing: an empty list.
 
-For each found name give the canonical name that means the same thing, copied exactly from the list in use.
-When no name in use means the same thing, give a new canonical name: generic, English, lower case, singular,
-1 to 4 words, no brand. Forms of one thing share a name (magnesium glycinate and magnesium threonate are both
-"magnesium"). Different things stay different (red light therapy and infrared sauna are two names).
-Answer with JSON only: {"map": {"<found name>": "<canonical name>"}}
+""" + FIELDS + """Only what this text says. Invent nothing. Write in your own words; never copy sentences.
+Answer with JSON only: {"items": [ ... ]}
+
+EPISODE: %(title)s
+PART %(part)d OF %(parts)d:
+%(text)s
 """
-
 
 class TooLong(RuntimeError):
     """The answer was cut at the output limit: ask again with half the text."""
@@ -272,7 +297,7 @@ def all_episodes(errors):
 def choose(eps, state):
     if ONLY:
         return [x for x in ONLY if x in eps]
-    skip = set(state["done"]) | set(state["no_transcript"])
+    skip = {k for k, v in state["done"].items() if v.get("schema", 0) >= SCHEMA} | set(state["no_transcript"])
     # a page the index found no transcript on is not an episode we can read
     left = [k for k, v in eps.items() if k not in skip and v.get("src", "?") != ""]
     # an episode that failed three times waits for a person to look
@@ -684,6 +709,7 @@ def clean(item):
     goals = item.get("goals") if isinstance(item.get("goals"), list) else []
     return {
         "modality": mod,
+        "base": short(item.get("base"), 40).lower() or mod,
         "area": pick(item.get("area"), AREAS, "other"),
         "tool": pick(item.get("tool"), ("none", "product", "device", "clinic"), ""),
         "kind": pick(item.get("kind"), ("habit", "treatment", "one_time"), "habit"),
@@ -762,27 +788,26 @@ def merge_principles(ps):
     return kept
 
 
-def canon(llm, items, names):
-    """One name per modality across all episodes. names: {canonical name: area}, kept in the open."""
-    found = sorted({it["modality"] for it in items})
+def spelled(name):
+    """A name without its spelling noise: 'Blue-Blocking Glasses' and 'blue blocking glass' are one."""
+    return frozenset(t[:-1] if len(t) > 3 and t.endswith("s") else t for t in re.findall(r"[a-z0-9]+", name.lower()))
+
+
+def canon(items, names):
+    """The same thing always carries the same spelling of its name and of its family. Nothing else is merged:
+    different things, and a thing and its family, stay apart. names: {name: area}, kept in the open."""
+    by_spelling = {spelled(k): k for k in names}
+    families = {}
     for it in items:
-        it["modality_raw"] = it["modality"]
-    new = [f for f in found if f not in names]
-    if new and names:
-        try:
-            ans, _ = llm.ask(CANON_PROMPT % {"found": json.dumps(new, ensure_ascii=False),
-                                             "known": json.dumps(sorted(names), ensure_ascii=False)})
-            table = ans.get("map") if isinstance(ans, dict) and isinstance(ans.get("map"), dict) else {}
-        except (QuotaOver, Budget):
-            raise
-        except RuntimeError:
-            table = {}
-        for it in items:
-            to = short(table.get(it["modality"]), 60).lower()
-            if to and len(to) >= 2:
-                it["modality"] = to
-    for it in items:
-        names.setdefault(it["modality"], it["area"])
+        raw = it["modality"]
+        it["modality_raw"] = raw
+        key = spelled(raw)
+        if key in by_spelling:
+            it["modality"] = by_spelling[key]
+        else:
+            names[raw] = it["area"]
+            by_spelling[key] = raw
+        it["base"] = families.setdefault(spelled(it["base"]), it["base"])
     return items
 
 
@@ -815,8 +840,25 @@ def extract(llm, title, text, sn):
         if isinstance(ans, dict):
             got = ans.get("items") if isinstance(ans.get("items"), list) else []
             big = ans.get("principles") if isinstance(ans.get("principles"), list) else []
-            items += [c for c in (clean(x) for x in got) if c]
+            first = [c for c in (clean(x) for x in got) if c]
+            items += first
             principles += [c for c in (clean_principle(x) for x in big) if c]
+            if llm.budget_left() > 3:
+                found = "\n".join("- %s: %s" % (c["modality"], c["action_en"][:90]) for c in first) or "(nothing)"
+                try:
+                    more, model2 = llm.ask(SECOND_PROMPT % {"areas": ", ".join(AREAS), "goals": ", ".join(GOALS),
+                                                            "found": found, "title": title, "part": i,
+                                                            "parts": len(parts), "text": part})
+                    extra = more.get("items") if isinstance(more, dict) and isinstance(more.get("items"), list) else []
+                    add = [c for c in (clean(x) for x in extra) if c]
+                    for c in add:
+                        c["second_look"] = True
+                    items += add
+                    used.add(model2)
+                except (QuotaOver, Budget):
+                    raise
+                except RuntimeError as e:  # TooLong too: the first reading of this part stands
+                    llm.note(sn, "part", i, "second look not done:", type(e).__name__)
     return merge(items), merge_principles(principles), used, bad, len(parts)
 
 
@@ -836,9 +878,25 @@ def seal(name, obj):
                         "-out", str(DATA / (name + ".key.enc"))], check=True)
 
 
+def publish(note):
+    """Inside GitHub Actions: push what is ready now. A failure here is harmless; the job saves again at its end."""
+    if os.environ.get("GITHUB_ACTIONS") != "true":
+        return
+    try:
+        subprocess.run(["git", "add", "state.json", "modalities.json", "data"], cwd=HERE, check=True, capture_output=True)
+        if subprocess.run(["git", "diff", "--cached", "--quiet"], cwd=HERE).returncode == 0:
+            return
+        subprocess.run(["git", "-c", "user.name=human-upgrade-bot", "-c", "user.email=actions@users.noreply.github.com",
+                        "commit", "-q", "-m", note], cwd=HERE, check=True, capture_output=True)
+        subprocess.run(["git", "push", "-q"], cwd=HERE, check=True, capture_output=True, timeout=120)
+    except Exception as e:  # noqa: BLE001
+        log("  saving along the way did not work:", type(e).__name__)
+
+
 def main():
     state = load_state()
-    names = read_json(NAMES_FILE, {}).get("names") or {}
+    saved = read_json(NAMES_FILE, {})
+    names = (saved.get("names") or {}) if saved.get("schema") == SCHEMA else {}
     errors = []
     run = {"at": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%MZ"), "event": os.environ.get("GITHUB_EVENT_NAME", ""),
            "episodes": [], "calls": 0, "note": "", "errors": errors}
@@ -858,9 +916,13 @@ def main():
             run["note"] = "no free flash-lite model could be used with this key"
             return
         run["models"] = llm.models[:6]
+        began = time.time()
         for sn in choose(eps, state):
             ep = eps[sn]
-            if llm.budget_left() < 10:
+            if time.time() - began > MAX_MINUTES * 60:
+                run["note"] = "stopped: the ceiling on minutes for this run"
+                break
+            if llm.budget_left() < 18:
                 run["note"] = "stopped: the ceiling on calls for this run"
                 break
             try:
@@ -879,7 +941,7 @@ def main():
                 text = render(paras, who)
                 items, principles, used, bad, nparts = extract(llm, title, text, sn)
                 if not bad:
-                    items = canon(llm, items, names)
+                    items = canon(items, names)
             except QuotaOver:
                 run["note"] = "stopped: the free models are over their quota; the rest waits for the next run"
                 break
@@ -896,12 +958,15 @@ def main():
                               "items": items, "principles": principles})
             state["done"][sn] = {"schema": SCHEMA, "date": ep.get("date", ""), "items": len(items), "parts": nparts,
                                  "dave": sum(1 for x in items if x["who"].startswith("dave")),
-                                 "principles": len(principles), "speakers_how": how, "read_at": run["at"]}
+                                 "principles": len(principles), "second_look": sum(1 for x in items if x.get("second_look")),
+                                 "speakers_how": how, "read_at": run["at"]}
             state["failed"].pop(sn, None)
             run["episodes"].append(sn)
             log(sn, "done:", len(items), "items,", len(principles), "principles,", nparts, "parts")
-            NAMES_FILE.write_text(json.dumps({"names": dict(sorted(names.items()))}, indent=1, ensure_ascii=False) + "\n")
+            NAMES_FILE.write_text(json.dumps({"schema": SCHEMA, "names": dict(sorted(names.items()))}, indent=1, ensure_ascii=False) + "\n")
             save_state(state)
+            if len(run["episodes"]) % 3 == 0:
+                publish("read: %s (%d episodes so far)" % (run["at"][:10], len(run["episodes"])))
     finally:
         run["calls"] = llm.calls if llm else 0
         state["runs"] = (state.get("runs") or [])[-29:] + [run]
