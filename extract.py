@@ -919,7 +919,15 @@ def find_line(quote, lines):
     return best if size >= max(12, 0.6 * len(q)) else None
 
 
-ADDRESSEE = re.compile(r"\byou(?:'re| are| were| was| did| do| use| used| take| took| wear| wore| have been|'ve been| always| still)\b", re.I)
+ADDRESSEE = re.compile(r"\byou(?:'re| are| were| was| did| do| use| used| take| took| wear| wore| have(?! to)|'ve got|'ve been| always| still)\b", re.I)
+ASKING = re.compile(r"^(?:(?:but|and|so|well|okay|ok|now|um|uh|like|i mean|you know)[, ]+)*(?:have|has|had|do|does|did|is|are|was|were|what|why|how|who"
+                    r"|which|when|where|can|could|would|should|will|isn't|aren't|don't|doesn't|remember|ever)\b", re.I)
+
+
+def only_asked(sentence):
+    """A bare question ("have you heard of X?"). A long statement that ends in ", right?" is not one."""
+    sent = sentence.strip().rstrip('"\u201d')
+    return sent.endswith("?") and (len(sent.split()) <= 6 or bool(ASKING.match(sent)))
 
 
 def sentence_of(quote, body):
@@ -963,7 +971,7 @@ def anchor(items, part, labelled, second):
                 continue
             sent = sentence_of(it["quote"], ln[2])
             does = it["who"].endswith(("_does", "_did"))
-            if sent.rstrip().rstrip('"\u201d').endswith("?") and not does:
+            if only_asked(sent) and not does:
                 continue
             side = "dave" if ln[1] == "DAVE" else "guest"
             was = it["who"]
