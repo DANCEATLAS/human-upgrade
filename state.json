@@ -112,14 +112,16 @@
   },
   "1446": {
    "date": "2026-10-15",
-   "dave": 22,
-   "items": 31,
+   "dave": 16,
+   "items": 32,
    "parts": 5,
-   "principles": 7,
-   "read_at": "2026-12-23T00:39Z",
-   "schema": 3,
+   "principles": 0,
+   "proven": 32,
+   "read_at": "2026-12-23T03:43Z",
+   "schema": 4,
    "second_look": 0,
-   "speakers_how": "one speaker"
+   "speakers_how": "no speaker names",
+   "who_fixed": 0
   },
   "1448": {
    "date": "2026-10-22",
@@ -178,14 +180,16 @@
   },
   "1453": {
    "date": "2026-11-10",
-   "dave": 26,
-   "items": 47,
+   "dave": 20,
+   "items": 46,
    "parts": 8,
-   "principles": 3,
-   "read_at": "2026-12-23T00:39Z",
-   "schema": 3,
-   "second_look": 6,
-   "speakers_how": "counting only"
+   "principles": 1,
+   "proven": 45,
+   "read_at": "2026-12-23T03:43Z",
+   "schema": 4,
+   "second_look": 11,
+   "speakers_how": "model and counting agree",
+   "who_fixed": 0
   },
   "1455": {
    "date": "2026-11-12",
@@ -277,14 +281,16 @@
   },
   "1463": {
    "date": "2026-12-15",
-   "dave": 19,
-   "items": 34,
+   "dave": 16,
+   "items": 23,
    "parts": 6,
-   "principles": 6,
-   "read_at": "2026-12-22T03:46Z",
-   "schema": 3,
-   "second_look": 9,
-   "speakers_how": "model and counting agree"
+   "principles": 2,
+   "proven": 22,
+   "read_at": "2026-12-23T03:43Z",
+   "schema": 4,
+   "second_look": 0,
+   "speakers_how": "model and counting agree",
+   "who_fixed": 4
   },
   "1464": {
    "date": "2026-12-17",
@@ -311,6 +317,11 @@
  },
  "episodes_known": 398,
  "failed": {},
+ "links": {
+  "1446": "https://daveasprey.com/wp-content/uploads/2026/10/Breus-Transcript.docx",
+  "1453": "https://daveasprey.com/wp-content/uploads/2026/11/1453-Luke-Storey-Transcript.docx",
+  "1463": "https://daveasprey.com/wp-content/uploads/2026/12/1463-Sunlighten-Transcript.docx"
+ },
  "no_transcript": {},
  "runs": [
   {
