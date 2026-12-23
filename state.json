@@ -105,23 +105,25 @@
   },
   "1457": {
    "date": "2026-11-24",
-   "dave": 29,
-   "items": 35,
+   "dave": 36,
+   "items": 42,
    "parts": 6,
-   "principles": 4,
-   "read_at": "2026-12-22T02:40Z",
-   "schema": 2,
+   "principles": 5,
+   "read_at": "2026-12-23T00:39Z",
+   "schema": 3,
+   "second_look": 6,
    "speakers_how": "model and counting agree"
   },
   "1458": {
    "date": "2026-12-01",
-   "dave": 6,
-   "items": 9,
+   "dave": 1,
+   "items": 3,
    "parts": 4,
-   "principles": 5,
-   "read_at": "2026-12-22T02:40Z",
-   "schema": 2,
-   "speakers_how": "counting only"
+   "principles": 1,
+   "read_at": "2026-12-23T00:39Z",
+   "schema": 3,
+   "second_look": 0,
+   "speakers_how": "model and counting agree"
   },
   "1460": {
    "date": "2026-12-03",
@@ -129,8 +131,9 @@
    "items": 4,
    "parts": 4,
    "principles": 1,
-   "read_at": "2026-12-22T02:40Z",
-   "schema": 2,
+   "read_at": "2026-12-23T00:39Z",
+   "schema": 3,
+   "second_look": 0,
    "speakers_how": "model and counting agree"
   },
   "1461": {
