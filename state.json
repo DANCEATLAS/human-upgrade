@@ -33,14 +33,37 @@
    "second_look": 8,
    "speakers_how": "model and counting agree"
   },
+  "1448": {
+   "date": "2026-10-22",
+   "dave": 14,
+   "items": 22,
+   "parts": 7,
+   "principles": 1,
+   "read_at": "2026-12-23T00:39Z",
+   "schema": 3,
+   "second_look": 2,
+   "speakers_how": "one speaker"
+  },
+  "1449": {
+   "date": "2026-10-27",
+   "dave": 19,
+   "items": 23,
+   "parts": 7,
+   "principles": 5,
+   "read_at": "2026-12-23T00:39Z",
+   "schema": 3,
+   "second_look": 8,
+   "speakers_how": "one speaker"
+  },
   "1450": {
    "date": "2026-10-29",
-   "dave": 15,
-   "items": 21,
+   "dave": 17,
+   "items": 34,
    "parts": 6,
-   "principles": 3,
-   "read_at": "2026-12-22T02:40Z",
-   "schema": 2,
+   "principles": 4,
+   "read_at": "2026-12-23T00:39Z",
+   "schema": 3,
+   "second_look": 6,
    "speakers_how": "model and counting agree"
   },
   "1451": {
