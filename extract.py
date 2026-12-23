@@ -51,14 +51,18 @@ SITEMAPS = ["/post-sitemap.xml", "/post-sitemap2.xml", "/post-sitemap3.xml"]
 API = "https://generativelanguage.googleapis.com/v1beta"
 UA = "Mozilla/5.0 (X11; Linux x86_64) personal-notes/1.0"
 
-MAX_EPISODES = int(os.environ.get("HU_MAX_EPISODES") or 30)
-MAX_CALLS = int(os.environ.get("HU_MAX_CALLS") or 450)
+MAX_EPISODES = int(os.environ.get("HU_MAX_EPISODES") or 60)
+MAX_CALLS = int(os.environ.get("HU_MAX_CALLS") or 800)
 MAX_MINUTES = int(os.environ.get("HU_MAX_MINUTES") or 125)  # the job itself is cut at 150
 ONLY = [s.strip() for s in (os.environ.get("HU_ONLY") or "").split(",") if re.fullmatch(r"[0-9a-z-]{1,12}", s.strip())]
+# after an upload of this file: one episode I read myself, one whose host was once mistaken, one with no speaker names
+PUSH_TEST = ["1463", "1453", "1446"]
+if os.environ.get("GITHUB_EVENT_NAME") == "push":
+    ONLY = PUSH_TEST
 CHUNK_CHARS = 11000
 OVERLAP_CHARS = 700
 PAUSE_SECONDS = float(os.environ.get("HU_PAUSE") or 5)
-SCHEMA = 3
+SCHEMA = 4
 
 AREAS = [
     "supplement", "food_drink", "fitness", "teeth_mouth", "skin", "hair", "eyes_vision",
@@ -75,15 +79,26 @@ FOCUS_WORDS = [
     "mitochondria", "energy", "vision", "eye", "hair", "skin", "posture",
     "strength", "muscle", "knee", "back", "joint", "spirit", "community",
 ]
-WHO_RANK = {"dave_does": 0, "dave_did": 1, "dave_says": 2, "guest_does": 3, "guest_says": 4}
+WHO_RANK = {"dave_does": 0, "dave_did": 1, "dave_says": 2, "guest_does": 3, "guest_says": 4, "unclear": 5}
+
+VOICES = {
+    True: """Every line starts with who speaks: DAVE is Dave Asprey, the host. GUEST is the guest (the name, when known,
+is in brackets). OTHER is an advertisement or an announcer: ignore those lines.""",
+    False: """This transcript does NOT say who speaks, and one paragraph can hold both voices. Dave Asprey is the host:
+he asks the questions, reacts in short phrases, and speaks of his own companies and books (Danger Coffee, Upgrade
+Labs, 40 Years of Zen, TrueDark). The guest is the expert named in the title, who answers at length and speaks
+of his own patients, clients, research or products. Decide who says each thing from the content. Use a Dave
+value for "who" ONLY when it is clear that the host himself says it; whenever you cannot tell who speaks,
+use "unclear".""",
+}
+UNCLEAR = {True: "", False: ' When you cannot tell who says it: "unclear".'}
 
 PROMPT = """You are reading ONE PART of a transcript of Dave Asprey's podcast "The Human Upgrade".
 The owner is building a complete map of every MODALITY in the show: every single thing a person
 takes, does, uses, applies, measures or avoids for body, mind or a long life.
 Above all he wants to know what DAVE ASPREY HIMSELF DOES.
 
-Every line starts with who speaks: DAVE is Dave Asprey, the host. GUEST is the guest (the name, when known,
-is in brackets). OTHER is an advertisement or an announcer: ignore those lines.
+%(voices)s
 
 WHAT TO RETURN
 Every modality in this part that a person does or can do: supplements and foods; exercise and movement;
@@ -107,6 +122,9 @@ WHAT NOT TO RETURN AS AN ITEM
 Opinions, ideas, statistics, study results with no action, explanations of how something works, stories
 with no action, product specifications, advertising, discount codes, business or money advice, books and
 events. A big idea belongs in "principles" (below), never in "items".
+A thing that is only mentioned, asked about ("have you heard of X?"), joked about, listed as an example,
+compared with something else, or told as a story about other people is NOT an item. An item needs a speaker
+who says that he does it, tells people to do it, or warns against it.
 A pure advertisement is not an item. But when a speaker says that he himself uses his own product or a
 sponsor's product, that is an item, with the right "tie" (below).
 
@@ -125,13 +143,16 @@ FOR EACH ITEM
 - "kind": "habit" (repeated in daily life), "treatment" (a session, a course or a procedure) or
   "one_time" (done once: a test, a change in the home).
 - "direction": "do" or "avoid".
-- "who": "dave_does" (a DAVE line says he himself does or uses it now), "dave_did" (DAVE says he used to
-  and stopped, or tried it once), "dave_says" (DAVE recommends or explains it without saying he does it),
-  "guest_does" (the GUEST says he himself does it) or "guest_says" (the GUEST recommends it).
-  When DAVE and the GUEST both say it, use the Dave value.
+- "who": "dave_does" (a DAVE line says, in the first person, that he himself does, takes or uses it now),
+  "dave_did" (DAVE says he used to and stopped, or tried it once), "dave_says" (DAVE tells listeners to do it,
+  or says plainly that it is good or bad for you, without saying he does it himself), "guest_does" (the GUEST
+  says he himself does it) or "guest_says" (the GUEST recommends it).
+  When DAVE and the GUEST both say it, use the Dave value.%(unclear)s
 - "dave_reaction": for a guest item only, what DAVE says back: "agrees", "does_it_too", "doubts",
   "disagrees" or "none". For a Dave item: "".
 - "speaker": the name of the person who says it.
+- "quote": the proof. 4 to 12 words copied letter for letter from the ONE line where the speaker says he does
+  it, says to do it or warns against it. It is used only to find the place in the text: copy, do not rewrite.
 - "dose", "frequency", "timing", "duration": each as said in the text, short ("15 g", "daily",
   "morning, empty stomach", "20 minutes"). Not said: "".
 - "product": the brand or product named, or "".
@@ -167,7 +188,7 @@ speaker states or plainly lives by, of which single habits are only examples. Fo
 {"who": "dave" or "guest", "principle_en": "<one sentence>", "examples": ["<modality names from this part>"]}.
 None in this part: an empty list.
 
-Only what this text says. Invent nothing. Write in your own words; never copy sentences.
+Only what this text says. Invent nothing. Write the action and the benefit in your own words; only "quote" is copied.
 Answer with JSON only: {"items": [ ... ], "principles": [ ... ]}
 
 EPISODE: %(title)s
@@ -179,8 +200,9 @@ FIELDS = PROMPT[PROMPT.index("FOR EACH ITEM"):PROMPT.index("PRINCIPLES\n")]
 
 SECOND_PROMPT = """You are checking another reader's work on ONE PART of a transcript of Dave Asprey's podcast
 "The Human Upgrade". The reader had to list EVERY modality in this part: every single thing a person takes,
-does, uses, applies, measures or avoids for body, mind or a long life. Lines start with DAVE (Dave Asprey, the
-host), GUEST (the guest) or OTHER (an advertisement: ignore).
+does, uses, applies, measures or avoids for body, mind or a long life.
+
+%(voices)s
 
 Readers usually miss: things said in passing or in half a sentence; things said as common knowledge ("we know
 that..."); warnings, which are things to avoid; the second or third thing named in one sentence; what a speaker
@@ -190,16 +212,20 @@ ALREADY FOUND IN THIS PART:
 %(found)s
 
 Read the part again slowly. Return ONLY modalities that are missing from that list. Do not repeat one that is
-already there in other words. Not items: opinions, ideas, statistics, explanations, stories with no action,
-advertising. Nothing is missing: an empty list.
+already there in other words.
+Be strict. A thing that is only mentioned, asked about, joked about, listed as an example, compared with
+something else, or told as a story about other people is NOT an item. Opinions, ideas, statistics, explanations
+and advertising are not items. An item needs a speaker who says that he does it, tells people to do it, or warns
+against it, and a "quote" that proves it. Nothing is missing: an empty list.
 
-""" + FIELDS + """Only what this text says. Invent nothing. Write in your own words; never copy sentences.
+""" + FIELDS + """Only what this text says. Invent nothing. Write the action and the benefit in your own words; only "quote" is copied.
 Answer with JSON only: {"items": [ ... ]}
 
 EPISODE: %(title)s
 PART %(part)d OF %(parts)d:
 %(text)s
 """
+
 
 class TooLong(RuntimeError):
     """The answer was cut at the output limit: ask again with half the text."""
@@ -232,7 +258,7 @@ def read_json(path, default):
 
 def load_state():
     state = read_json(STATE_FILE, {})
-    for k in ("done", "no_transcript", "failed"):
+    for k in ("done", "no_transcript", "failed", "links"):
         state.setdefault(k, {})
     state.setdefault("runs", [])
     return state
@@ -292,6 +318,29 @@ def all_episodes(errors):
         if url not in known and str(n) not in eps:
             eps[str(n)] = {"url": url}
     return eps
+
+
+def name_words(text):
+    return {w for w in re.findall(r"[a-z]+", text.lower()) if len(w) > 2} - {
+        "transcript", "docx", "html", "final", "pod", "the", "and", "with", "dave", "asprey", "human", "upgrade"}
+
+
+def file_owner(sn, eps, links):
+    """Some pages of the site link ANOTHER episode's transcript file. Returns (the episode the file belongs to, or
+    None when it is none of them; every episode that links this file)."""
+    link = eps[sn].get("link") or ""
+    share = sorted({k for k, v in eps.items() if link and v.get("link") == link} | {k for k, v in links.items() if link and v == link} | {sn})
+    share = [k for k in share if k in eps]
+    if len(share) < 2:
+        return sn, share
+    fname = link.rstrip("/").rsplit("/", 1)[-1]
+    slug = {k: eps[k]["url"].rstrip("/").rsplit("/", 1)[-1] for k in share}
+    by_name = [k for k in share if name_words(fname) & name_words(slug[k])]
+    if len(by_name) == 1:
+        return by_name[0], share
+    num = re.search(r"\d{3,4}", fname)
+    by_num = [k for k in share if num and (re.match(r"\d+", slug[k]) or [""])[0] == num.group(0)]
+    return (by_num[0] if len(by_num) == 1 else None), share
 
 
 def choose(eps, state):
@@ -459,26 +508,38 @@ def enough(paras):
 HOST_CUES = re.compile(r"i'?m dave asprey|human upgrade|my guest|welcome to the show|thanks for (?:joining|coming on)"
                        r"|on the show today|upgrade collective|danger coffee|40 years of zen|upgrade labs|truedark", re.I)
 SAYS_DAVE = re.compile(r"\bDave\b(?!\s+Asprey)")
+QUOTED = re.compile(r'["\u201c][^"\u201d]{0,400}["\u201d]')
+TOLD_TO_DAVE = re.compile(r'["\u201c]\s*(?:(?:hey|hi|so|well|oh|okay|ok|yes|no|but|and|listen|look),?\s+)?Dave\b', re.I)
+ADDRESS = re.compile(r"(?:(?<=[,.!?] )|^)Dave[,.!?]|,\s+Dave\b|\b(?:thanks|thank you|hi|hey|hello|well|so|yes|yeah|no|right|exactly),? Dave\b", re.I)
 
 
 def guess_dave(paras):
-    """Without a model: the host asks, names his own companies, and is not the one who says 'Dave'."""
+    """Without a model: the host asks, names his own companies, and is not the one who says 'Dave'.
+    Returns the label, how far ahead it is, all labels, and the label that a direct address points to ('' if none)."""
     st = {}
     for _, lab, body in paras:
         if not lab:
             continue
-        a = st.setdefault(lab, {"chars": 0, "q": 0, "host": 0, "voc": 0})
+        plain = QUOTED.sub(" ", body)      # "Dave, you changed my life", told by Dave himself, is not a guest speaking
+        a = st.setdefault(lab, {"chars": 0, "q": 0, "host": 0, "voc": 0, "addr": 0, "told": 0})
+        a["told"] += len(TOLD_TO_DAVE.findall(body))   # he tells what people said to him: "Dave, ..."
         a["chars"] += len(body)
         a["q"] += body.count("?")
         a["host"] += len(HOST_CUES.findall(body))
-        a["voc"] += len(SAYS_DAVE.findall(body))
+        a["voc"] += len(SAYS_DAVE.findall(plain))
+        a["addr"] += len(ADDRESS.findall(plain))
     big = {k: v for k, v in st.items() if v["chars"] > 2000}
     if not big:
-        return "", 0.0, sorted(st)
-    score = {k: 2000.0 * v["q"] / v["chars"] + 1.5 * v["host"] - 3.0 * v["voc"] for k, v in big.items()}
+        return "", 0.0, sorted(st), ""
+    score = {k: 2000.0 * v["q"] / v["chars"] + 1.5 * v["host"] - 3.0 * v["voc"] + 3.0 * v["told"] for k, v in big.items()}
     order = sorted(score, key=score.get, reverse=True)
     margin = score[order[0]] - (score[order[1]] if len(order) > 1 else -9)
-    return order[0], margin, sorted(st)
+    addressed = ""
+    if len(big) == 2:                       # the one who never says "Dave," while the other does, is Dave
+        x, y = sorted(big, key=lambda k: big[k]["addr"])
+        if big[x]["addr"] == 0 and big[y]["addr"] >= 2:
+            addressed = x
+    return order[0], margin, sorted(st), addressed
 
 
 WHO_PROMPT = """A podcast transcript labels its speakers only as %(labels)s.
@@ -496,9 +557,11 @@ Which label is Dave Asprey, and who are the others? Answer with JSON only:
 
 def name_speakers(llm, title, paras):
     """Which label is Dave. The model decides; the counting above is the check and the fallback."""
-    guess, margin, labels = guess_dave(paras)
+    guess, margin, labels, addressed = guess_dave(paras)
+    if not labels:
+        return {}, "no speaker names"
     if len(labels) < 2:
-        return ({labels[0]: "DAVE"} if labels else {}), "one speaker"
+        return {labels[0]: "DAVE"}, "one speaker"
     named = [x for x in labels if re.fullmatch(r"(?:dave(?: asprey)?|host)", x.strip().lower())]
     if named:
         size = {}
@@ -509,21 +572,32 @@ def name_speakers(llm, title, paras):
     pick = list(paras[:30]) + list(paras[len(paras) // 2:len(paras) // 2 + 10])
     pick += [p for p in paras[30:] if SAYS_DAVE.search(p[2]) or HOST_CUES.search(p[2])][:14] + list(paras[-8:])
     sample = "\n".join("%s: %s" % (lab, body[:220]) for _, lab, body in pick if lab)[:8000]
-    dave, others, how = guess, {}, "counting only"
+    said, others = "", {}
     try:
         ans, _ = llm.ask(WHO_PROMPT % {"labels": ", ".join('"%s"' % x for x in labels), "title": title, "sample": sample})
-        if isinstance(ans, dict) and ans.get("dave") in labels:
+        if isinstance(ans, dict):
+            raw = str(ans.get("dave") or "").strip().strip('"').lower()
+            low = {x.lower(): x for x in labels}
+            said = low.get(raw) or (low.get("speaker") if raw == "speaker 1" else "") or ""
             others = ans.get("others") if isinstance(ans.get("others"), dict) else {}
-            if ans["dave"] == guess:
-                dave, how = guess, "model and counting agree"
-            elif margin > 6:
-                dave, how = guess, "UNSURE: model said %s, counting said %s" % (ans["dave"], guess)
-            else:
-                dave, how = ans["dave"], "model (counting was close)"
     except (QuotaOver, Budget):
         raise
     except RuntimeError:
         pass
+    if addressed and addressed != guess:      # a direct address is the strongest sign there is
+        guess, margin = addressed, 9.0
+    if said and said == guess:
+        dave, how = guess, "model and counting agree"
+    elif said and addressed:
+        dave, how = addressed, "the guest addresses Dave by name (the model said %s)" % said
+    elif said and margin > 6:
+        dave, how = guess, "UNSURE: model said %s, counting said %s" % (said, guess)
+    elif said:
+        dave, how = said, "model (counting was close)"
+    elif addressed or margin > 6:
+        dave, how = guess, "counting only, clear"
+    else:
+        dave, how = guess, "UNSURE: counting only"
     names, size = {}, {}
     for _, lab, body in paras:
         size[lab] = size.get(lab, 0) + len(body)
@@ -539,6 +613,8 @@ def name_speakers(llm, title, paras):
 
 
 def render(paras, names):
+    if not names:                             # a transcript with no speaker names: the text alone
+        return "\n".join("%s%s" % (("[%s] " % ts) if ts else "", body) for ts, lab, body in paras)
     return "\n".join("%s%s: %s" % (("[%s] " % ts) if ts else "", names.get(lab, "OTHER"), body) for ts, lab, body in paras)
 
 
@@ -717,6 +793,7 @@ def clean(item):
         "who": who,
         "dave_reaction": short(item.get("dave_reaction"), 20) if who.startswith("guest") else "",
         "speaker": short(item.get("speaker"), 60),
+        "quote": short(item.get("quote"), 140),
         "dose": short(item.get("dose"), 80),
         "frequency": short(item.get("frequency"), 80),
         "timing": short(item.get("timing"), 80),
@@ -775,7 +852,7 @@ def merge(items):
                 break
         if twin is None:
             kept.append(it)
-        elif (WHO_RANK[it["who"]], -detail(it)) < (WHO_RANK[twin["who"]], -detail(twin)):
+        elif (not it.get("verified"), WHO_RANK[it["who"]], -detail(it)) < (not twin.get("verified"), WHO_RANK[twin["who"]], -detail(twin)):
             kept[kept.index(twin)] = it
     return kept
 
@@ -811,7 +888,86 @@ def canon(items, names):
     return items
 
 
-def extract(llm, title, text, sn):
+FIRST_PERSON = re.compile(r"\b(?:i|i'm|i've|i'd|i'll|my|me|mine|we|our)\b", re.I)
+LINE = re.compile(r"^(?:\[(\d{1,2}:\d{2}(?::\d{2})?)\] )?(DAVE|GUEST(?: \([^)]*\))?|OTHER): (.*)$")
+BARE = re.compile(r"^(?:\[(\d{1,2}:\d{2}(?::\d{2})?)\] )?()(.*)$")
+
+
+def flat(text):
+    return re.sub(r"[^a-z0-9]+", " ", text.lower()).strip()
+
+
+def find_line(quote, lines):
+    """The line that holds the quote: word for word, or with most of it in one run."""
+    q = flat(quote)
+    if len(q) < 8:
+        return None
+    for ln in lines:
+        if q in ln[3]:
+            return ln
+    words = {w for w in q.split() if len(w) > 3}
+    best, size = None, 0
+    for ln in lines:
+        if words and sum(1 for w in words if w in ln[3]) * 2 < len(words):
+            continue
+        m = difflib.SequenceMatcher(None, q, ln[3], autojunk=False).find_longest_match(0, len(q), 0, len(ln[3]))
+        if m.size > size:
+            best, size = ln, m.size
+    return best if size >= max(12, 0.6 * len(q)) else None
+
+
+def asked(quote, body):
+    """True when the sentence that holds the quote is a question."""
+    q = flat(quote)
+    best, size = "", 0
+    for sent in re.split(r"(?<=[.?!])\s+", body):
+        f = flat(sent)
+        m = difflib.SequenceMatcher(None, q, f, autojunk=False).find_longest_match(0, len(q), 0, len(f))
+        if m.size > size:
+            best, size = sent, m.size
+    return best.rstrip().rstrip('"\u201d').endswith("?")
+
+
+def anchor(items, part, labelled, second):
+    """Finds each item's quote in the text. The line it stands in says who spoke: that beats the model's word.
+    An added item with no proof, a thing said in an advertisement, and a thing only asked about are not kept."""
+    lines = []
+    for raw in part.split("\n"):
+        m = (LINE if labelled else BARE).match(raw)
+        if m and m.group(3).strip():
+            lines.append((m.group(1) or "", (m.group(2) or "").split(" ")[0], m.group(3), flat(m.group(3))))
+        elif labelled and lines and raw.strip():   # a paragraph that runs over several lines: the same speaker goes on
+            ts, who, body, _ = lines[-1]
+            lines[-1] = (ts, who, body + " " + raw.strip(), flat(body + " " + raw))
+    kept = []
+    for it in items:
+        ln = find_line(it.get("quote", ""), lines)
+        it["verified"] = bool(ln)
+        if not ln:
+            if not second:
+                kept.append(it)
+            continue
+        if ln[0]:
+            it["ts"] = ln[0][:8]
+        if labelled:
+            if ln[1] == "OTHER":
+                continue
+            if asked(it["quote"], ln[2]) and not it["who"].endswith(("_does", "_did")):
+                continue
+            side = "dave" if ln[1] == "DAVE" else "guest"
+            if not it["who"].startswith(side):
+                it["who_model"] = it["who"]
+                it["who"] = side + ("_does" if it["who"].endswith(("_does", "_did")) else "_says")
+            if it["who"] == "dave_does" and not FIRST_PERSON.search(ln[2]):
+                it["who_model"] = it.get("who_model") or "dave_does"
+                it["who"] = "dave_says"
+            if side == "dave":
+                it["dave_reaction"] = ""
+        kept.append(it)
+    return kept
+
+
+def extract(llm, title, text, sn, labelled=True):
     """Every part of one episode. Returns items, principles, the models used, parts that gave nothing, parts."""
     parts = chunks(text)
     queue = [(i + 1, p) for i, p in enumerate(parts)]
@@ -820,6 +976,7 @@ def extract(llm, title, text, sn):
         i, part = queue.pop(0)
         try:
             ans, model = llm.ask(PROMPT % {"areas": ", ".join(AREAS), "goals": ", ".join(GOALS), "title": title,
+                                           "voices": VOICES[labelled], "unclear": UNCLEAR[labelled],
                                            "part": i, "parts": len(parts), "text": part})
         except TooLong:
             lines = part.split("\n")
@@ -840,17 +997,18 @@ def extract(llm, title, text, sn):
         if isinstance(ans, dict):
             got = ans.get("items") if isinstance(ans.get("items"), list) else []
             big = ans.get("principles") if isinstance(ans.get("principles"), list) else []
-            first = [c for c in (clean(x) for x in got) if c]
+            first = anchor([c for c in (clean(x) for x in got) if c], part, labelled, False)
             items += first
             principles += [c for c in (clean_principle(x) for x in big) if c]
             if llm.budget_left() > 3:
                 found = "\n".join("- %s: %s" % (c["modality"], c["action_en"][:90]) for c in first) or "(nothing)"
                 try:
                     more, model2 = llm.ask(SECOND_PROMPT % {"areas": ", ".join(AREAS), "goals": ", ".join(GOALS),
+                                                            "voices": VOICES[labelled], "unclear": UNCLEAR[labelled],
                                                             "found": found, "title": title, "part": i,
                                                             "parts": len(parts), "text": part})
                     extra = more.get("items") if isinstance(more, dict) and isinstance(more.get("items"), list) else []
-                    add = [c for c in (clean(x) for x in extra) if c]
+                    add = anchor([c for c in (clean(x) for x in extra) if c], part, labelled, True)
                     for c in add:
                         c["second_look"] = True
                     items += add
@@ -931,6 +1089,18 @@ def main():
                 state["failed"][sn] = state["failed"].get(sn, 0) + 1
                 llm.note(sn, "page or transcript not read:", type(e).__name__, getattr(e, "code", ""))
                 continue
+            state["links"][sn] = ep.get("link") or ""
+            owner, share = file_owner(sn, eps, state["links"])
+            for k in share:
+                if k != owner:                # this page links another episode's transcript: what was read from it is not its own
+                    state["no_transcript"][k] = "the page links the transcript file of %s" % (owner or "another episode")
+                    if state["done"].pop(k, None) is not None or k == sn:
+                        log(k, "set aside:", state["no_transcript"][k])
+                    for f in DATA.glob("ep_%s.*" % k):
+                        f.unlink()
+            if owner != sn:
+                save_state(state)
+                continue
             if not paras or sum(len(b) for _, _, b in paras) < 3000:
                 state["no_transcript"][sn] = ep.get("date", "")
                 log(sn, "has no transcript")
@@ -939,7 +1109,7 @@ def main():
             try:
                 who, how = name_speakers(llm, title, paras)
                 text = render(paras, who)
-                items, principles, used, bad, nparts = extract(llm, title, text, sn)
+                items, principles, used, bad, nparts = extract(llm, title, text, sn, labelled=bool(who))
                 if not bad:
                     items = canon(items, names)
             except QuotaOver:
@@ -959,6 +1129,8 @@ def main():
             state["done"][sn] = {"schema": SCHEMA, "date": ep.get("date", ""), "items": len(items), "parts": nparts,
                                  "dave": sum(1 for x in items if x["who"].startswith("dave")),
                                  "principles": len(principles), "second_look": sum(1 for x in items if x.get("second_look")),
+                                 "proven": sum(1 for x in items if x.get("verified")),
+                                 "who_fixed": sum(1 for x in items if x.get("who_model")),
                                  "speakers_how": how, "read_at": run["at"]}
             state["failed"].pop(sn, None)
             run["episodes"].append(sn)
