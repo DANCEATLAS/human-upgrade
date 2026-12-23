@@ -186,7 +186,7 @@ PRINCIPLES
 Besides the items, give at most 3 big ideas of this part: a rule of life or a way of thinking that the
 speaker states or plainly lives by, of which single habits are only examples. For each:
 {"who": "dave" or "guest", "principle_en": "<one sentence>", "examples": ["<modality names from this part>"]}.
-None in this part: an empty list.
+Always look for them: most parts have at least one. None in this part: an empty list.
 
 Only what this text says. Invent nothing. Write the action and the benefit in your own words; only "quote" is copied.
 Answer with JSON only: {"items": [ ... ], "principles": [ ... ]}
@@ -198,25 +198,28 @@ PART %(part)d OF %(parts)d:
 
 FIELDS = PROMPT[PROMPT.index("FOR EACH ITEM"):PROMPT.index("PRINCIPLES\n")]
 
-SECOND_PROMPT = """You are checking another reader's work on ONE PART of a transcript of Dave Asprey's podcast
-"The Human Upgrade". The reader had to list EVERY modality in this part: every single thing a person takes,
-does, uses, applies, measures or avoids for body, mind or a long life.
+SECOND_PROMPT = """You are reading ONE PART of a transcript of Dave Asprey's podcast "The Human Upgrade" for the
+second time. A first reader already listed the modalities below: the single things a person takes, does, uses,
+applies, measures or avoids for body, mind or a long life. Your job is to catch what he missed.
 
 %(voices)s
-
-Readers usually miss: things said in passing or in half a sentence; things said as common knowledge ("we know
-that..."); warnings, which are things to avoid; the second or third thing named in one sentence; what a speaker
-says he himself does inside a story.
 
 ALREADY FOUND IN THIS PART:
 %(found)s
 
-Read the part again slowly. Return ONLY modalities that are missing from that list. Do not repeat one that is
-already there in other words.
-Be strict. A thing that is only mentioned, asked about, joked about, listed as an example, compared with
-something else, or told as a story about other people is NOT an item. Opinions, ideas, statistics, explanations
-and advertising are not items. An item needs a speaker who says that he does it, tells people to do it, or warns
-against it, and a "quote" that proves it. Nothing is missing: an empty list.
+Do two sweeps of the text.
+SWEEP 1, WHAT DAVE HIMSELF DOES. Go through Dave's own words one sentence at a time. Return EVERY thing he says
+in the first person that he himself does, did, takes, uses, wears, eats, drinks, measures or avoids, however
+small or far from the subject of the episode: "I use...", "I take...", "I always...", "I never...", "I rarely...",
+"I've been...", "my ... is...", "what I do is...". Each one is an item with "who" "dave_does", or "dave_did"
+when he says he stopped.
+SWEEP 2, RULES AND EXACT PROTOCOLS. Return every rule or warning that a speaker states as a fact of healthy
+living ("we know that sleeping in a cold bedroom improves sleep", "you are not supposed to exercise before bed",
+"never...", "always...", "don't..."), and every exact protocol a speaker gives: a dose, a number of minutes, a
+wavelength, a colour of light for a purpose, a time of day, a distance.
+
+Skip anything that is already in the list, even in other words. A thing that is only mentioned, asked about or
+joked about is not an item. Every item needs its "quote". Nothing missed: an empty list.
 
 """ + FIELDS + """Only what this text says. Invent nothing. Write the action and the benefit in your own words; only "quote" is copied.
 Answer with JSON only: {"items": [ ... ]}
@@ -916,8 +919,11 @@ def find_line(quote, lines):
     return best if size >= max(12, 0.6 * len(q)) else None
 
 
-def asked(quote, body):
-    """True when the sentence that holds the quote is a question."""
+ADDRESSEE = re.compile(r"\byou(?:'re| are| were| was| did| do| use| used| take| took| wear| wore| have been|'ve been| always| still)\b", re.I)
+
+
+def sentence_of(quote, body):
+    """The sentence of the line that holds the quote."""
     q = flat(quote)
     best, size = "", 0
     for sent in re.split(r"(?<=[.?!])\s+", body):
@@ -925,12 +931,13 @@ def asked(quote, body):
         m = difflib.SequenceMatcher(None, q, f, autojunk=False).find_longest_match(0, len(q), 0, len(f))
         if m.size > size:
             best, size = sent, m.size
-    return best.rstrip().rstrip('"\u201d').endswith("?")
+    return best
 
 
 def anchor(items, part, labelled, second):
     """Finds each item's quote in the text. The line it stands in says who spoke: that beats the model's word.
-    An added item with no proof, a thing said in an advertisement, and a thing only asked about are not kept."""
+    "I do" makes the speaker the doer; "you do", said to the other, makes the other one the doer; neither makes it
+    advice. An added item with no proof, a thing said in an advertisement, and a thing only asked about are not kept."""
     lines = []
     for raw in part.split("\n"):
         m = (LINE if labelled else BARE).match(raw)
@@ -949,19 +956,30 @@ def anchor(items, part, labelled, second):
             continue
         if ln[0]:
             it["ts"] = ln[0][:8]
+        keys = {w[:3] for w in re.findall(r"[a-z0-9]{3,}", " ".join((it["modality"], it.get("base", ""), it["product"])).lower())}
+        it["names_it"] = any(k in ln[3] for k in keys)    # the line of the proof names the thing itself
         if labelled:
             if ln[1] == "OTHER":
                 continue
-            if asked(it["quote"], ln[2]) and not it["who"].endswith(("_does", "_did")):
+            sent = sentence_of(it["quote"], ln[2])
+            does = it["who"].endswith(("_does", "_did"))
+            if sent.rstrip().rstrip('"\u201d').endswith("?") and not does:
                 continue
             side = "dave" if ln[1] == "DAVE" else "guest"
-            if not it["who"].startswith(side):
-                it["who_model"] = it["who"]
-                it["who"] = side + ("_does" if it["who"].endswith(("_does", "_did")) else "_says")
-            if it["who"] == "dave_does" and not FIRST_PERSON.search(ln[2]):
-                it["who_model"] = it.get("who_model") or "dave_does"
-                it["who"] = "dave_says"
-            if side == "dave":
+            was = it["who"]
+            if does:
+                if FIRST_PERSON.search(it["quote"] + " " + sent):
+                    it["who"] = side + ("_did" if was == "dave_did" and side == "dave" else "_does")
+                elif ADDRESSEE.search(it["quote"]):       # "you were wearing them before anybody": the other one is the doer
+                    other = "guest" if side == "dave" else "dave"
+                    it["who"] = other + "_does"
+                else:
+                    it["who"] = side + "_says"
+            else:
+                it["who"] = side + "_says"
+            if it["who"] != was:
+                it["who_model"] = was
+            if it["who"].startswith("dave"):
                 it["dave_reaction"] = ""
         kept.append(it)
     return kept
