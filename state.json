@@ -1,5 +1,18 @@
 {
  "done": {
+  "1418": {
+   "date": "2026-07-07",
+   "dave": 44,
+   "items": 64,
+   "parts": 8,
+   "principles": 14,
+   "proven": 62,
+   "read_at": "2026-12-24T00:39Z",
+   "schema": 4,
+   "second_look": 18,
+   "speakers_how": "model and counting agree",
+   "who_fixed": 6
+  },
   "1419": {
    "date": "2026-07-09",
    "dave": 25,
@@ -12,6 +25,19 @@
    "second_look": 2,
    "speakers_how": "model and counting agree",
    "who_fixed": 4
+  },
+  "1420": {
+   "date": "2026-07-14",
+   "dave": 14,
+   "items": 34,
+   "parts": 10,
+   "principles": 14,
+   "proven": 33,
+   "read_at": "2026-12-24T00:39Z",
+   "schema": 4,
+   "second_look": 9,
+   "speakers_how": "model and counting agree",
+   "who_fixed": 3
   },
   "1421": {
    "date": "2026-07-16",
@@ -511,7 +537,9 @@
  "episodes_known": 398,
  "failed": {},
  "links": {
+  "1418": "https://daveasprey.com/wp-content/uploads/2026/07/1418-Saunaspace-transcript.docx",
   "1419": "https://daveasprey.com/wp-content/uploads/2026/07/Perlmutter-transcript.docx",
+  "1420": "https://daveasprey.com/wp-content/uploads/2026/07/1420-Peter-McCullough-Transcript.docx",
   "1421": "https://daveasprey.com/wp-content/uploads/2026/07/1421-Nayan-Transcript.docx",
   "1423": "https://daveasprey.com/wp-content/uploads/2026/07/1423-Just-Thrive-transcript.docx",
   "1424": "https://daveasprey.com/wp-content/uploads/2026/07/1424-Alex-Tatem-Transcript.docx",
@@ -725,6 +753,62 @@
     "gemini-flash-lite-latest"
    ],
    "note": ""
+  },
+  {
+   "at": "2026-12-24T00:39Z",
+   "calls": 703,
+   "episodes": [
+    "1464",
+    "1441",
+    "1440",
+    "1437",
+    "1419",
+    "1465",
+    "1462",
+    "1461",
+    "1458",
+    "1457",
+    "1456",
+    "1455b",
+    "1455",
+    "1452",
+    "1451",
+    "1450",
+    "1448",
+    "1445",
+    "1444",
+    "1442",
+    "1439",
+    "1436",
+    "1435",
+    "1434",
+    "1433",
+    "1432",
+    "1431",
+    "1430",
+    "1429",
+    "1428",
+    "1427",
+    "1426",
+    "1425",
+    "1424",
+    "1423",
+    "1421",
+    "1420",
+    "1418"
+   ],
+   "errors": [
+    "gemini-3.5-flash-lite is over its quota: You exceeded your current quota, please check your plan and billing details. For more information on this erro"
+   ],
+   "event": "schedule",
+   "models": [
+    "gemini-3.5-flash-lite",
+    "gemini-3.1-flash-lite",
+    "gemini-3.1-flash-lite-preview",
+    "gemini-2.5-flash-lite",
+    "gemini-flash-lite-latest"
+   ],
+   "note": "stopped: the ceiling on minutes for this run"
   }
  ]
 }
