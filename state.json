@@ -120,14 +120,16 @@
   },
   "1445": {
    "date": "2026-10-13",
-   "dave": 27,
+   "dave": 25,
    "items": 33,
    "parts": 6,
-   "principles": 3,
-   "read_at": "2026-12-23T00:39Z",
-   "schema": 3,
+   "principles": 4,
+   "proven": 33,
+   "read_at": "2026-12-24T00:39Z",
+   "schema": 4,
    "second_look": 2,
-   "speakers_how": "one speaker"
+   "speakers_how": "no speaker names",
+   "who_fixed": 0
   },
   "1446": {
    "date": "2026-10-15",
@@ -144,36 +146,29 @@
   },
   "1448": {
    "date": "2026-10-22",
-   "dave": 14,
-   "items": 22,
+   "dave": 9,
+   "items": 21,
    "parts": 7,
-   "principles": 1,
-   "read_at": "2026-12-23T00:39Z",
-   "schema": 3,
+   "principles": 3,
+   "proven": 20,
+   "read_at": "2026-12-24T00:39Z",
+   "schema": 4,
    "second_look": 2,
-   "speakers_how": "one speaker"
-  },
-  "1449": {
-   "date": "2026-10-27",
-   "dave": 19,
-   "items": 23,
-   "parts": 7,
-   "principles": 5,
-   "read_at": "2026-12-23T00:39Z",
-   "schema": 3,
-   "second_look": 8,
-   "speakers_how": "one speaker"
+   "speakers_how": "no speaker names",
+   "who_fixed": 0
   },
   "1450": {
    "date": "2026-10-29",
-   "dave": 17,
-   "items": 34,
+   "dave": 11,
+   "items": 21,
    "parts": 6,
-   "principles": 4,
-   "read_at": "2026-12-23T00:39Z",
-   "schema": 3,
-   "second_look": 6,
-   "speakers_how": "model and counting agree"
+   "principles": 3,
+   "proven": 20,
+   "read_at": "2026-12-24T00:39Z",
+   "schema": 4,
+   "second_look": 2,
+   "speakers_how": "model and counting agree",
+   "who_fixed": 2
   },
   "1451": {
    "date": "2026-11-03",
@@ -352,7 +347,11 @@
   "1437": "https://daveasprey.com/wp-content/uploads/2026/09/Ep-1437-OneSkin-Transcript.docx",
   "1440": "https://daveasprey.com/wp-content/uploads/2026/09/Energybits-26-Transcript.docx",
   "1441": "https://daveasprey.com/wp-content/uploads/2026/09/Ep-1442-Siggi-Clavien-Transcript.docx",
+  "1445": "https://daveasprey.com/wp-content/uploads/2026/10/Kirin-Krishnan-Transcritp.docx",
   "1446": "https://daveasprey.com/wp-content/uploads/2026/10/Breus-Transcript.docx",
+  "1448": "https://daveasprey.com/wp-content/uploads/2026/10/1448-Transcript.docx",
+  "1449": "https://daveasprey.com/wp-content/uploads/2026/10/1448-Transcript.docx",
+  "1450": "https://daveasprey.com/wp-content/uploads/2026/10/Calorcub-transcript.docx",
   "1451": "https://daveasprey.com/wp-content/uploads/2026/11/1451-Triquetra-transcript.docx",
   "1452": "https://daveasprey.com/wp-content/uploads/2026/11/1452-Roman-Transcript.docx",
   "1453": "https://daveasprey.com/wp-content/uploads/2026/11/1453-Luke-Storey-Transcript.docx",
@@ -369,6 +368,7 @@
   "1465": "https://daveasprey.com/wp-content/uploads/2026/12/Pendelum-Transcript.docx"
  },
  "no_transcript": {
+  "1449": "the page links the transcript file of 1448",
   "1460": "the page links the transcript file of 1458"
  },
  "runs": [
