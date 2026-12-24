@@ -50,14 +50,16 @@
   },
   "1439": {
    "date": "2026-09-17",
-   "dave": 38,
-   "items": 52,
+   "dave": 28,
+   "items": 40,
    "parts": 6,
-   "principles": 3,
-   "read_at": "2026-12-23T00:39Z",
-   "schema": 3,
-   "second_look": 15,
-   "speakers_how": "model and counting agree"
+   "principles": 2,
+   "proven": 35,
+   "read_at": "2026-12-24T00:39Z",
+   "schema": 4,
+   "second_look": 6,
+   "speakers_how": "model and counting agree",
+   "who_fixed": 0
   },
   "1440": {
    "date": "2026-09-22",
@@ -87,36 +89,29 @@
   },
   "1442": {
    "date": "2026-10-01",
-   "dave": 15,
-   "items": 63,
+   "dave": 16,
+   "items": 44,
    "parts": 6,
    "principles": 1,
-   "read_at": "2026-12-23T00:39Z",
-   "schema": 3,
-   "second_look": 13,
-   "speakers_how": "model and counting agree"
-  },
-  "1443": {
-   "date": "2026-10-06",
-   "dave": 17,
-   "items": 51,
-   "parts": 6,
-   "principles": 4,
-   "read_at": "2026-12-23T00:39Z",
-   "schema": 3,
-   "second_look": 5,
-   "speakers_how": "model and counting agree"
+   "proven": 40,
+   "read_at": "2026-12-24T00:39Z",
+   "schema": 4,
+   "second_look": 1,
+   "speakers_how": "model and counting agree",
+   "who_fixed": 3
   },
   "1444": {
    "date": "2026-10-08",
    "dave": 15,
-   "items": 18,
+   "items": 17,
    "parts": 7,
-   "principles": 4,
-   "read_at": "2026-12-23T00:39Z",
-   "schema": 3,
-   "second_look": 0,
-   "speakers_how": "model and counting agree"
+   "principles": 1,
+   "proven": 17,
+   "read_at": "2026-12-24T00:39Z",
+   "schema": 4,
+   "second_look": 1,
+   "speakers_how": "model and counting agree",
+   "who_fixed": 1
   },
   "1445": {
    "date": "2026-10-13",
@@ -345,8 +340,12 @@
  "links": {
   "1419": "https://daveasprey.com/wp-content/uploads/2026/07/Perlmutter-transcript.docx",
   "1437": "https://daveasprey.com/wp-content/uploads/2026/09/Ep-1437-OneSkin-Transcript.docx",
+  "1439": "https://daveasprey.com/wp-content/uploads/2026/09/1439-Memory-Air-Transcript.docx",
   "1440": "https://daveasprey.com/wp-content/uploads/2026/09/Energybits-26-Transcript.docx",
   "1441": "https://daveasprey.com/wp-content/uploads/2026/09/Ep-1442-Siggi-Clavien-Transcript.docx",
+  "1442": "https://daveasprey.com/wp-content/uploads/2026/09/POD-1443-Young-Goose-Dave-Asprey-Transcript.docx",
+  "1443": "https://daveasprey.com/wp-content/uploads/2026/09/POD-1443-Young-Goose-Dave-Asprey-Transcript.docx",
+  "1444": "https://daveasprey.com/wp-content/uploads/2026/10/Julie-Ryan-Transcript.docx",
   "1445": "https://daveasprey.com/wp-content/uploads/2026/10/Kirin-Krishnan-Transcritp.docx",
   "1446": "https://daveasprey.com/wp-content/uploads/2026/10/Breus-Transcript.docx",
   "1448": "https://daveasprey.com/wp-content/uploads/2026/10/1448-Transcript.docx",
@@ -368,6 +367,7 @@
   "1465": "https://daveasprey.com/wp-content/uploads/2026/12/Pendelum-Transcript.docx"
  },
  "no_transcript": {
+  "1443": "the page links the transcript file of 1442",
   "1449": "the page links the transcript file of 1448",
   "1460": "the page links the transcript file of 1458"
  },
