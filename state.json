@@ -46,25 +46,29 @@
   },
   "1440": {
    "date": "2026-09-22",
-   "dave": 35,
-   "items": 46,
+   "dave": 20,
+   "items": 39,
    "parts": 9,
-   "principles": 5,
-   "read_at": "2026-12-23T00:39Z",
-   "schema": 3,
-   "second_look": 11,
-   "speakers_how": "model and counting agree"
+   "principles": 6,
+   "proven": 39,
+   "read_at": "2026-12-24T00:39Z",
+   "schema": 4,
+   "second_look": 5,
+   "speakers_how": "model and counting agree",
+   "who_fixed": 5
   },
   "1441": {
    "date": "2026-09-29",
-   "dave": 28,
-   "items": 46,
+   "dave": 26,
+   "items": 36,
    "parts": 8,
-   "principles": 7,
-   "read_at": "2026-12-23T00:39Z",
-   "schema": 3,
-   "second_look": 8,
-   "speakers_how": "model and counting agree"
+   "principles": 5,
+   "proven": 36,
+   "read_at": "2026-12-24T00:39Z",
+   "schema": 4,
+   "second_look": 1,
+   "speakers_how": "model and counting agree",
+   "who_fixed": 2
   },
   "1442": {
    "date": "2026-10-01",
@@ -294,14 +298,16 @@
   },
   "1464": {
    "date": "2026-12-17",
-   "dave": 21,
-   "items": 40,
+   "dave": 18,
+   "items": 32,
    "parts": 6,
-   "principles": 4,
-   "read_at": "2026-12-22T03:46Z",
-   "schema": 3,
-   "second_look": 8,
-   "speakers_how": "model and counting agree"
+   "principles": 5,
+   "proven": 31,
+   "read_at": "2026-12-24T00:39Z",
+   "schema": 4,
+   "second_look": 1,
+   "speakers_how": "model and counting agree",
+   "who_fixed": 2
   },
   "1465": {
    "date": "2026-12-22",
@@ -318,9 +324,12 @@
  "episodes_known": 398,
  "failed": {},
  "links": {
+  "1440": "https://daveasprey.com/wp-content/uploads/2026/09/Energybits-26-Transcript.docx",
+  "1441": "https://daveasprey.com/wp-content/uploads/2026/09/Ep-1442-Siggi-Clavien-Transcript.docx",
   "1446": "https://daveasprey.com/wp-content/uploads/2026/10/Breus-Transcript.docx",
   "1453": "https://daveasprey.com/wp-content/uploads/2026/11/1453-Luke-Storey-Transcript.docx",
-  "1463": "https://daveasprey.com/wp-content/uploads/2026/12/1463-Sunlighten-Transcript.docx"
+  "1463": "https://daveasprey.com/wp-content/uploads/2026/12/1463-Sunlighten-Transcript.docx",
+  "1464": "https://daveasprey.com/wp-content/uploads/2026/12/1464-The-Light-System-Transcript.docx"
  },
  "no_transcript": {},
  "runs": [
