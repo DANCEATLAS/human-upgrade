@@ -13,6 +13,45 @@
    "speakers_how": "model and counting agree",
    "who_fixed": 4
   },
+  "1431": {
+   "date": "2026-08-19",
+   "dave": 27,
+   "items": 34,
+   "parts": 8,
+   "principles": 2,
+   "proven": 34,
+   "read_at": "2026-12-24T00:39Z",
+   "schema": 4,
+   "second_look": 0,
+   "speakers_how": "model and counting agree",
+   "who_fixed": 1
+  },
+  "1432": {
+   "date": "2026-08-25",
+   "dave": 9,
+   "items": 44,
+   "parts": 8,
+   "principles": 8,
+   "proven": 44,
+   "read_at": "2026-12-24T00:39Z",
+   "schema": 4,
+   "second_look": 4,
+   "speakers_how": "model (counting was close)",
+   "who_fixed": 2
+  },
+  "1433": {
+   "date": "2026-08-27",
+   "dave": 18,
+   "items": 26,
+   "parts": 8,
+   "principles": 11,
+   "proven": 25,
+   "read_at": "2026-12-24T00:39Z",
+   "schema": 4,
+   "second_look": 1,
+   "speakers_how": "model and counting agree",
+   "who_fixed": 7
+  },
   "1434": {
    "date": "2026-09-01",
    "dave": 29,
@@ -356,6 +395,9 @@
  "failed": {},
  "links": {
   "1419": "https://daveasprey.com/wp-content/uploads/2026/07/Perlmutter-transcript.docx",
+  "1431": "https://daveasprey.com/wp-content/uploads/2026/08/1431-Patrick-Coles-Transcript.docx",
+  "1432": "https://daveasprey.com/wp-content/uploads/2026/08/1432-Jim-Kwik-Transcript.docx",
+  "1433": "https://daveasprey.com/wp-content/uploads/2026/08/Jonny-Miller-Transcript.docx",
   "1434": "https://daveasprey.com/wp-content/uploads/2026/08/Ep-1434-Dave-Solo-Transcript.docx",
   "1435": "https://daveasprey.com/wp-content/uploads/2026/09/Ep-1435-Jenny-McCarthy-Transcript.docx",
   "1436": "https://daveasprey.com/wp-content/uploads/2026/09/Karan-rajan-transcript.docx",
