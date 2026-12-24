@@ -257,46 +257,41 @@
   "1458": {
    "date": "2026-12-01",
    "dave": 1,
-   "items": 3,
+   "items": 1,
    "parts": 4,
    "principles": 1,
-   "read_at": "2026-12-23T00:39Z",
-   "schema": 3,
+   "proven": 1,
+   "read_at": "2026-12-24T00:39Z",
+   "schema": 4,
    "second_look": 0,
-   "speakers_how": "model and counting agree"
-  },
-  "1460": {
-   "date": "2026-12-03",
-   "dave": 2,
-   "items": 4,
-   "parts": 4,
-   "principles": 1,
-   "read_at": "2026-12-23T00:39Z",
-   "schema": 3,
-   "second_look": 0,
-   "speakers_how": "model and counting agree"
+   "speakers_how": "model and counting agree",
+   "who_fixed": 0
   },
   "1461": {
    "date": "2026-12-08",
-   "dave": 26,
-   "items": 54,
+   "dave": 23,
+   "items": 40,
    "parts": 7,
-   "principles": 6,
-   "read_at": "2026-12-23T00:39Z",
-   "schema": 3,
-   "second_look": 8,
-   "speakers_how": "model and counting agree"
+   "principles": 5,
+   "proven": 40,
+   "read_at": "2026-12-24T00:39Z",
+   "schema": 4,
+   "second_look": 0,
+   "speakers_how": "model and counting agree",
+   "who_fixed": 5
   },
   "1462": {
    "date": "2026-12-10",
-   "dave": 19,
-   "items": 44,
+   "dave": 14,
+   "items": 29,
    "parts": 6,
-   "principles": 6,
-   "read_at": "2026-12-23T00:39Z",
-   "schema": 3,
-   "second_look": 8,
-   "speakers_how": "model and counting agree"
+   "principles": 4,
+   "proven": 26,
+   "read_at": "2026-12-24T00:39Z",
+   "schema": 4,
+   "second_look": 0,
+   "speakers_how": "model and counting agree",
+   "who_fixed": 0
   },
   "1463": {
    "date": "2026-12-15",
@@ -347,11 +342,17 @@
   "1441": "https://daveasprey.com/wp-content/uploads/2026/09/Ep-1442-Siggi-Clavien-Transcript.docx",
   "1446": "https://daveasprey.com/wp-content/uploads/2026/10/Breus-Transcript.docx",
   "1453": "https://daveasprey.com/wp-content/uploads/2026/11/1453-Luke-Storey-Transcript.docx",
+  "1458": "https://daveasprey.com/wp-content/uploads/2026/11/1459-Richard-Dolan-Transcript.docx",
+  "1460": "https://daveasprey.com/wp-content/uploads/2026/11/1459-Richard-Dolan-Transcript.docx",
+  "1461": "https://daveasprey.com/wp-content/uploads/2026/12/1461-Muse-Transcript.docx",
+  "1462": "https://daveasprey.com/wp-content/uploads/2026/12/1462-Daymond-John-Transcript.docx",
   "1463": "https://daveasprey.com/wp-content/uploads/2026/12/1463-Sunlighten-Transcript.docx",
   "1464": "https://daveasprey.com/wp-content/uploads/2026/12/1464-The-Light-System-Transcript.docx",
   "1465": "https://daveasprey.com/wp-content/uploads/2026/12/Pendelum-Transcript.docx"
  },
- "no_transcript": {},
+ "no_transcript": {
+  "1460": "the page links the transcript file of 1458"
+ },
  "runs": [
   {
    "at": "2026-12-22T02:32Z",
