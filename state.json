@@ -13,6 +13,45 @@
    "speakers_how": "model and counting agree",
    "who_fixed": 4
   },
+  "1425": {
+   "date": "2026-07-30",
+   "dave": 28,
+   "items": 32,
+   "parts": 7,
+   "principles": 10,
+   "proven": 32,
+   "read_at": "2026-12-24T00:39Z",
+   "schema": 4,
+   "second_look": 14,
+   "speakers_how": "model and counting agree",
+   "who_fixed": 0
+  },
+  "1426": {
+   "date": "2026-08-03",
+   "dave": 36,
+   "items": 46,
+   "parts": 10,
+   "principles": 15,
+   "proven": 46,
+   "read_at": "2026-12-24T00:39Z",
+   "schema": 4,
+   "second_look": 14,
+   "speakers_how": "model and counting agree",
+   "who_fixed": 8
+  },
+  "1427": {
+   "date": "2026-08-06",
+   "dave": 17,
+   "items": 28,
+   "parts": 8,
+   "principles": 14,
+   "proven": 28,
+   "read_at": "2026-12-24T00:39Z",
+   "schema": 4,
+   "second_look": 12,
+   "speakers_how": "model and counting agree",
+   "who_fixed": 5
+  },
   "1428": {
    "date": "2026-08-10",
    "dave": 6,
@@ -434,6 +473,9 @@
  "failed": {},
  "links": {
   "1419": "https://daveasprey.com/wp-content/uploads/2026/07/Perlmutter-transcript.docx",
+  "1425": "https://daveasprey.com/wp-content/uploads/2026/07/Igniton-Transcript.docx",
+  "1426": "https://daveasprey.com/wp-content/uploads/2026/08/1426-Resbiotic-Transcript.docx",
+  "1427": "https://daveasprey.com/wp-content/uploads/2026/08/1427-Regena-Transcript.docx",
   "1428": "https://daveasprey.com/wp-content/uploads/2026/08/1428-Greer-Transcript.docx",
   "1429": "https://daveasprey.com/wp-content/uploads/2026/08/1429-Racetams-Transcript.docx",
   "1430": "https://daveasprey.com/wp-content/uploads/2026/08/1430-Gabby-Reece-Transcript.docx",
