@@ -1,5 +1,44 @@
 {
  "done": {
+  "1376": {
+   "date": "2026-02-12",
+   "dave": 33,
+   "items": 43,
+   "parts": 6,
+   "principles": 8,
+   "proven": 41,
+   "read_at": "2026-12-25T00:34Z",
+   "schema": 4,
+   "second_look": 13,
+   "speakers_how": "named in the transcript",
+   "who_fixed": 8
+  },
+  "1380": {
+   "date": "2026-02-26",
+   "dave": 32,
+   "items": 48,
+   "parts": 8,
+   "principles": 13,
+   "proven": 46,
+   "read_at": "2026-12-25T00:34Z",
+   "schema": 4,
+   "second_look": 13,
+   "speakers_how": "named in the transcript",
+   "who_fixed": 3
+  },
+  "1381": {
+   "date": "2026-03-03",
+   "dave": 30,
+   "items": 46,
+   "parts": 7,
+   "principles": 13,
+   "proven": 46,
+   "read_at": "2026-12-25T00:34Z",
+   "schema": 4,
+   "second_look": 14,
+   "speakers_how": "named in the transcript",
+   "who_fixed": 1
+  },
   "1383": {
    "date": "2026-03-09",
    "dave": 14,
@@ -966,6 +1005,9 @@
  "episodes_known": 398,
  "failed": {},
  "links": {
+  "1376": "https://daveasprey.com/wp-content/uploads/2026/02/1376_boncharge_transcript.docx",
+  "1380": "https://daveasprey.com/wp-content/uploads/2026/02/1380-biolongevity-labs-transcript.docx",
+  "1381": "https://daveasprey.com/wp-content/uploads/2026/03/1381-Anil-Transcript.docx",
   "1383": "https://daveasprey.com/wp-content/uploads/2026/03/1383-Tom-v1.docx",
   "1384": "https://daveasprey.com/wp-content/uploads/2026/03/1384-Houman-Transcript.docx",
   "1385": "https://daveasprey.com/wp-content/uploads/2026/03/1385-The-Lighting-System-Transcript.docx",
