@@ -26,6 +26,45 @@
    "speakers_how": "named in the transcript",
    "who_fixed": 0
   },
+  "1399": {
+   "date": "2026-05-05",
+   "dave": 32,
+   "items": 43,
+   "parts": 7,
+   "principles": 6,
+   "proven": 43,
+   "read_at": "2026-12-25T00:34Z",
+   "schema": 4,
+   "second_look": 2,
+   "speakers_how": "named in the transcript",
+   "who_fixed": 0
+  },
+  "1400": {
+   "date": "2026-05-07",
+   "dave": 7,
+   "items": 17,
+   "parts": 4,
+   "principles": 2,
+   "proven": 15,
+   "read_at": "2026-12-25T00:34Z",
+   "schema": 4,
+   "second_look": 2,
+   "speakers_how": "model and counting agree",
+   "who_fixed": 0
+  },
+  "1401": {
+   "date": "2026-05-12",
+   "dave": 10,
+   "items": 35,
+   "parts": 10,
+   "principles": 5,
+   "proven": 34,
+   "read_at": "2026-12-25T00:34Z",
+   "schema": 4,
+   "second_look": 4,
+   "speakers_how": "model and counting agree",
+   "who_fixed": 4
+  },
   "1402": {
    "date": "2026-05-14",
    "dave": 35,
@@ -773,6 +812,9 @@
  "links": {
   "1385": "https://daveasprey.com/wp-content/uploads/2026/03/1385-The-Lighting-System-Transcript.docx",
   "1394": "https://daveasprey.com/wp-content/uploads/2026/04/1394-Active-Skin-Repair-Transcript.docx",
+  "1399": "https://daveasprey.com/wp-content/uploads/2026/05/1399-Kara-Fitzgerald-Trancript.docx",
+  "1400": "https://daveasprey.com/wp-content/uploads/2026/05/1400-Quantum-Upgrade-Transcript.docx",
+  "1401": "https://daveasprey.com/wp-content/uploads/2026/05/1401-John-Gray-Transcript.docx",
   "1402": "https://daveasprey.com/wp-content/uploads/2026/05/1402-Will-Harlow-Transcript.docx",
   "1403": "https://daveasprey.com/wp-content/uploads/2026/05/1402-THU-Molly-Maloof-Transcript.docx",
   "1404": "https://daveasprey.com/wp-content/uploads/2026/05/1404-Timeline-Transcript.docx",
