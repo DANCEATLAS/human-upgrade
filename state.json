@@ -13,6 +13,45 @@
    "speakers_how": "the guest addresses Dave by name (the model said Speaker)",
    "who_fixed": 4
   },
+  "1388": {
+   "date": "2026-03-26",
+   "dave": 24,
+   "items": 46,
+   "parts": 8,
+   "principles": 8,
+   "proven": 44,
+   "read_at": "2026-12-25T00:34Z",
+   "schema": 4,
+   "second_look": 4,
+   "speakers_how": "model and counting agree",
+   "who_fixed": 5
+  },
+  "1390": {
+   "date": "2026-04-02",
+   "dave": 23,
+   "items": 32,
+   "parts": 6,
+   "principles": 4,
+   "proven": 31,
+   "read_at": "2026-12-25T00:34Z",
+   "schema": 4,
+   "second_look": 3,
+   "speakers_how": "model and counting agree",
+   "who_fixed": 2
+  },
+  "1391": {
+   "date": "2026-04-07",
+   "dave": 12,
+   "items": 17,
+   "parts": 5,
+   "principles": 2,
+   "proven": 17,
+   "read_at": "2026-12-25T00:34Z",
+   "schema": 4,
+   "second_look": 4,
+   "speakers_how": "model and counting agree",
+   "who_fixed": 1
+  },
   "1392": {
    "date": "2026-04-09",
    "dave": 47,
@@ -889,6 +928,9 @@
  "failed": {},
  "links": {
   "1385": "https://daveasprey.com/wp-content/uploads/2026/03/1385-The-Lighting-System-Transcript.docx",
+  "1388": "https://daveasprey.com/wp-content/uploads/2026/03/Arthur-Brooks-Transcript.docx",
+  "1390": "https://daveasprey.com/wp-content/uploads/2026/04/Tracy-Transcript.docx",
+  "1391": "https://daveasprey.com/wp-content/uploads/2026/04/1391c-caitlin-transcript.docx",
   "1392": "https://daveasprey.com/wp-content/uploads/2026/04/Sarah-Daccarett-Transcript.docx",
   "1393": "https://daveasprey.com/wp-content/uploads/2026/04/1393-Jim-ONeill-Transcript.docx",
   "1394": "https://daveasprey.com/wp-content/uploads/2026/04/1394-Active-Skin-Repair-Transcript.docx",
