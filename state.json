@@ -13,6 +13,32 @@
    "speakers_how": "the guest addresses Dave by name (the model said Speaker)",
    "who_fixed": 4
   },
+  "1392": {
+   "date": "2026-04-09",
+   "dave": 47,
+   "items": 69,
+   "parts": 9,
+   "principles": 7,
+   "proven": 60,
+   "read_at": "2026-12-25T00:34Z",
+   "schema": 4,
+   "second_look": 0,
+   "speakers_how": "model and counting agree",
+   "who_fixed": 5
+  },
+  "1393": {
+   "date": "2026-04-14",
+   "dave": 7,
+   "items": 25,
+   "parts": 4,
+   "principles": 0,
+   "proven": 25,
+   "read_at": "2026-12-25T00:34Z",
+   "schema": 4,
+   "second_look": 1,
+   "speakers_how": "named in the transcript",
+   "who_fixed": 2
+  },
   "1394": {
    "date": "2026-04-16",
    "dave": 12,
@@ -25,6 +51,19 @@
    "second_look": 4,
    "speakers_how": "named in the transcript",
    "who_fixed": 0
+  },
+  "1395": {
+   "date": "2026-04-21",
+   "dave": 17,
+   "items": 42,
+   "parts": 7,
+   "principles": 8,
+   "proven": 39,
+   "read_at": "2026-12-25T00:34Z",
+   "schema": 4,
+   "second_look": 6,
+   "speakers_how": "counting only, clear",
+   "who_fixed": 4
   },
   "1396": {
    "date": "2026-04-23",
@@ -850,7 +889,10 @@
  "failed": {},
  "links": {
   "1385": "https://daveasprey.com/wp-content/uploads/2026/03/1385-The-Lighting-System-Transcript.docx",
+  "1392": "https://daveasprey.com/wp-content/uploads/2026/04/Sarah-Daccarett-Transcript.docx",
+  "1393": "https://daveasprey.com/wp-content/uploads/2026/04/1393-Jim-ONeill-Transcript.docx",
   "1394": "https://daveasprey.com/wp-content/uploads/2026/04/1394-Active-Skin-Repair-Transcript.docx",
+  "1395": "https://daveasprey.com/wp-content/uploads/2026/04/1395-Jason-Fung-Transcript.docx",
   "1396": "https://daveasprey.com/wp-content/uploads/2026/04/1396-Tommy-Wood-Transcript.docx",
   "1397": "https://daveasprey.com/wp-content/uploads/2026/04/1397-Cynthia-Thurlow-Transcript.docx",
   "1398": "https://daveasprey.com/wp-content/uploads/2026/04/1398-Brad-Pitzele-Transcript.docx",
