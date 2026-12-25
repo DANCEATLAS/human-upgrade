@@ -1,5 +1,44 @@
 {
  "done": {
+  "1373": {
+   "date": "2026-02-03",
+   "dave": 25,
+   "items": 43,
+   "parts": 8,
+   "principles": 15,
+   "proven": 41,
+   "read_at": "2026-12-25T00:34Z",
+   "schema": 4,
+   "second_look": 12,
+   "speakers_how": "named in the transcript",
+   "who_fixed": 3
+  },
+  "1374": {
+   "date": "2026-02-05",
+   "dave": 29,
+   "items": 41,
+   "parts": 7,
+   "principles": 11,
+   "proven": 40,
+   "read_at": "2026-12-25T00:34Z",
+   "schema": 4,
+   "second_look": 11,
+   "speakers_how": "named in the transcript",
+   "who_fixed": 5
+  },
+  "1375": {
+   "date": "2026-02-10",
+   "dave": 51,
+   "items": 78,
+   "parts": 8,
+   "principles": 15,
+   "proven": 76,
+   "read_at": "2026-12-25T00:34Z",
+   "schema": 4,
+   "second_look": 27,
+   "speakers_how": "model (counting was close)",
+   "who_fixed": 4
+  },
   "1376": {
    "date": "2026-02-12",
    "dave": 33,
@@ -1005,6 +1044,9 @@
  "episodes_known": 398,
  "failed": {},
  "links": {
+  "1373": "https://daveasprey.com/wp-content/uploads/2026/02/1373_valter-longo-transcript.docx",
+  "1374": "https://daveasprey.com/wp-content/uploads/2026/02/1374_STEMREGEN_Transcript.docx",
+  "1375": "https://daveasprey.com/wp-content/uploads/2026/02/1375-Dylan-Transcript.docx",
   "1376": "https://daveasprey.com/wp-content/uploads/2026/02/1376_boncharge_transcript.docx",
   "1380": "https://daveasprey.com/wp-content/uploads/2026/02/1380-biolongevity-labs-transcript.docx",
   "1381": "https://daveasprey.com/wp-content/uploads/2026/03/1381-Anil-Transcript.docx",
