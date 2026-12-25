@@ -1,5 +1,31 @@
 {
  "done": {
+  "1371": {
+   "date": "2026-01-29",
+   "dave": 20,
+   "items": 25,
+   "parts": 8,
+   "principles": 14,
+   "proven": 25,
+   "read_at": "2026-12-25T00:34Z",
+   "schema": 4,
+   "second_look": 9,
+   "speakers_how": "named in the transcript",
+   "who_fixed": 1
+  },
+  "1372": {
+   "date": "2026-01-30",
+   "dave": 35,
+   "items": 51,
+   "parts": 8,
+   "principles": 11,
+   "proven": 50,
+   "read_at": "2026-12-25T00:34Z",
+   "schema": 4,
+   "second_look": 16,
+   "speakers_how": "model and counting agree",
+   "who_fixed": 6
+  },
   "1373": {
    "date": "2026-02-03",
    "dave": 25,
@@ -1044,6 +1070,8 @@
  "episodes_known": 398,
  "failed": {},
  "links": {
+  "1371": "https://daveasprey.com/wp-content/uploads/2026/01/Zoltan_Istvan_transcript.docx",
+  "1372": "https://daveasprey.com/wp-content/uploads/2026/01/1372_Chris_Buress_Transcript.docx",
   "1373": "https://daveasprey.com/wp-content/uploads/2026/02/1373_valter-longo-transcript.docx",
   "1374": "https://daveasprey.com/wp-content/uploads/2026/02/1374_STEMREGEN_Transcript.docx",
   "1375": "https://daveasprey.com/wp-content/uploads/2026/02/1375-Dylan-Transcript.docx",
@@ -1342,6 +1370,65 @@
     "1421",
     "1420",
     "1418"
+   ],
+   "errors": [
+    "gemini-3.5-flash-lite is over its quota: You exceeded your current quota, please check your plan and billing details. For more information on this erro"
+   ],
+   "event": "schedule",
+   "models": [
+    "gemini-3.5-flash-lite",
+    "gemini-3.1-flash-lite",
+    "gemini-3.1-flash-lite-preview",
+    "gemini-2.5-flash-lite",
+    "gemini-flash-lite-latest"
+   ],
+   "note": "stopped: the ceiling on minutes for this run"
+  },
+  {
+   "at": "2026-12-25T00:34Z",
+   "calls": 654,
+   "episodes": [
+    "1412",
+    "1409",
+    "1405",
+    "1394",
+    "1385",
+    "1417",
+    "1416",
+    "1415",
+    "1414",
+    "1413",
+    "1411",
+    "1410",
+    "1408",
+    "1407",
+    "1406",
+    "1404",
+    "1403",
+    "1402",
+    "1401",
+    "1400",
+    "1399",
+    "1398",
+    "1397",
+    "1396",
+    "1395",
+    "1393",
+    "1392",
+    "1391",
+    "1390",
+    "1388",
+    "1387",
+    "1384",
+    "1383",
+    "1381",
+    "1380",
+    "1376",
+    "1375",
+    "1374",
+    "1373",
+    "1372",
+    "1371"
    ],
    "errors": [
     "gemini-3.5-flash-lite is over its quota: You exceeded your current quota, please check your plan and billing details. For more information on this erro"
