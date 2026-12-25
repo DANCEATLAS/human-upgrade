@@ -1,5 +1,31 @@
 {
  "done": {
+  "1385": {
+   "date": "2026-03-17",
+   "dave": 20,
+   "items": 27,
+   "parts": 7,
+   "principles": 6,
+   "proven": 24,
+   "read_at": "2026-12-25T00:34Z",
+   "schema": 4,
+   "second_look": 1,
+   "speakers_how": "the guest addresses Dave by name (the model said Speaker)",
+   "who_fixed": 4
+  },
+  "1394": {
+   "date": "2026-04-16",
+   "dave": 12,
+   "items": 14,
+   "parts": 5,
+   "principles": 1,
+   "proven": 14,
+   "read_at": "2026-12-25T00:34Z",
+   "schema": 4,
+   "second_look": 4,
+   "speakers_how": "named in the transcript",
+   "who_fixed": 0
+  },
   "1405": {
    "date": "2026-05-22",
    "dave": 1,
@@ -38,6 +64,19 @@
    "second_look": 5,
    "speakers_how": "model and counting agree",
    "who_fixed": 4
+  },
+  "1417": {
+   "date": "2026-07-02",
+   "dave": 45,
+   "items": 84,
+   "parts": 9,
+   "principles": 12,
+   "proven": 76,
+   "read_at": "2026-12-25T00:34Z",
+   "schema": 4,
+   "second_look": 1,
+   "speakers_how": "model and counting agree",
+   "who_fixed": 6
   },
   "1418": {
    "date": "2026-07-07",
@@ -576,9 +615,12 @@
  "episodes_known": 398,
  "failed": {},
  "links": {
+  "1385": "https://daveasprey.com/wp-content/uploads/2026/03/1385-The-Lighting-System-Transcript.docx",
+  "1394": "https://daveasprey.com/wp-content/uploads/2026/04/1394-Active-Skin-Repair-Transcript.docx",
   "1405": "https://daveasprey.com/wp-content/uploads/2026/05/THU-1405-BrainTap-Transcript.docx",
   "1409": "https://daveasprey.com/wp-content/uploads/2026/06/1409-mara-labs-transcript.docx",
   "1412": "https://daveasprey.com/wp-content/uploads/2026/06/1412-Transcript-Michael-Christopher.docx",
+  "1417": "https://daveasprey.com/wp-content/uploads/2026/07/1417-Ben-Azadi-Transcript.docx",
   "1418": "https://daveasprey.com/wp-content/uploads/2026/07/1418-Saunaspace-transcript.docx",
   "1419": "https://daveasprey.com/wp-content/uploads/2026/07/Perlmutter-transcript.docx",
   "1420": "https://daveasprey.com/wp-content/uploads/2026/07/1420-Peter-McCullough-Transcript.docx",
