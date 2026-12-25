@@ -26,6 +26,45 @@
    "speakers_how": "named in the transcript",
    "who_fixed": 0
   },
+  "1402": {
+   "date": "2026-05-14",
+   "dave": 35,
+   "items": 68,
+   "parts": 8,
+   "principles": 7,
+   "proven": 63,
+   "read_at": "2026-12-25T00:34Z",
+   "schema": 4,
+   "second_look": 8,
+   "speakers_how": "model and counting agree",
+   "who_fixed": 6
+  },
+  "1403": {
+   "date": "2026-05-19",
+   "dave": 26,
+   "items": 75,
+   "parts": 7,
+   "principles": 5,
+   "proven": 75,
+   "read_at": "2026-12-25T00:34Z",
+   "schema": 4,
+   "second_look": 7,
+   "speakers_how": "model and counting agree",
+   "who_fixed": 1
+  },
+  "1404": {
+   "date": "2026-05-21",
+   "dave": 28,
+   "items": 32,
+   "parts": 6,
+   "principles": 5,
+   "proven": 30,
+   "read_at": "2026-12-25T00:34Z",
+   "schema": 4,
+   "second_look": 1,
+   "speakers_how": "named in the transcript",
+   "who_fixed": 2
+  },
   "1405": {
    "date": "2026-05-22",
    "dave": 1,
@@ -734,6 +773,9 @@
  "links": {
   "1385": "https://daveasprey.com/wp-content/uploads/2026/03/1385-The-Lighting-System-Transcript.docx",
   "1394": "https://daveasprey.com/wp-content/uploads/2026/04/1394-Active-Skin-Repair-Transcript.docx",
+  "1402": "https://daveasprey.com/wp-content/uploads/2026/05/1402-Will-Harlow-Transcript.docx",
+  "1403": "https://daveasprey.com/wp-content/uploads/2026/05/1402-THU-Molly-Maloof-Transcript.docx",
+  "1404": "https://daveasprey.com/wp-content/uploads/2026/05/1404-Timeline-Transcript.docx",
   "1405": "https://daveasprey.com/wp-content/uploads/2026/05/THU-1405-BrainTap-Transcript.docx",
   "1406": "https://daveasprey.com/wp-content/uploads/2026/05/1405-Jessica-Peatross-Transcript.docx",
   "1407": "https://daveasprey.com/wp-content/uploads/2026/05/EP_1406_Andrew-Salzman-Transcript.docx",
