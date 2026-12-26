@@ -13,6 +13,19 @@
    "speakers_how": "named in the transcript",
    "who_fixed": 8
   },
+  "1349": {
+   "date": "2025-11-25",
+   "dave": 10,
+   "items": 21,
+   "parts": 5,
+   "principles": 6,
+   "proven": 20,
+   "read_at": "2026-12-26T00:25Z",
+   "schema": 4,
+   "second_look": 2,
+   "speakers_how": "named in the transcript",
+   "who_fixed": 3
+  },
   "1350": {
    "date": "2025-11-29",
    "dave": 51,
@@ -25,6 +38,32 @@
    "second_look": 8,
    "speakers_how": "model and counting agree",
    "who_fixed": 7
+  },
+  "1351": {
+   "date": "2025-11-28",
+   "dave": 16,
+   "items": 24,
+   "parts": 6,
+   "principles": 5,
+   "proven": 22,
+   "read_at": "2026-12-26T00:25Z",
+   "schema": 4,
+   "second_look": 2,
+   "speakers_how": "named in the transcript",
+   "who_fixed": 2
+  },
+  "1352": {
+   "date": "2025-12-02",
+   "dave": 15,
+   "items": 39,
+   "parts": 6,
+   "principles": 6,
+   "proven": 39,
+   "read_at": "2026-12-26T00:25Z",
+   "schema": 4,
+   "second_look": 2,
+   "speakers_how": "no speaker names",
+   "who_fixed": 0
   },
   "1353": {
    "date": "2025-12-04",
@@ -1268,7 +1307,10 @@
  },
  "links": {
   "1330": "https://daveasprey.com/wp-content/uploads/2025/09/EP_1330_ENERGY_BITs_Transcript.html",
+  "1349": "https://daveasprey.com/wp-content/uploads/2025/11/EP_1350_ISHAN_SHIVANAND_transcript.docx",
   "1350": "https://daveasprey.com/wp-content/uploads/2025/11/EP_1351_CAMERON_CHESTNUT_Transcript.docx",
+  "1351": "https://daveasprey.com/wp-content/uploads/2025/11/EP_1351_POWER_PLATE_Transcript.docx",
+  "1352": "https://daveasprey.com/wp-content/uploads/2025/12/EP_1352_RAFAELE_G_ART19.docx",
   "1353": "https://daveasprey.com/wp-content/uploads/2025/12/EP_1353_BioHARVEST_Transcript.docx",
   "1354": "https://daveasprey.com/wp-content/uploads/2025/12/EP_1354_AURO_WELLNESS_Transcript.docx",
   "1355": "https://daveasprey.com/wp-content/uploads/2025/12/EP_1355_JON_HACKER_Transcript.docx",
