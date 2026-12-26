@@ -14,6 +14,48 @@
    "speakers_how": "named in the transcript",
    "who_fixed": 10
   },
+  "1261": {
+   "date": "2025-03-18",
+   "dave": 27,
+   "items": 38,
+   "parts": 9,
+   "principles": 18,
+   "proven": 38,
+   "read_at": "2026-12-26T15:10Z",
+   "redo": 0,
+   "schema": 4,
+   "second_look": 13,
+   "speakers_how": "named in the transcript",
+   "who_fixed": 5
+  },
+  "1262": {
+   "date": "2025-03-20",
+   "dave": 24,
+   "items": 45,
+   "parts": 11,
+   "principles": 21,
+   "proven": 45,
+   "read_at": "2026-12-26T15:10Z",
+   "redo": 0,
+   "schema": 4,
+   "second_look": 14,
+   "speakers_how": "model and counting agree",
+   "who_fixed": 3
+  },
+  "1263": {
+   "date": "2025-03-25",
+   "dave": 24,
+   "items": 59,
+   "parts": 8,
+   "principles": 13,
+   "proven": 59,
+   "read_at": "2026-12-26T15:10Z",
+   "redo": 0,
+   "schema": 4,
+   "second_look": 22,
+   "speakers_how": "named in the transcript",
+   "who_fixed": 1
+  },
   "1264": {
    "date": "2025-03-27",
    "dave": 44,
@@ -2194,6 +2236,9 @@
  },
  "links": {
   "1243": "https://daveasprey.com/wp-content/uploads/2025/01/EP_1243_SANDRA_KAUFMAN_MD_Transcript.pdf",
+  "1261": "https://daveasprey.com/wp-content/uploads/2025/03/EP_1261_SCOTT_BARRY_KAUFMAN_Transcript.docx",
+  "1262": "https://daveasprey.com/wp-content/uploads/2025/03/EP_1262_MARK_GOBER_Transcript.docx",
+  "1263": "https://daveasprey.com/wp-content/uploads/2025/03/EP_1263_DREW_RAMSEY_Transcript.docx",
   "1264": "https://daveasprey.com/wp-content/uploads/2025/03/EP_1256_FATTY_15_Transcript.docx",
   "1265": "https://daveasprey.com/wp-content/uploads/2025/03/EP_1265_OMNI-BIOTIC_Transcript.docx",
   "1266": "https://daveasprey.com/wp-content/uploads/2025/04/EP_1264_JENNIFER_COHEN_Transcript.docx",
