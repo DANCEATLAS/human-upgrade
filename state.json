@@ -13,6 +13,45 @@
    "speakers_how": "named in the transcript",
    "who_fixed": 8
   },
+  "1338": {
+   "date": "2025-10-21",
+   "dave": 18,
+   "items": 40,
+   "parts": 6,
+   "principles": 7,
+   "proven": 37,
+   "read_at": "2026-12-26T00:25Z",
+   "schema": 4,
+   "second_look": 2,
+   "speakers_how": "model (counting was close)",
+   "who_fixed": 3
+  },
+  "1340": {
+   "date": "2025-10-28",
+   "dave": 30,
+   "items": 38,
+   "parts": 5,
+   "principles": 5,
+   "proven": 38,
+   "read_at": "2026-12-26T00:25Z",
+   "schema": 4,
+   "second_look": 6,
+   "speakers_how": "named in the transcript",
+   "who_fixed": 1
+  },
+  "1341": {
+   "date": "2025-10-30",
+   "dave": 17,
+   "items": 31,
+   "parts": 9,
+   "principles": 10,
+   "proven": 30,
+   "read_at": "2026-12-26T00:25Z",
+   "schema": 4,
+   "second_look": 4,
+   "speakers_how": "model and counting agree",
+   "who_fixed": 5
+  },
   "1342": {
    "date": "2025-10-31",
    "dave": 9,
@@ -1385,6 +1424,10 @@
  },
  "links": {
   "1330": "https://daveasprey.com/wp-content/uploads/2025/09/EP_1330_ENERGY_BITs_Transcript.html",
+  "1338": "https://daveasprey.com/wp-content/uploads/2025/10/MC_EP_1339_CALROY_transcript.docx",
+  "1339": "https://daveasprey.com/wp-content/uploads/2025/10/EP_1339_DAVE_Nicotine_Pt.2_Transcript.html",
+  "1340": "https://daveasprey.com/wp-content/uploads/2025/10/EP_1340_LEN_MAY_Transcript.html",
+  "1341": "https://daveasprey.com/wp-content/uploads/2025/10/EP-1347-ROLLIN-McCRATY-Transcriopt.docx",
   "1342": "https://daveasprey.com/wp-content/uploads/2025/10/EP_1342_QUANTUM_UPGRADE_Transcript.docx",
   "1343": "https://daveasprey.com/wp-content/uploads/2025/11/EP_1343_HARRY_MASSEY_Transcript.docx",
   "1345": "https://daveasprey.com/wp-content/uploads/2025/11/EP_1345_DAVID_BAYER_Transcript.docx",
@@ -1496,6 +1539,7 @@
   "1465": "https://daveasprey.com/wp-content/uploads/2026/12/Pendelum-Transcript.docx"
  },
  "no_transcript": {
+  "1339": "2025-10-23",
   "1443": "the page links the transcript file of 1442",
   "1449": "the page links the transcript file of 1448",
   "1460": "the page links the transcript file of 1458"
