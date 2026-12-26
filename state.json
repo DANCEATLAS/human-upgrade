@@ -13,6 +13,45 @@
    "speakers_how": "named in the transcript",
    "who_fixed": 8
   },
+  "1346": {
+   "date": "2025-11-13",
+   "dave": 38,
+   "items": 50,
+   "parts": 8,
+   "principles": 5,
+   "proven": 49,
+   "read_at": "2026-12-26T00:25Z",
+   "schema": 4,
+   "second_look": 7,
+   "speakers_how": "named in the transcript",
+   "who_fixed": 3
+  },
+  "1347": {
+   "date": "2025-11-18",
+   "dave": 13,
+   "items": 32,
+   "parts": 6,
+   "principles": 2,
+   "proven": 30,
+   "read_at": "2026-12-26T00:25Z",
+   "schema": 4,
+   "second_look": 4,
+   "speakers_how": "named in the transcript",
+   "who_fixed": 1
+  },
+  "1348": {
+   "date": "2025-11-20",
+   "dave": 39,
+   "items": 44,
+   "parts": 4,
+   "principles": 2,
+   "proven": 42,
+   "read_at": "2026-12-26T00:25Z",
+   "schema": 4,
+   "second_look": 1,
+   "speakers_how": "one speaker",
+   "who_fixed": 8
+  },
   "1349": {
    "date": "2025-11-25",
    "dave": 10,
@@ -1307,6 +1346,9 @@
  },
  "links": {
   "1330": "https://daveasprey.com/wp-content/uploads/2025/09/EP_1330_ENERGY_BITs_Transcript.html",
+  "1346": "https://daveasprey.com/wp-content/uploads/2025/11/EP_1346_STAN_STRAY_GUNDERSON_Transcript.docx",
+  "1347": "https://daveasprey.com/wp-content/uploads/2025/11/EP_1347_KEVIN_TRACEY_Transcript.docx",
+  "1348": "https://daveasprey.com/wp-content/uploads/2025/11/EP_1349_DAVE_SOLO_5_METHYLENE_BLUE_Transcript.docx",
   "1349": "https://daveasprey.com/wp-content/uploads/2025/11/EP_1350_ISHAN_SHIVANAND_transcript.docx",
   "1350": "https://daveasprey.com/wp-content/uploads/2025/11/EP_1351_CAMERON_CHESTNUT_Transcript.docx",
   "1351": "https://daveasprey.com/wp-content/uploads/2025/11/EP_1351_POWER_PLATE_Transcript.docx",
