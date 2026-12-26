@@ -28,6 +28,48 @@
    "speakers_how": "named in the transcript",
    "who_fixed": 1
   },
+  "1277": {
+   "date": "2025-05-06",
+   "dave": 41,
+   "items": 53,
+   "parts": 7,
+   "principles": 4,
+   "proven": 53,
+   "read_at": "2026-12-26T15:10Z",
+   "redo": 0,
+   "schema": 4,
+   "second_look": 2,
+   "speakers_how": "named in the transcript",
+   "who_fixed": 6
+  },
+  "1278": {
+   "date": "2025-05-08",
+   "dave": 28,
+   "items": 58,
+   "parts": 8,
+   "principles": 7,
+   "proven": 57,
+   "read_at": "2026-12-26T15:10Z",
+   "redo": 0,
+   "schema": 4,
+   "second_look": 4,
+   "speakers_how": "named in the transcript",
+   "who_fixed": 4
+  },
+  "1280": {
+   "date": "2025-05-13",
+   "dave": 21,
+   "items": 31,
+   "parts": 8,
+   "principles": 5,
+   "proven": 30,
+   "read_at": "2026-12-26T15:10Z",
+   "redo": 0,
+   "schema": 4,
+   "second_look": 0,
+   "speakers_how": "named in the transcript",
+   "who_fixed": 2
+  },
   "1281": {
    "date": "2025-05-15",
    "dave": 13,
@@ -2027,6 +2069,10 @@
  "links": {
   "1243": "https://daveasprey.com/wp-content/uploads/2025/01/EP_1243_SANDRA_KAUFMAN_MD_Transcript.pdf",
   "1267": "https://daveasprey.com/wp-content/uploads/2025/04/EP_1267_BRAINTAP_Transcript.docx",
+  "1277": "https://daveasprey.com/wp-content/uploads/2025/05/EP_1277_TIMELINE_v1_Transcript.html",
+  "1278": "https://daveasprey.com/wp-content/uploads/2025/05/EP_1278_ALY_COHEN_Transcript.html",
+  "1279": "https://daveasprey.com/wp-content/uploads/2025/05/EP_1279_MARIUS_transcript1.html",
+  "1280": "https://daveasprey.com/wp-content/uploads/2025/05/EP_1280_MATT_ZEMON_v2_Transcript.html",
   "1281": "https://daveasprey.com/wp-content/uploads/2025/05/EP_1281_OXY_HEALTH_Transcript.html",
   "1282": "https://daveasprey.com/wp-content/uploads/2025/05/EP_1281_KEYTONE_IQ_transcript-1.html",
   "1283": "https://daveasprey.com/wp-content/uploads/2025/05/EP_1283_REBECCA_LEMOV_Transcript.html",
@@ -2189,6 +2235,7 @@
   "847": "https://daveasprey.com/wp-content/uploads/2021/08/5-Ways-to-Find-Meaning-and-Trust-in-a-Skeptical-World-\u2013-Jamie-Wheal-Part-3-with-Dave-Asprey-\u2013-847.pdf"
  },
  "no_transcript": {
+  "1279": "2025-05-09",
   "1298": "2025-07-03",
   "1329": "2025-09-23",
   "1331": "2025-09-30",
