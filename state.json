@@ -26,6 +26,45 @@
    "speakers_how": "model and counting agree",
    "who_fixed": 7
   },
+  "1356": {
+   "date": "2025-12-11",
+   "dave": 19,
+   "items": 29,
+   "parts": 6,
+   "principles": 8,
+   "proven": 27,
+   "read_at": "2026-12-26T00:25Z",
+   "schema": 4,
+   "second_look": 3,
+   "speakers_how": "named in the transcript",
+   "who_fixed": 2
+  },
+  "1357": {
+   "date": "2025-12-12",
+   "dave": 13,
+   "items": 29,
+   "parts": 6,
+   "principles": 5,
+   "proven": 26,
+   "read_at": "2026-12-26T00:25Z",
+   "schema": 4,
+   "second_look": 5,
+   "speakers_how": "named in the transcript",
+   "who_fixed": 1
+  },
+  "1358": {
+   "date": "2025-12-16",
+   "dave": 28,
+   "items": 51,
+   "parts": 7,
+   "principles": 6,
+   "proven": 51,
+   "read_at": "2026-12-26T00:25Z",
+   "schema": 4,
+   "second_look": 1,
+   "speakers_how": "named in the transcript",
+   "who_fixed": 2
+  },
   "1359": {
    "date": "2025-12-18",
    "dave": 9,
@@ -1191,6 +1230,9 @@
  "links": {
   "1330": "https://daveasprey.com/wp-content/uploads/2025/09/EP_1330_ENERGY_BITs_Transcript.html",
   "1350": "https://daveasprey.com/wp-content/uploads/2025/11/EP_1351_CAMERON_CHESTNUT_Transcript.docx",
+  "1356": "https://daveasprey.com/wp-content/uploads/2025/12/EP_1355_JAWZRSIZE_Transcript.docx",
+  "1357": "https://daveasprey.com/wp-content/uploads/2025/12/1357_ATHENA_LABs_Transcript.docx",
+  "1358": "https://daveasprey.com/wp-content/uploads/2025/12/EP_1358_ANN_SHIPPY_Transcript.docx",
   "1359": "https://daveasprey.com/wp-content/uploads/2025/12/EP_1359_KIMI_INCH_Transcript.docx",
   "1361": "https://daveasprey.com/wp-content/uploads/2025/12/EP_1361_DAVE_SOLO_6_Oxalates_TRX.docx",
   "1362": "https://daveasprey.com/wp-content/uploads/2025/12/EP_1362_DR_WILL_COLE_Transcription.docx",
