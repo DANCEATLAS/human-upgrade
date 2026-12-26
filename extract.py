@@ -56,7 +56,7 @@ MAX_CALLS = int(os.environ.get("HU_MAX_CALLS") or 800)
 MAX_MINUTES = int(os.environ.get("HU_MAX_MINUTES") or 125)  # the job itself is cut at 150
 ONLY = [s.strip() for s in (os.environ.get("HU_ONLY") or "").split(",") if re.fullmatch(r"[0-9a-z-]{1,12}", s.strip())]
 # after an upload of this file: one episode I read myself, one whose host was once mistaken, one with no speaker names
-PUSH_TEST = ["1463", "1413", "1446"]
+PUSH_TEST = ["1243", "847", "61"]            # three PDF transcripts, from 2025, 2021 and 2013
 # episodes whose host I checked by hand: the start of the title -> the label that is Dave Asprey
 SPEAKER_FIX = {"1413.": "Speaker 2"}      # the guest there is also called Dave
 REDO = {"1413": 1}                        # read these again once, although they are marked done
@@ -250,6 +250,10 @@ def log(*a):
 
 
 def http_get(url, timeout=60):
+    if url.startswith("//"):
+        url = "https:" + url
+    if not url.isascii() or " " in url:            # file names on the site hold dashes and spaces that are not plain ASCII
+        url = urllib.parse.quote(url, safe=":/%?=&#+,;@")
     req = urllib.request.Request(url, headers={"User-Agent": UA})
     with urllib.request.urlopen(req, timeout=timeout) as r:
         return r.read()
@@ -377,6 +381,8 @@ def read_episode(ep):
         return docx_paras(http_get(ep["link"], timeout=120))
     if ep["src"] == "html":
         return speech(to_text(http_get(ep["link"], timeout=120).decode("utf-8", "replace")), True)
+    if ep["src"] == "pdf":
+        return pdf_paras(http_get(ep["link"], timeout=180))
     if ep["src"] == "inline":
         if page is None:
             page = http_get(ep["url"]).decode("utf-8", "replace")
@@ -385,6 +391,63 @@ def read_episode(ep):
 
 
 LABEL = re.compile(r"^((?:Speaker|SPEAKER)(?: ?\d+)?|[A-Z][A-Za-z.'-]+(?: [A-Z][A-Za-z.'-]+){0,3}):\s+")
+
+
+PDF_NOISE = re.compile(r"^(?:\d{1,3}|page \d+(?: of \d+)?)$", re.I)
+OTHER_VOICES = re.compile(r"announcer|advert|sponsor|narrator|voice ?over|commercial|disclaimer", re.I)
+
+
+def pdf_paras(blob):
+    """The speaker turns of a PDF transcript (the older episodes). In a PDF a line break is only a wrap: a turn runs
+    from one speaker mark to the next. The PDF library is fetched once, when the first PDF is read."""
+    try:
+        import pypdf
+    except ImportError:
+        subprocess.run([sys.executable, "-m", "pip", "install", "-q", "pypdf"], check=True, capture_output=True, timeout=300)
+        import pypdf
+    pages = [(pg.extract_text() or "") for pg in pypdf.PdfReader(io.BytesIO(blob)).pages]
+    lines, seen = [], {}
+    for pg in pages:
+        for ln in pg.split("\n"):
+            ln = re.sub(r"[ \t\u00a0]+", " ", ln).strip()
+            if ln:
+                lines.append(ln)
+                seen[ln] = seen.get(ln, 0) + 1
+    often = max(3, len(pages) // 2)                 # a short line on most pages is a header or a footer
+    lines = [ln for ln in lines if not PDF_NOISE.match(ln) and not (seen[ln] >= often and len(ln) < 90 and not LABEL.match(ln + " "))]
+    marks = {}
+    for ln in lines:
+        m = LABEL.match(ln + " ")
+        if m:
+            marks.setdefault(m.group(1), [0, 0])
+            marks[m.group(1)][0] += 1
+            marks[m.group(1)][1] += m.end() >= len(ln)          # the name stands alone on its line
+    names = {k for k, (n, alone) in marks.items() if n >= 4 or alone >= 2}
+    turns, who, buf = [], "", []
+    for ln in lines:
+        m = LABEL.match(ln + " ")
+        if m and m.group(1) in names:
+            if buf:
+                turns.append((who, " ".join(buf)))
+            who, buf = m.group(1), [ln[m.end():].strip()] if ln[m.end():].strip() else []
+        else:
+            buf.append(ln)
+    if buf:
+        turns.append((who, " ".join(buf)))
+    if not names:                                   # no speaker marks at all: the text alone, in pieces
+        text = " ".join(lines)
+        return [("", "", text[i:i + 700]) for i in range(0, len(text), 700)]
+    out = []
+    for who, text in turns:
+        piece = ""
+        for sent in re.split(r"(?<=[.?!])\s+", text):
+            if piece and len(piece) + len(sent) > 700:
+                out.append("%s: %s" % (who or "Announcer", piece))
+                piece = ""
+            piece = (piece + " " + sent).strip()
+        if piece:
+            out.append("%s: %s" % (who or "Announcer", piece))
+    return speech("\n".join(out), True)
 
 
 def docx_paras(blob):
@@ -581,7 +644,7 @@ def name_speakers(llm, title, paras):
         size = {}
         for _, lab, body in paras:
             size[lab] = size.get(lab, 0) + len(body)
-        return {x: ("DAVE" if x in named else "OTHER" if size.get(x, 0) < 600 else "GUEST (%s)" % x[:40])
+        return {x: ("DAVE" if x in named else "OTHER" if size.get(x, 0) < 600 or OTHER_VOICES.search(x) else "GUEST (%s)" % x[:40])
                 for x in labels}, "named in the transcript"
     pick = list(paras[:30]) + list(paras[len(paras) // 2:len(paras) // 2 + 10])
     pick += [p for p in paras[30:] if SAYS_DAVE.search(p[2]) or HOST_CUES.search(p[2])][:14] + list(paras[-8:])
