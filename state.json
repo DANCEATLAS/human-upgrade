@@ -28,6 +28,48 @@
    "speakers_how": "named in the transcript",
    "who_fixed": 1
   },
+  "1273": {
+   "date": "2025-04-24",
+   "dave": 26,
+   "items": 44,
+   "parts": 9,
+   "principles": 9,
+   "proven": 42,
+   "read_at": "2026-12-26T15:10Z",
+   "redo": 0,
+   "schema": 4,
+   "second_look": 1,
+   "speakers_how": "named in the transcript",
+   "who_fixed": 13
+  },
+  "1275": {
+   "date": "2025-04-29",
+   "dave": 12,
+   "items": 32,
+   "parts": 12,
+   "principles": 3,
+   "proven": 31,
+   "read_at": "2026-12-26T15:10Z",
+   "redo": 0,
+   "schema": 4,
+   "second_look": 0,
+   "speakers_how": "named in the transcript",
+   "who_fixed": 3
+  },
+  "1276": {
+   "date": "2025-05-01",
+   "dave": 7,
+   "items": 20,
+   "parts": 5,
+   "principles": 2,
+   "proven": 18,
+   "read_at": "2026-12-26T15:10Z",
+   "redo": 0,
+   "schema": 4,
+   "second_look": 0,
+   "speakers_how": "named in the transcript",
+   "who_fixed": 0
+  },
   "1277": {
    "date": "2025-05-06",
    "dave": 41,
@@ -2069,6 +2111,9 @@
  "links": {
   "1243": "https://daveasprey.com/wp-content/uploads/2025/01/EP_1243_SANDRA_KAUFMAN_MD_Transcript.pdf",
   "1267": "https://daveasprey.com/wp-content/uploads/2025/04/EP_1267_BRAINTAP_Transcript.docx",
+  "1273": "https://daveasprey.com/wp-content/uploads/2025/04/EP_1273_DR_POMPA_Transcript-1.html",
+  "1275": "https://daveasprey.com/wp-content/uploads/2025/04/EP_1275_ZACH_BUSH_Transcript.html",
+  "1276": "https://daveasprey.com/wp-content/uploads/2025/04/EP_1276_528_INNOVATIONs_TranscriptV1.html",
   "1277": "https://daveasprey.com/wp-content/uploads/2025/05/EP_1277_TIMELINE_v1_Transcript.html",
   "1278": "https://daveasprey.com/wp-content/uploads/2025/05/EP_1278_ALY_COHEN_Transcript.html",
   "1279": "https://daveasprey.com/wp-content/uploads/2025/05/EP_1279_MARIUS_transcript1.html",
