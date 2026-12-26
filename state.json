@@ -1,5 +1,44 @@
 {
  "done": {
+  "1325": {
+   "date": "2025-09-09",
+   "dave": 16,
+   "items": 35,
+   "parts": 7,
+   "principles": 12,
+   "proven": 35,
+   "read_at": "2026-12-26T00:25Z",
+   "schema": 4,
+   "second_look": 12,
+   "speakers_how": "model and counting agree",
+   "who_fixed": 2
+  },
+  "1326": {
+   "date": "2025-09-11",
+   "dave": 10,
+   "items": 18,
+   "parts": 6,
+   "principles": 11,
+   "proven": 18,
+   "read_at": "2026-12-26T00:25Z",
+   "schema": 4,
+   "second_look": 8,
+   "speakers_how": "named in the transcript",
+   "who_fixed": 0
+  },
+  "1327": {
+   "date": "2025-09-16",
+   "dave": 4,
+   "items": 9,
+   "parts": 7,
+   "principles": 6,
+   "proven": 9,
+   "read_at": "2026-12-26T00:25Z",
+   "schema": 4,
+   "second_look": 1,
+   "speakers_how": "model and counting agree",
+   "who_fixed": 0
+  },
   "1328": {
    "date": "2025-09-18",
    "dave": 28,
@@ -1501,6 +1540,9 @@
   "1361": 1
  },
  "links": {
+  "1325": "https://daveasprey.com/wp-content/uploads/2025/09/EP_1325_SUZANNE_OBRIEN_Transcript.html",
+  "1326": "https://daveasprey.com/wp-content/uploads/2025/09/EP_1326_TONY_NADER_Transcript.html",
+  "1327": "https://daveasprey.com/wp-content/uploads/2025/09/EP_1328_JIM_MURPHY_Transcript.docx",
   "1328": "https://daveasprey.com/wp-content/uploads/2025/09/EP_1328_ROGER_LOVE_Transcript.html",
   "1329": "https://daveasprey.com/wp-content/uploads/2025/09/EP_1329_STEVEN_PINKER_AUDIO_Transcript.html",
   "1330": "https://daveasprey.com/wp-content/uploads/2025/09/EP_1330_ENERGY_BITs_Transcript.html",
