@@ -28,6 +28,34 @@
    "speakers_how": "named in the transcript",
    "who_fixed": 1
   },
+  "1281": {
+   "date": "2025-05-15",
+   "dave": 13,
+   "items": 35,
+   "parts": 6,
+   "principles": 3,
+   "proven": 29,
+   "read_at": "2026-12-26T15:10Z",
+   "redo": 0,
+   "schema": 4,
+   "second_look": 0,
+   "speakers_how": "named in the transcript",
+   "who_fixed": 0
+  },
+  "1282": {
+   "date": "2025-05-16",
+   "dave": 41,
+   "items": 57,
+   "parts": 10,
+   "principles": 9,
+   "proven": 57,
+   "read_at": "2026-12-26T15:10Z",
+   "redo": 0,
+   "schema": 4,
+   "second_look": 5,
+   "speakers_how": "named in the transcript",
+   "who_fixed": 12
+  },
   "1283": {
    "date": "2025-05-20",
    "dave": 24,
@@ -41,6 +69,20 @@
    "second_look": 4,
    "speakers_how": "named in the transcript",
    "who_fixed": 1
+  },
+  "1288": {
+   "date": "2025-06-05",
+   "dave": 11,
+   "items": 22,
+   "parts": 6,
+   "principles": 1,
+   "proven": 19,
+   "read_at": "2026-12-26T15:10Z",
+   "redo": 0,
+   "schema": 4,
+   "second_look": 0,
+   "speakers_how": "named in the transcript",
+   "who_fixed": 4
   },
   "1289": {
    "date": "2025-06-10",
@@ -1985,7 +2027,10 @@
  "links": {
   "1243": "https://daveasprey.com/wp-content/uploads/2025/01/EP_1243_SANDRA_KAUFMAN_MD_Transcript.pdf",
   "1267": "https://daveasprey.com/wp-content/uploads/2025/04/EP_1267_BRAINTAP_Transcript.docx",
+  "1281": "https://daveasprey.com/wp-content/uploads/2025/05/EP_1281_OXY_HEALTH_Transcript.html",
+  "1282": "https://daveasprey.com/wp-content/uploads/2025/05/EP_1281_KEYTONE_IQ_transcript-1.html",
   "1283": "https://daveasprey.com/wp-content/uploads/2025/05/EP_1283_REBECCA_LEMOV_Transcript.html",
+  "1288": "https://daveasprey.com/wp-content/uploads/2025/06/EP_1287_LEELA_Q_Transcript.html",
   "1289": "https://daveasprey.com/wp-content/uploads/2025/06/EP_1289_DR_JOSH_AXE_transcript.html",
   "1290": "https://daveasprey.com/wp-content/uploads/2025/06/EP_1290_RICK_DOBLIN_transcript.html",
   "1292": "https://daveasprey.com/wp-content/uploads/2025/06/EP_1292_AMITAY_ESHEL_Transcript.html",
