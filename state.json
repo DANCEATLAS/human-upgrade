@@ -2139,6 +2139,27 @@
     "gemini-flash-lite-latest"
    ],
    "note": "stopped: the ceiling on minutes for this run"
+  },
+  {
+   "at": "2026-12-26T03:15Z",
+   "calls": 44,
+   "episodes": [
+    "1463",
+    "1413",
+    "1446"
+   ],
+   "errors": [
+    "gemini-3.5-flash-lite is over its quota: You exceeded your current quota, please check your plan and billing details. For more information on this erro"
+   ],
+   "event": "push",
+   "models": [
+    "gemini-3.5-flash-lite",
+    "gemini-3.1-flash-lite",
+    "gemini-3.1-flash-lite-preview",
+    "gemini-2.5-flash-lite",
+    "gemini-flash-lite-latest"
+   ],
+   "note": ""
   }
  ]
 }
