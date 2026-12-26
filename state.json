@@ -14,6 +14,20 @@
    "speakers_how": "named in the transcript",
    "who_fixed": 10
   },
+  "1260": {
+   "date": "2025-03-14",
+   "dave": 17,
+   "items": 33,
+   "parts": 6,
+   "principles": 9,
+   "proven": 33,
+   "read_at": "2026-12-26T15:10Z",
+   "redo": 0,
+   "schema": 4,
+   "second_look": 8,
+   "speakers_how": "no speaker names",
+   "who_fixed": 0
+  },
   "1261": {
    "date": "2025-03-18",
    "dave": 27,
@@ -2236,6 +2250,7 @@
  },
  "links": {
   "1243": "https://daveasprey.com/wp-content/uploads/2025/01/EP_1243_SANDRA_KAUFMAN_MD_Transcript.pdf",
+  "1260": "https://daveasprey.com/wp-content/uploads/2025/03/EP_1260_APOLLO_NEURO_Transcript.docx",
   "1261": "https://daveasprey.com/wp-content/uploads/2025/03/EP_1261_SCOTT_BARRY_KAUFMAN_Transcript.docx",
   "1262": "https://daveasprey.com/wp-content/uploads/2025/03/EP_1262_MARK_GOBER_Transcript.docx",
   "1263": "https://daveasprey.com/wp-content/uploads/2025/03/EP_1263_DREW_RAMSEY_Transcript.docx",
@@ -2836,6 +2851,69 @@
     "gemini-flash-lite-latest"
    ],
    "note": ""
+  },
+  {
+   "at": "2026-12-26T15:10Z",
+   "calls": 671,
+   "episodes": [
+    "1305",
+    "1283",
+    "1267",
+    "1313",
+    "1311",
+    "1308",
+    "1307",
+    "1304",
+    "1303",
+    "1302",
+    "1301",
+    "1300",
+    "1299",
+    "1297",
+    "1296",
+    "1295",
+    "1294",
+    "1293",
+    "1292",
+    "1290",
+    "1289",
+    "1288",
+    "1282",
+    "1281",
+    "1280",
+    "1278",
+    "1277",
+    "1276",
+    "1275",
+    "1273",
+    "1271",
+    "1270",
+    "1268",
+    "1266",
+    "1265",
+    "1264",
+    "1263",
+    "1262",
+    "1261",
+    "1260"
+   ],
+   "errors": [
+    "1361 part 3 is too long for the model even in halves",
+    "1361 left for another run: 1 of 4 parts gave nothing",
+    "gemini-3.5-flash-lite answered 503 This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again lat",
+    "gemini-3.5-flash-lite is over its quota: You exceeded your current quota, please check your plan and billing details. For more information on this erro",
+    "gemini-3.1-flash-lite failed: TimeoutError",
+    "gemini-3.1-flash-lite gave no usable JSON"
+   ],
+   "event": "schedule",
+   "models": [
+    "gemini-3.5-flash-lite",
+    "gemini-3.1-flash-lite",
+    "gemini-3.1-flash-lite-preview",
+    "gemini-2.5-flash-lite",
+    "gemini-flash-lite-latest"
+   ],
+   "note": "stopped: the ceiling on minutes for this run"
   }
  ]
 }
