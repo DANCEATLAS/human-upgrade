@@ -1,5 +1,19 @@
 {
  "done": {
+  "1243": {
+   "date": "2025-01-21",
+   "dave": 48,
+   "items": 88,
+   "parts": 11,
+   "principles": 16,
+   "proven": 86,
+   "read_at": "2026-12-26T06:07Z",
+   "redo": 0,
+   "schema": 4,
+   "second_look": 21,
+   "speakers_how": "named in the transcript",
+   "who_fixed": 5
+  },
   "1314": {
    "date": "2025-08-14",
    "dave": 15,
@@ -1640,13 +1654,42 @@
    "second_look": 4,
    "speakers_how": "model and counting agree",
    "who_fixed": 5
+  },
+  "61": {
+   "date": "2013-09-26",
+   "dave": 25,
+   "items": 33,
+   "parts": 6,
+   "principles": 11,
+   "proven": 32,
+   "read_at": "2026-12-26T06:07Z",
+   "redo": 0,
+   "schema": 4,
+   "second_look": 9,
+   "speakers_how": "named in the transcript",
+   "who_fixed": 4
+  },
+  "847": {
+   "date": "2021-08-10",
+   "dave": 8,
+   "items": 25,
+   "parts": 6,
+   "principles": 9,
+   "proven": 25,
+   "read_at": "2026-12-26T06:07Z",
+   "redo": 0,
+   "schema": 4,
+   "second_look": 7,
+   "speakers_how": "named in the transcript",
+   "who_fixed": 3
   }
  },
- "episodes_known": 398,
+ "episodes_known": 1003,
  "failed": {
   "1361": 1
  },
  "links": {
+  "1243": "https://daveasprey.com/wp-content/uploads/2025/01/EP_1243_SANDRA_KAUFMAN_MD_Transcript.pdf",
   "1314": "https://daveasprey.com/wp-content/uploads/2025/08/EP_1314_JOE_HUDSON_AUDIO_FINAL_Transcript.docx",
   "1315": "https://daveasprey.com/wp-content/uploads/2025/08/STEMREGEN-Transcript.docx",
   "1316": "https://daveasprey.com/wp-content/uploads/2025/08/EP_1316_DR_LEONARD_GUARENTE_FINAL_Transcript.html",
@@ -1780,7 +1823,9 @@
   "1462": "https://daveasprey.com/wp-content/uploads/2026/12/1462-Daymond-John-Transcript.docx",
   "1463": "https://daveasprey.com/wp-content/uploads/2026/12/1463-Sunlighten-Transcript.docx",
   "1464": "https://daveasprey.com/wp-content/uploads/2026/12/1464-The-Light-System-Transcript.docx",
-  "1465": "https://daveasprey.com/wp-content/uploads/2026/12/Pendelum-Transcript.docx"
+  "1465": "https://daveasprey.com/wp-content/uploads/2026/12/Pendelum-Transcript.docx",
+  "61": "https://daveasprey.com/wp-content/uploads/2014/03/61-Dr.-OBryan-Transcript1.pdf",
+  "847": "https://daveasprey.com/wp-content/uploads/2021/08/5-Ways-to-Find-Meaning-and-Trust-in-a-Skeptical-World-\u2013-Jamie-Wheal-Part-3-with-Dave-Asprey-\u2013-847.pdf"
  },
  "no_transcript": {
   "1329": "2025-09-23",
