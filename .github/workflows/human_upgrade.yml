@@ -4,14 +4,15 @@ name: human-upgrade
 on:
   schedule:
     - cron: "30 20 * * *"
+    - cron: "30 8 * * *"   # a second run each day: the older episodes are many
   workflow_dispatch:
     inputs:
       max_episodes:
         description: "episodes to read this run"
-        default: "24"
+        default: "60"
       max_calls:
         description: "ceiling on model calls this run"
-        default: "220"
+        default: "800"
       only:
         description: "episode numbers, comma-separated (optional)"
         default: ""
