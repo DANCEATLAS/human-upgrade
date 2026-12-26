@@ -1,5 +1,31 @@
 {
  "done": {
+  "1314": {
+   "date": "2025-08-14",
+   "dave": 15,
+   "items": 35,
+   "parts": 6,
+   "principles": 13,
+   "proven": 35,
+   "read_at": "2026-12-26T00:25Z",
+   "schema": 4,
+   "second_look": 11,
+   "speakers_how": "model and counting agree",
+   "who_fixed": 1
+  },
+  "1315": {
+   "date": "2025-08-15",
+   "dave": 34,
+   "items": 52,
+   "parts": 7,
+   "principles": 12,
+   "proven": 50,
+   "read_at": "2026-12-26T00:25Z",
+   "schema": 4,
+   "second_look": 14,
+   "speakers_how": "model and counting agree",
+   "who_fixed": 5
+  },
   "1316": {
    "date": "2025-08-19",
    "dave": 41,
@@ -1618,6 +1644,8 @@
   "1361": 1
  },
  "links": {
+  "1314": "https://daveasprey.com/wp-content/uploads/2025/08/EP_1314_JOE_HUDSON_AUDIO_FINAL_Transcript.docx",
+  "1315": "https://daveasprey.com/wp-content/uploads/2025/08/STEMREGEN-Transcript.docx",
   "1316": "https://daveasprey.com/wp-content/uploads/2025/08/EP_1316_DR_LEONARD_GUARENTE_FINAL_Transcript.html",
   "1317": "https://daveasprey.com/wp-content/uploads/2025/08/EP_1310_VONDA_WRIGHT_FINAL_Transcript.html",
   "1319": "https://daveasprey.com/wp-content/uploads/2025/08/EP_1319_DALE_BREDESEN_Transcript.html",
@@ -2031,6 +2059,73 @@
    ],
    "errors": [
     "gemini-3.5-flash-lite is over its quota: You exceeded your current quota, please check your plan and billing details. For more information on this erro"
+   ],
+   "event": "schedule",
+   "models": [
+    "gemini-3.5-flash-lite",
+    "gemini-3.1-flash-lite",
+    "gemini-3.1-flash-lite-preview",
+    "gemini-2.5-flash-lite",
+    "gemini-flash-lite-latest"
+   ],
+   "note": "stopped: the ceiling on minutes for this run"
+  },
+  {
+   "at": "2026-12-26T00:25Z",
+   "calls": 679,
+   "episodes": [
+    "1350",
+    "1330",
+    "1370",
+    "1369",
+    "1368",
+    "1364",
+    "1363",
+    "1362",
+    "1359",
+    "1358",
+    "1357",
+    "1356",
+    "1355",
+    "1354",
+    "1353",
+    "1352",
+    "1351",
+    "1349",
+    "1348",
+    "1347",
+    "1346",
+    "1345",
+    "1343",
+    "1342",
+    "1341",
+    "1340",
+    "1338",
+    "1337",
+    "1335",
+    "1334",
+    "1333",
+    "1332",
+    "1328",
+    "1327",
+    "1326",
+    "1325",
+    "1323",
+    "1322",
+    "1320",
+    "1319",
+    "1317",
+    "1316",
+    "1315",
+    "1314"
+   ],
+   "errors": [
+    "gemini-3.5-flash-lite gave no usable JSON",
+    "gemini-3.1-flash-lite gave no usable JSON",
+    "1361 part 3 is too long for the model even in halves",
+    "1361 left for another run: 1 of 4 parts gave nothing",
+    "gemini-3.5-flash-lite is over its quota: You exceeded your current quota, please check your plan and billing details. For more information on this erro",
+    "gemini-3.1-flash-lite gave no usable JSON"
    ],
    "event": "schedule",
    "models": [
