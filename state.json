@@ -56,6 +56,48 @@
    "speakers_how": "named in the transcript",
    "who_fixed": 8
   },
+  "1308": {
+   "date": "2025-07-31",
+   "dave": 9,
+   "items": 26,
+   "parts": 6,
+   "principles": 1,
+   "proven": 24,
+   "read_at": "2026-12-26T15:10Z",
+   "redo": 0,
+   "schema": 4,
+   "second_look": 1,
+   "speakers_how": "named in the transcript",
+   "who_fixed": 0
+  },
+  "1311": {
+   "date": "2025-08-07",
+   "dave": 61,
+   "items": 103,
+   "parts": 12,
+   "principles": 9,
+   "proven": 99,
+   "read_at": "2026-12-26T15:10Z",
+   "redo": 0,
+   "schema": 4,
+   "second_look": 13,
+   "speakers_how": "model and counting agree",
+   "who_fixed": 8
+  },
+  "1313": {
+   "date": "2025-08-12",
+   "dave": 26,
+   "items": 60,
+   "parts": 6,
+   "principles": 4,
+   "proven": 59,
+   "read_at": "2026-12-26T15:10Z",
+   "redo": 0,
+   "schema": 4,
+   "second_look": 2,
+   "speakers_how": "model and counting agree",
+   "who_fixed": 4
+  },
   "1314": {
    "date": "2025-08-14",
    "dave": 15,
@@ -1728,13 +1770,16 @@
  },
  "episodes_known": 1003,
  "failed": {
-  "1361": 1
+  "1361": 2
  },
  "links": {
   "1243": "https://daveasprey.com/wp-content/uploads/2025/01/EP_1243_SANDRA_KAUFMAN_MD_Transcript.pdf",
   "1267": "https://daveasprey.com/wp-content/uploads/2025/04/EP_1267_BRAINTAP_Transcript.docx",
   "1283": "https://daveasprey.com/wp-content/uploads/2025/05/EP_1283_REBECCA_LEMOV_Transcript.html",
   "1305": "https://daveasprey.com/wp-content/uploads/2025/07/EP_1305_RICHARD_CONRAD_Transcript.html",
+  "1308": "https://daveasprey.com/wp-content/uploads/2025/07/EP_1304_SOAAK_Transcript.html",
+  "1311": "https://daveasprey.com/wp-content/uploads/2025/08/EP_1311_BIOLONGEVITY_LABs_Transcript.html",
+  "1313": "https://daveasprey.com/wp-content/uploads/2025/08/MC_EP_1313_ALAN_BELL_Transcript.html",
   "1314": "https://daveasprey.com/wp-content/uploads/2025/08/EP_1314_JOE_HUDSON_AUDIO_FINAL_Transcript.docx",
   "1315": "https://daveasprey.com/wp-content/uploads/2025/08/STEMREGEN-Transcript.docx",
   "1316": "https://daveasprey.com/wp-content/uploads/2025/08/EP_1316_DR_LEONARD_GUARENTE_FINAL_Transcript.html",
