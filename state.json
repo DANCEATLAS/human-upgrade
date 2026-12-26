@@ -1,5 +1,44 @@
 {
  "done": {
+  "1320": {
+   "date": "2025-08-27",
+   "dave": 35,
+   "items": 47,
+   "parts": 8,
+   "principles": 15,
+   "proven": 47,
+   "read_at": "2026-12-26T00:25Z",
+   "schema": 4,
+   "second_look": 15,
+   "speakers_how": "the guest addresses Dave by name (the model said Speaker 3)",
+   "who_fixed": 2
+  },
+  "1322": {
+   "date": "2025-09-02",
+   "dave": 50,
+   "items": 74,
+   "parts": 11,
+   "principles": 17,
+   "proven": 72,
+   "read_at": "2026-12-26T00:25Z",
+   "schema": 4,
+   "second_look": 19,
+   "speakers_how": "model and counting agree",
+   "who_fixed": 15
+  },
+  "1323": {
+   "date": "2025-09-04",
+   "dave": 39,
+   "items": 45,
+   "parts": 7,
+   "principles": 10,
+   "proven": 45,
+   "read_at": "2026-12-26T00:25Z",
+   "schema": 4,
+   "second_look": 11,
+   "speakers_how": "model (counting was close)",
+   "who_fixed": 2
+  },
   "1325": {
    "date": "2025-09-09",
    "dave": 16,
@@ -1540,6 +1579,9 @@
   "1361": 1
  },
  "links": {
+  "1320": "https://daveasprey.com/wp-content/uploads/2025/08/EP_1320_ANNA_LEMBKE_Transcript.html",
+  "1322": "https://daveasprey.com/wp-content/uploads/2025/09/EP_1322_TANIA_DEMPSEY_FINAL_Transcript.html",
+  "1323": "https://daveasprey.com/wp-content/uploads/2025/09/EP_1323_MARA_LABs_Transcript.html",
   "1325": "https://daveasprey.com/wp-content/uploads/2025/09/EP_1325_SUZANNE_OBRIEN_Transcript.html",
   "1326": "https://daveasprey.com/wp-content/uploads/2025/09/EP_1326_TONY_NADER_Transcript.html",
   "1327": "https://daveasprey.com/wp-content/uploads/2025/09/EP_1328_JIM_MURPHY_Transcript.docx",
