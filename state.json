@@ -42,6 +42,48 @@
    "speakers_how": "named in the transcript",
    "who_fixed": 1
   },
+  "1296": {
+   "date": "2025-06-27",
+   "dave": 20,
+   "items": 26,
+   "parts": 5,
+   "principles": 3,
+   "proven": 24,
+   "read_at": "2026-12-26T15:10Z",
+   "redo": 0,
+   "schema": 4,
+   "second_look": 2,
+   "speakers_how": "named in the transcript",
+   "who_fixed": 0
+  },
+  "1297": {
+   "date": "2025-07-01",
+   "dave": 3,
+   "items": 4,
+   "parts": 6,
+   "principles": 0,
+   "proven": 4,
+   "read_at": "2026-12-26T15:10Z",
+   "redo": 0,
+   "schema": 4,
+   "second_look": 0,
+   "speakers_how": "named in the transcript",
+   "who_fixed": 0
+  },
+  "1299": {
+   "date": "2025-07-08",
+   "dave": 15,
+   "items": 28,
+   "parts": 10,
+   "principles": 5,
+   "proven": 28,
+   "read_at": "2026-12-26T15:10Z",
+   "redo": 0,
+   "schema": 4,
+   "second_look": 0,
+   "speakers_how": "named in the transcript",
+   "who_fixed": 7
+  },
   "1300": {
    "date": "2025-07-10",
    "dave": 26,
@@ -1860,6 +1902,10 @@
   "1243": "https://daveasprey.com/wp-content/uploads/2025/01/EP_1243_SANDRA_KAUFMAN_MD_Transcript.pdf",
   "1267": "https://daveasprey.com/wp-content/uploads/2025/04/EP_1267_BRAINTAP_Transcript.docx",
   "1283": "https://daveasprey.com/wp-content/uploads/2025/05/EP_1283_REBECCA_LEMOV_Transcript.html",
+  "1296": "https://daveasprey.com/wp-content/uploads/2025/06/EP_1296_QUALIA_Transcript.html",
+  "1297": "https://daveasprey.com/wp-content/uploads/2025/06/EP_1297_STEPHEN_CAVE_Transcript.html",
+  "1298": "https://daveasprey.com/wp-content/uploads/2025/07/EP_1298_DAVE_SOLO_POD_Creatine_Transcript.html",
+  "1299": "https://daveasprey.com/wp-content/uploads/2025/07/1299-Soren-Transcript.html",
   "1300": "https://daveasprey.com/wp-content/uploads/2025/07/EP_1300_DR_URZOLA_Transcript.html",
   "1301": "https://daveasprey.com/wp-content/uploads/2025/07/EP_1301_BRAD_PITZELE_Transcript.html",
   "1302": "https://daveasprey.com/wp-content/uploads/2025/07/EP_1302_NATHAN_BRYAN_Transcript.html",
@@ -2008,6 +2054,7 @@
   "847": "https://daveasprey.com/wp-content/uploads/2021/08/5-Ways-to-Find-Meaning-and-Trust-in-a-Skeptical-World-\u2013-Jamie-Wheal-Part-3-with-Dave-Asprey-\u2013-847.pdf"
  },
  "no_transcript": {
+  "1298": "2025-07-03",
   "1329": "2025-09-23",
   "1331": "2025-09-30",
   "1335b": "2025-10-14",
