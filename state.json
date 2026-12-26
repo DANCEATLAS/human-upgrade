@@ -1,5 +1,18 @@
 {
  "done": {
+  "1328": {
+   "date": "2025-09-18",
+   "dave": 28,
+   "items": 29,
+   "parts": 7,
+   "principles": 5,
+   "proven": 29,
+   "read_at": "2026-12-26T00:25Z",
+   "schema": 4,
+   "second_look": 9,
+   "speakers_how": "named in the transcript",
+   "who_fixed": 3
+  },
   "1330": {
    "date": "2025-09-25",
    "dave": 21,
@@ -12,6 +25,32 @@
    "second_look": 6,
    "speakers_how": "named in the transcript",
    "who_fixed": 8
+  },
+  "1332": {
+   "date": "2025-10-02",
+   "dave": 27,
+   "items": 41,
+   "parts": 7,
+   "principles": 4,
+   "proven": 41,
+   "read_at": "2026-12-26T00:25Z",
+   "schema": 4,
+   "second_look": 1,
+   "speakers_how": "named in the transcript",
+   "who_fixed": 2
+  },
+  "1333": {
+   "date": "2025-10-07",
+   "dave": 18,
+   "items": 53,
+   "parts": 7,
+   "principles": 6,
+   "proven": 51,
+   "read_at": "2026-12-26T00:25Z",
+   "schema": 4,
+   "second_look": 1,
+   "speakers_how": "named in the transcript",
+   "who_fixed": 1
   },
   "1334": {
    "date": "2025-10-09",
@@ -1462,7 +1501,12 @@
   "1361": 1
  },
  "links": {
+  "1328": "https://daveasprey.com/wp-content/uploads/2025/09/EP_1328_ROGER_LOVE_Transcript.html",
+  "1329": "https://daveasprey.com/wp-content/uploads/2025/09/EP_1329_STEVEN_PINKER_AUDIO_Transcript.html",
   "1330": "https://daveasprey.com/wp-content/uploads/2025/09/EP_1330_ENERGY_BITs_Transcript.html",
+  "1331": "https://daveasprey.com/wp-content/uploads/2025/09/EP_1331_DAVE_SOLO_2_MODAFINIL_Transcript.html",
+  "1332": "https://daveasprey.com/wp-content/uploads/2025/10/EP_1332_BRENNAN_SPIEGEL_Transcript.docx",
+  "1333": "https://daveasprey.com/wp-content/uploads/2025/10/EP_1333_JASON_SNIBBE_Transcript2.docx",
   "1334": "https://daveasprey.com/wp-content/uploads/2025/10/EP_1334_DERYA_UNUTMAZ_Transcript.docx",
   "1335": "https://daveasprey.com/wp-content/uploads/2025/10/EP_1335_ENG3_v1_Transcript.docx",
   "1335b": "https://daveasprey.com/wp-content/uploads/2025/10/EP_1336_DAVE_SOLO_3_NICOTINE_Transcript1.html",
@@ -1582,6 +1626,8 @@
   "1465": "https://daveasprey.com/wp-content/uploads/2026/12/Pendelum-Transcript.docx"
  },
  "no_transcript": {
+  "1329": "2025-09-23",
+  "1331": "2025-09-30",
   "1335b": "2025-10-14",
   "1339": "2025-10-23",
   "1443": "the page links the transcript file of 1442",
