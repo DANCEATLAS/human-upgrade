@@ -1,5 +1,44 @@
 {
  "done": {
+  "1316": {
+   "date": "2025-08-19",
+   "dave": 41,
+   "items": 61,
+   "parts": 8,
+   "principles": 14,
+   "proven": 56,
+   "read_at": "2026-12-26T00:25Z",
+   "schema": 4,
+   "second_look": 18,
+   "speakers_how": "model and counting agree",
+   "who_fixed": 14
+  },
+  "1317": {
+   "date": "2025-08-21",
+   "dave": 26,
+   "items": 49,
+   "parts": 7,
+   "principles": 14,
+   "proven": 46,
+   "read_at": "2026-12-26T00:25Z",
+   "schema": 4,
+   "second_look": 17,
+   "speakers_how": "model and counting agree",
+   "who_fixed": 5
+  },
+  "1319": {
+   "date": "2025-08-26",
+   "dave": 38,
+   "items": 68,
+   "parts": 12,
+   "principles": 20,
+   "proven": 67,
+   "read_at": "2026-12-26T00:25Z",
+   "schema": 4,
+   "second_look": 17,
+   "speakers_how": "named in the transcript",
+   "who_fixed": 5
+  },
   "1320": {
    "date": "2025-08-27",
    "dave": 35,
@@ -1579,6 +1618,9 @@
   "1361": 1
  },
  "links": {
+  "1316": "https://daveasprey.com/wp-content/uploads/2025/08/EP_1316_DR_LEONARD_GUARENTE_FINAL_Transcript.html",
+  "1317": "https://daveasprey.com/wp-content/uploads/2025/08/EP_1310_VONDA_WRIGHT_FINAL_Transcript.html",
+  "1319": "https://daveasprey.com/wp-content/uploads/2025/08/EP_1319_DALE_BREDESEN_Transcript.html",
   "1320": "https://daveasprey.com/wp-content/uploads/2025/08/EP_1320_ANNA_LEMBKE_Transcript.html",
   "1322": "https://daveasprey.com/wp-content/uploads/2025/09/EP_1322_TANIA_DEMPSEY_FINAL_Transcript.html",
   "1323": "https://daveasprey.com/wp-content/uploads/2025/09/EP_1323_MARA_LABs_Transcript.html",
