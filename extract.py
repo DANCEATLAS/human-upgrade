@@ -56,7 +56,10 @@ MAX_CALLS = int(os.environ.get("HU_MAX_CALLS") or 800)
 MAX_MINUTES = int(os.environ.get("HU_MAX_MINUTES") or 125)  # the job itself is cut at 150
 ONLY = [s.strip() for s in (os.environ.get("HU_ONLY") or "").split(",") if re.fullmatch(r"[0-9a-z-]{1,12}", s.strip())]
 # after an upload of this file: one episode I read myself, one whose host was once mistaken, one with no speaker names
-PUSH_TEST = ["1463", "1453", "1446"]
+PUSH_TEST = ["1463", "1413", "1446"]
+# episodes whose host I checked by hand: the start of the title -> the label that is Dave Asprey
+SPEAKER_FIX = {"1413.": "Speaker 2"}      # the guest there is also called Dave
+REDO = {"1413": 1}                        # read these again once, although they are marked done
 if os.environ.get("GITHUB_EVENT_NAME") == "push":
     ONLY = PUSH_TEST
 CHUNK_CHARS = 11000
@@ -349,7 +352,8 @@ def file_owner(sn, eps, links):
 def choose(eps, state):
     if ONLY:
         return [x for x in ONLY if x in eps]
-    skip = {k for k, v in state["done"].items() if v.get("schema", 0) >= SCHEMA} | set(state["no_transcript"])
+    skip = {k for k, v in state["done"].items() if v.get("schema", 0) >= SCHEMA and v.get("redo", 0) >= REDO.get(k, 0)}
+    skip |= set(state["no_transcript"])
     # a page the index found no transcript on is not an episode we can read
     left = [k for k, v in eps.items() if k not in skip and v.get("src", "?") != ""]
     # an episode that failed three times waits for a person to look
@@ -516,6 +520,9 @@ TOLD_TO_DAVE = re.compile(r'["\u201c]\s*(?:(?:hey|hi|so|well|oh|okay|ok|yes|no|b
 ADDRESS = re.compile(r"(?:(?<=[,.!?] )|^)Dave[,.!?]|,\s+Dave\b|\b(?:thanks|thank you|hi|hey|hello|well|so|yes|yeah|no|right|exactly),? Dave\b", re.I)
 
 
+HOST_WELCOME = re.compile(r"welcome (?:back )?to (?:the|my) (?:show|podcast|human upgrade)", re.I)
+
+
 def guess_dave(paras):
     """Without a model: the host asks, names his own companies, and is not the one who says 'Dave'.
     Returns the label, how far ahead it is, all labels, and the label that a direct address points to ('' if none)."""
@@ -526,6 +533,7 @@ def guess_dave(paras):
         plain = QUOTED.sub(" ", body)      # "Dave, you changed my life", told by Dave himself, is not a guest speaking
         a = st.setdefault(lab, {"chars": 0, "q": 0, "host": 0, "voc": 0, "addr": 0, "told": 0})
         a["told"] += len(TOLD_TO_DAVE.findall(body))   # he tells what people said to him: "Dave, ..."
+        a["welcome"] = a.get("welcome", 0) + len(HOST_WELCOME.findall(body))
         a["chars"] += len(body)
         a["q"] += body.count("?")
         a["host"] += len(HOST_CUES.findall(body))
@@ -533,8 +541,10 @@ def guess_dave(paras):
         a["addr"] += len(ADDRESS.findall(plain))
     big = {k: v for k, v in st.items() if v["chars"] > 2000}
     if not big:
-        return "", 0.0, sorted(st), ""
-    score = {k: 2000.0 * v["q"] / v["chars"] + 1.5 * v["host"] - 3.0 * v["voc"] + 3.0 * v["told"] for k, v in big.items()}
+        return "", 0.0, sorted(st), "", False
+    two = len(big) == 2 and all(v["addr"] >= 1 for v in big.values())   # both say "Dave,": the guest is a Dave too
+    score = {k: 2000.0 * v["q"] / v["chars"] + 1.5 * v["host"] + 3.0 * v["told"] + 6.0 * v.get("welcome", 0)
+                - (0 if two else 3.0 * v["voc"]) for k, v in big.items()}
     order = sorted(score, key=score.get, reverse=True)
     margin = score[order[0]] - (score[order[1]] if len(order) > 1 else -9)
     addressed = ""
@@ -542,7 +552,7 @@ def guess_dave(paras):
         x, y = sorted(big, key=lambda k: big[k]["addr"])
         if big[x]["addr"] == 0 and big[y]["addr"] >= 2:
             addressed = x
-    return order[0], margin, sorted(st), addressed
+    return order[0], margin, sorted(st), addressed, two
 
 
 WHO_PROMPT = """A podcast transcript labels its speakers only as %(labels)s.
@@ -560,7 +570,8 @@ Which label is Dave Asprey, and who are the others? Answer with JSON only:
 
 def name_speakers(llm, title, paras):
     """Which label is Dave. The model decides; the counting above is the check and the fallback."""
-    guess, margin, labels, addressed = guess_dave(paras)
+    guess, margin, labels, addressed, two = guess_dave(paras)
+    fixed = next((v for k, v in SPEAKER_FIX.items() if title.strip().startswith(k) and v in labels), "")
     if not labels:
         return {}, "no speaker names"
     if len(labels) < 2:
@@ -589,8 +600,12 @@ def name_speakers(llm, title, paras):
         pass
     if addressed and addressed != guess:      # a direct address is the strongest sign there is
         guess, margin = addressed, 9.0
-    if said and said == guess:
+    if fixed:
+        dave, how = fixed, "checked by hand"
+    elif said and said == guess:
         dave, how = guess, "model and counting agree"
+    elif said and two and margin <= 12:
+        dave, how = said, "model (both voices say Dave)"
     elif said and addressed:
         dave, how = addressed, "the guest addresses Dave by name (the model said %s)" % said
     elif said and margin > 6:
@@ -1009,6 +1024,18 @@ def extract(llm, title, text, sn, labelled=True):
             if len(part) > 3000 and len(lines) > 3:
                 h = len(lines) // 2
                 queue[:0] = [(i, "\n".join(lines[:h]) + "\n"), (i, "\n".join(lines[h:]))]
+            elif len(part) > 3000:                     # one very long paragraph: cut it at a sentence end, same speaker on both halves
+                big = max(lines, key=len)
+                m = (LINE if labelled else BARE).match(big)
+                head = big[:m.start(3)] if m else ""
+                sents = re.split(r"(?<=[.?!])\s+", big[len(head):])
+                h = max(1, len(sents) // 2)
+                a, b = head + " ".join(sents[:h]), head + " ".join(sents[h:])
+                k = lines.index(big)
+                queue[:0] = [(i, "\n".join(lines[:k] + [a]) + "\n"), (i, "\n".join([b] + lines[k + 1:]))] if len(sents) > 1 else []
+                if len(sents) < 2:
+                    bad += 1
+                    llm.note(sn, "part", i, "is one sentence too long for the model")
             else:
                 bad += 1
                 llm.note(sn, "part", i, "is too long for the model even in halves")
@@ -1157,7 +1184,7 @@ def main():
                                  "principles": len(principles), "second_look": sum(1 for x in items if x.get("second_look")),
                                  "proven": sum(1 for x in items if x.get("verified")),
                                  "who_fixed": sum(1 for x in items if x.get("who_model")),
-                                 "speakers_how": how, "read_at": run["at"]}
+                                 "speakers_how": how, "read_at": run["at"], "redo": REDO.get(sn, 0)}
             state["failed"].pop(sn, None)
             run["episodes"].append(sn)
             log(sn, "done:", len(items), "items,", len(principles), "principles,", nparts, "parts")
