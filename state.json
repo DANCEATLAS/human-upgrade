@@ -26,6 +26,45 @@
    "speakers_how": "model and counting agree",
    "who_fixed": 7
   },
+  "1364": {
+   "date": "2026-01-08",
+   "dave": 38,
+   "items": 50,
+   "parts": 9,
+   "principles": 5,
+   "proven": 48,
+   "read_at": "2026-12-26T00:25Z",
+   "schema": 4,
+   "second_look": 4,
+   "speakers_how": "named in the transcript",
+   "who_fixed": 3
+  },
+  "1368": {
+   "date": "2026-01-20",
+   "dave": 13,
+   "items": 25,
+   "parts": 5,
+   "principles": 3,
+   "proven": 24,
+   "read_at": "2026-12-26T00:25Z",
+   "schema": 4,
+   "second_look": 1,
+   "speakers_how": "model and counting agree",
+   "who_fixed": 4
+  },
+  "1369": {
+   "date": "2026-01-22",
+   "dave": 24,
+   "items": 41,
+   "parts": 9,
+   "principles": 7,
+   "proven": 36,
+   "read_at": "2026-12-26T00:25Z",
+   "schema": 4,
+   "second_look": 4,
+   "speakers_how": "named in the transcript",
+   "who_fixed": 3
+  },
   "1370": {
    "date": "2026-01-27",
    "dave": 24,
@@ -1111,6 +1150,9 @@
  "links": {
   "1330": "https://daveasprey.com/wp-content/uploads/2025/09/EP_1330_ENERGY_BITs_Transcript.html",
   "1350": "https://daveasprey.com/wp-content/uploads/2025/11/EP_1351_CAMERON_CHESTNUT_Transcript.docx",
+  "1364": "https://daveasprey.com/wp-content/uploads/2026/01/1364_Qualia_Transcript.docx",
+  "1368": "https://daveasprey.com/wp-content/uploads/2026/01/Ted-Achacoso-Transcript.docx",
+  "1369": "https://daveasprey.com/wp-content/uploads/2026/01/POD-EP_1369_David-Perlmutter_transcript.docx",
   "1370": "https://daveasprey.com/wp-content/uploads/2026/01/Ep-1370-Gabrielle-Lyon-transcript.docx",
   "1371": "https://daveasprey.com/wp-content/uploads/2026/01/Zoltan_Istvan_transcript.docx",
   "1372": "https://daveasprey.com/wp-content/uploads/2026/01/1372_Chris_Buress_Transcript.docx",
