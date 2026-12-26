@@ -1,5 +1,44 @@
 {
  "done": {
+  "1330": {
+   "date": "2025-09-25",
+   "dave": 21,
+   "items": 40,
+   "parts": 7,
+   "principles": 6,
+   "proven": 40,
+   "read_at": "2026-12-26T00:25Z",
+   "schema": 4,
+   "second_look": 6,
+   "speakers_how": "named in the transcript",
+   "who_fixed": 8
+  },
+  "1350": {
+   "date": "2025-11-29",
+   "dave": 51,
+   "items": 99,
+   "parts": 10,
+   "principles": 6,
+   "proven": 96,
+   "read_at": "2026-12-26T00:25Z",
+   "schema": 4,
+   "second_look": 8,
+   "speakers_how": "model and counting agree",
+   "who_fixed": 7
+  },
+  "1370": {
+   "date": "2026-01-27",
+   "dave": 24,
+   "items": 34,
+   "parts": 7,
+   "principles": 4,
+   "proven": 33,
+   "read_at": "2026-12-26T00:25Z",
+   "schema": 4,
+   "second_look": 5,
+   "speakers_how": "model and counting agree",
+   "who_fixed": 5
+  },
   "1371": {
    "date": "2026-01-29",
    "dave": 20,
@@ -1070,6 +1109,9 @@
  "episodes_known": 398,
  "failed": {},
  "links": {
+  "1330": "https://daveasprey.com/wp-content/uploads/2025/09/EP_1330_ENERGY_BITs_Transcript.html",
+  "1350": "https://daveasprey.com/wp-content/uploads/2025/11/EP_1351_CAMERON_CHESTNUT_Transcript.docx",
+  "1370": "https://daveasprey.com/wp-content/uploads/2026/01/Ep-1370-Gabrielle-Lyon-transcript.docx",
   "1371": "https://daveasprey.com/wp-content/uploads/2026/01/Zoltan_Istvan_transcript.docx",
   "1372": "https://daveasprey.com/wp-content/uploads/2026/01/1372_Chris_Buress_Transcript.docx",
   "1373": "https://daveasprey.com/wp-content/uploads/2026/02/1373_valter-longo-transcript.docx",
