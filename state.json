@@ -14,6 +14,48 @@
    "speakers_how": "named in the transcript",
    "who_fixed": 10
   },
+  "1267": {
+   "date": "2025-04-08",
+   "dave": 7,
+   "items": 23,
+   "parts": 4,
+   "principles": 1,
+   "proven": 22,
+   "read_at": "2026-12-26T15:10Z",
+   "redo": 0,
+   "schema": 4,
+   "second_look": 1,
+   "speakers_how": "named in the transcript",
+   "who_fixed": 1
+  },
+  "1283": {
+   "date": "2025-05-20",
+   "dave": 24,
+   "items": 31,
+   "parts": 7,
+   "principles": 2,
+   "proven": 29,
+   "read_at": "2026-12-26T15:10Z",
+   "redo": 0,
+   "schema": 4,
+   "second_look": 4,
+   "speakers_how": "named in the transcript",
+   "who_fixed": 1
+  },
+  "1305": {
+   "date": "2025-07-24",
+   "dave": 12,
+   "items": 31,
+   "parts": 8,
+   "principles": 3,
+   "proven": 31,
+   "read_at": "2026-12-26T15:10Z",
+   "redo": 0,
+   "schema": 4,
+   "second_look": 1,
+   "speakers_how": "named in the transcript",
+   "who_fixed": 8
+  },
   "1314": {
    "date": "2025-08-14",
    "dave": 15,
@@ -1690,6 +1732,9 @@
  },
  "links": {
   "1243": "https://daveasprey.com/wp-content/uploads/2025/01/EP_1243_SANDRA_KAUFMAN_MD_Transcript.pdf",
+  "1267": "https://daveasprey.com/wp-content/uploads/2025/04/EP_1267_BRAINTAP_Transcript.docx",
+  "1283": "https://daveasprey.com/wp-content/uploads/2025/05/EP_1283_REBECCA_LEMOV_Transcript.html",
+  "1305": "https://daveasprey.com/wp-content/uploads/2025/07/EP_1305_RICHARD_CONRAD_Transcript.html",
   "1314": "https://daveasprey.com/wp-content/uploads/2025/08/EP_1314_JOE_HUDSON_AUDIO_FINAL_Transcript.docx",
   "1315": "https://daveasprey.com/wp-content/uploads/2025/08/STEMREGEN-Transcript.docx",
   "1316": "https://daveasprey.com/wp-content/uploads/2025/08/EP_1316_DR_LEONARD_GUARENTE_FINAL_Transcript.html",
