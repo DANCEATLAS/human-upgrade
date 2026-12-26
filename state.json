@@ -42,6 +42,34 @@
    "speakers_how": "named in the transcript",
    "who_fixed": 1
   },
+  "1303": {
+   "date": "2025-07-18",
+   "dave": 24,
+   "items": 42,
+   "parts": 5,
+   "principles": 7,
+   "proven": 42,
+   "read_at": "2026-12-26T15:10Z",
+   "redo": 0,
+   "schema": 4,
+   "second_look": 2,
+   "speakers_how": "named in the transcript",
+   "who_fixed": 1
+  },
+  "1304": {
+   "date": "2025-07-22",
+   "dave": 6,
+   "items": 10,
+   "parts": 6,
+   "principles": 4,
+   "proven": 10,
+   "read_at": "2026-12-26T15:10Z",
+   "redo": 0,
+   "schema": 4,
+   "second_look": 0,
+   "speakers_how": "named in the transcript",
+   "who_fixed": 0
+  },
   "1305": {
    "date": "2025-07-24",
    "dave": 12,
@@ -55,6 +83,20 @@
    "second_look": 1,
    "speakers_how": "named in the transcript",
    "who_fixed": 8
+  },
+  "1307": {
+   "date": "2025-07-29",
+   "dave": 10,
+   "items": 19,
+   "parts": 7,
+   "principles": 4,
+   "proven": 19,
+   "read_at": "2026-12-26T15:10Z",
+   "redo": 0,
+   "schema": 4,
+   "second_look": 0,
+   "speakers_how": "named in the transcript",
+   "who_fixed": 2
   },
   "1308": {
    "date": "2025-07-31",
@@ -1776,7 +1818,10 @@
   "1243": "https://daveasprey.com/wp-content/uploads/2025/01/EP_1243_SANDRA_KAUFMAN_MD_Transcript.pdf",
   "1267": "https://daveasprey.com/wp-content/uploads/2025/04/EP_1267_BRAINTAP_Transcript.docx",
   "1283": "https://daveasprey.com/wp-content/uploads/2025/05/EP_1283_REBECCA_LEMOV_Transcript.html",
+  "1303": "https://daveasprey.com/wp-content/uploads/2025/07/MC_EP_1303_AURO_WELLNESS_Transcript.html",
+  "1304": "https://daveasprey.com/wp-content/uploads/2025/07/EP_1304_TOM_BENSON_Transcript.html",
   "1305": "https://daveasprey.com/wp-content/uploads/2025/07/EP_1305_RICHARD_CONRAD_Transcript.html",
+  "1307": "https://daveasprey.com/wp-content/uploads/2025/07/EP_1307_CAROLINE_LEAF_Transcript.html",
   "1308": "https://daveasprey.com/wp-content/uploads/2025/07/EP_1304_SOAAK_Transcript.html",
   "1311": "https://daveasprey.com/wp-content/uploads/2025/08/EP_1311_BIOLONGEVITY_LABs_Transcript.html",
   "1313": "https://daveasprey.com/wp-content/uploads/2025/08/MC_EP_1313_ALAN_BELL_Transcript.html",
