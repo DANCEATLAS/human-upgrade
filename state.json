@@ -3289,6 +3289,51 @@
     "gemini-flash-lite-latest"
    ],
    "note": "stopped: the free models are over their quota; the rest waits for the next run"
+  },
+  {
+   "at": "2026-12-27T06:55Z",
+   "calls": 109,
+   "episodes": [],
+   "errors": [
+    "gemma-4-31b-it answered 503 This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again lat",
+    "gemma-4-31b-it answered 503 This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again lat",
+    "gemma-4-31b-it answered 503 This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again lat",
+    "gemma-4-26b-a4b-it gave no usable JSON",
+    "1463 part 2 second look not done: RuntimeError",
+    "gemma-4-31b-it answered 503 This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again lat",
+    "gemma-4-26b-a4b-it answered 503 This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again lat",
+    "1463 part 3 not done: no free model gave a usable answer",
+    "gemma-4-31b-it answered 503 This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again lat",
+    "gemma-4-31b-it answered 503 This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again lat",
+    "gemma-4-26b-a4b-it answered 503 This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again lat",
+    "1463 part 4 second look not done: RuntimeError",
+    "gemma-4-31b-it answered 503 This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again lat",
+    "gemma-4-31b-it answered 503 This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again lat",
+    "gemma-4-31b-it answered 503 This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again lat",
+    "gemma-4-26b-a4b-it answered 503 This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again lat",
+    "1463 part 6 not done: no free model gave a usable answer",
+    "gemma-4-31b-it answered 503 This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again lat",
+    "gemma-4-31b-it answered 503 This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again lat",
+    "gemma-4-31b-it answered 503 This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again lat",
+    "gemma-4-31b-it answered 503 This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again lat",
+    "gemma-4-26b-a4b-it answered 503 This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again lat",
+    "1464 part 2 second look not done: RuntimeError",
+    "gemma-4-31b-it answered 503 This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again lat",
+    "gemma-4-26b-a4b-it answered 503 This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again lat",
+    "1464 part 3 not done: no free model gave a usable answer",
+    "gemma-4-31b-it answered 503 This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again lat",
+    "gemma-4-31b-it answered 503 This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again lat",
+    "gemma-4-31b-it answered 503 This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again lat",
+    "gemma-4-31b-it answered 503 This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again lat",
+    "gemma-4-31b-it answered 503 This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again lat",
+    "gemma-4-31b-it answered 503 This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again lat"
+   ],
+   "event": "push",
+   "gemma_models": [
+    "gemma-4-31b-it",
+    "gemma-4-26b-a4b-it"
+   ],
+   "note": "probe: feed, audio, gemma"
   }
  ]
 }
