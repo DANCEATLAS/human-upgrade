@@ -42,6 +42,48 @@
    "speakers_how": "named in the transcript",
    "who_fixed": 10
   },
+  "1256": {
+   "date": "2025-03-05",
+   "dave": 2,
+   "items": 26,
+   "parts": 4,
+   "principles": 9,
+   "proven": 26,
+   "read_at": "2026-12-26T23:53Z",
+   "redo": 0,
+   "schema": 4,
+   "second_look": 10,
+   "speakers_how": "named in the transcript",
+   "who_fixed": 1
+  },
+  "1257": {
+   "date": "2025-03-07",
+   "dave": 23,
+   "items": 64,
+   "parts": 9,
+   "principles": 18,
+   "proven": 61,
+   "read_at": "2026-12-26T23:53Z",
+   "redo": 0,
+   "schema": 4,
+   "second_look": 12,
+   "speakers_how": "named in the transcript",
+   "who_fixed": 4
+  },
+  "1258": {
+   "date": "2025-03-11",
+   "dave": 13,
+   "items": 25,
+   "parts": 8,
+   "principles": 11,
+   "proven": 24,
+   "read_at": "2026-12-26T23:53Z",
+   "redo": 0,
+   "schema": 4,
+   "second_look": 10,
+   "speakers_how": "model and counting agree",
+   "who_fixed": 0
+  },
   "1260": {
    "date": "2025-03-14",
    "dave": 17,
@@ -2287,11 +2329,16 @@
   }
  },
  "episodes_known": 1003,
- "failed": {},
+ "failed": {
+  "1259": 1
+ },
  "links": {
   "1223": "https://daveasprey.com/wp-content/uploads/2024/11/1224-Sunlighten-Transcript.docx",
   "1232": "https://daveasprey.com/wp-content/uploads/2024/12/EP_1232_EQUILIBRIUM_LABs_Transcript.docx",
   "1243": "https://daveasprey.com/wp-content/uploads/2025/01/EP_1243_SANDRA_KAUFMAN_MD_Transcript.pdf",
+  "1256": "https://daveasprey.com/wp-content/uploads/2025/03/THU-BJ-Fogg_James-Clear_Transcript.docx",
+  "1257": "https://daveasprey.com/wp-content/uploads/2025/03/EP_1257_SHARON_HAUSMAN-COHEN_Transcript.docx",
+  "1258": "https://daveasprey.com/wp-content/uploads/2025/03/EP_1258_DAN_EVERETT_Transcript.docx",
   "1260": "https://daveasprey.com/wp-content/uploads/2025/03/EP_1260_APOLLO_NEURO_Transcript.docx",
   "1261": "https://daveasprey.com/wp-content/uploads/2025/03/EP_1261_SCOTT_BARRY_KAUFMAN_Transcript.docx",
   "1262": "https://daveasprey.com/wp-content/uploads/2025/03/EP_1262_MARK_GOBER_Transcript.docx",
