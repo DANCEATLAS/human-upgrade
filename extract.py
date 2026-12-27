@@ -14,12 +14,14 @@ holds the private key. modalities.json holds generic names only ("cold plunge").
 
 Standard library only, plus the `openssl` command that every runner has.
 """
+import base64
 import difflib
 import html
 import io
 import json
 import os
 import re
+import shutil
 import subprocess
 import sys
 import tempfile
@@ -60,8 +62,7 @@ PUSH_TEST = ["1243", "847", "61"]            # three PDF transcripts, from 2025,
 # episodes whose host I checked by hand: the start of the title -> the label that is Dave Asprey
 SPEAKER_FIX = {"1413.": "Speaker 2"}      # the guest there is also called Dave
 REDO = {"1413": 1}                        # read these again once, although they are marked done
-if os.environ.get("GITHUB_EVENT_NAME") == "push":
-    ONLY = PUSH_TEST
+PROBE = os.environ.get("GITHUB_EVENT_NAME") == "push"      # 27 Dec 2026: an upload of this file runs the probe at the end of it
 CHUNK_CHARS = 11000
 OVERLAP_CHARS = 700
 PAUSE_SECONDS = float(os.environ.get("HU_PAUSE") or 5)
@@ -727,11 +728,18 @@ def parse_json(text):
 class Gemini:
     """Free tier only: flash-lite models, a hard ceiling on calls, no paid fallback."""
 
-    def __init__(self, key, errors):
+    def __init__(self, key, errors, family="flash-lite"):
         self.key, self.errors = key, errors
         self.calls = 0
         self.dead = set()
+        self.plain = set()                    # models that refuse the JSON answer mode: asked in plain text, the JSON is cut out
+        self.last = {}                        # model -> when it was last asked
+        self.family = family
         self.models = self._models()
+
+    def gap(self, model):
+        """Seconds to leave between two calls to one model. Gemma's free limit is 16,000 tokens a minute: three parts."""
+        return 21 if "gemma" in model else 0
 
     def note(self, *a):
         msg = " ".join(str(x) for x in a).replace(self.key, "***")[:200]
@@ -761,34 +769,43 @@ class Gemini:
         names = []
         for m in raw.get("models", []):
             n = m.get("name", "").split("/")[-1]
-            if "flash-lite" not in n or "generateContent" not in m.get("supportedGenerationMethods", []):
+            if self.family not in n or "generateContent" not in m.get("supportedGenerationMethods", []):
                 continue
-            if any(w in n for w in ("tts", "image", "embedding", "live", "audio")):
+            if any(w in n for w in ("tts", "image", "embedding", "live", "audio", "transcribe")):
                 continue
             names.append(n)
 
         def version(n):
-            v = re.search(r"gemini-(\d+)(?:\.(\d+))?", n)
+            v = re.search(r"(?:gemini|gemma)-(\d+)(?:\.(\d+))?", n)
             return (int(v.group(1)), int(v.group(2) or 0)) if v else (0, 0)
 
-        names.sort(key=lambda n: (version(n), "preview" not in n), reverse=True)
+        def size(n):                          # gemma-4-31b-it -> 31: the larger model of a family first
+            b = re.search(r"-(\d+)b\b", n)
+            return int(b.group(1)) if b else 0
+
+        names.sort(key=lambda n: (version(n), size(n), "preview" not in n), reverse=True)
+        if self.family == "gemma":
+            names = [n for n in names if size(n) >= 20][:3]
         return names
 
     def budget_left(self):
         return MAX_CALLS - self.calls
 
     def ask(self, prompt):
-        body = json.dumps({
-            "contents": [{"parts": [{"text": prompt}]}],
-            "generationConfig": {"temperature": 0.1, "maxOutputTokens": 8192,
-                                 "responseMimeType": "application/json"},
-        }).encode()
         for model in self.models:
             if model in self.dead:
                 continue
-            for attempt in (1, 2, 3):
+            for attempt in (1, 2, 3, 4):
                 if self.calls >= MAX_CALLS:
                     raise Budget("the run's ceiling on calls was reached")
+                config = {"temperature": 0.1, "maxOutputTokens": 8192}
+                if model not in self.plain:
+                    config["responseMimeType"] = "application/json"
+                body = json.dumps({"contents": [{"parts": [{"text": prompt}]}], "generationConfig": config}).encode()
+                since = time.time() - self.last.get(model, 0)
+                if since < self.gap(model):
+                    time.sleep(self.gap(model) - since)
+                self.last[model] = time.time()
                 self.calls += 1
                 req = urllib.request.Request(
                     "%s/models/%s:generateContent" % (API, model),
@@ -811,9 +828,14 @@ class Gemini:
                     raise
                 except urllib.error.HTTPError as e:
                     why = self._why(e)
+                    if e.code == 400 and model not in self.plain and re.search(r"json|mime", why, flags=re.I):
+                        self.plain.add(model)          # no JSON answer mode on this model: ask again in plain text
+                        self.note(model, "has no JSON answer mode; asked in plain text")
+                        wait = 1
+                        continue
                     if e.code == 429:
                         day = "perday" in why.lower().replace(" ", "").replace("_", "")
-                        if attempt == 1 and not day:
+                        if attempt <= (3 if self.gap(model) else 1) and not day:
                             d = re.search(r"retry in (\d+)", why)
                             wait = min(70, (int(d.group(1)) if d else 40) + 3)  # the per-minute limit
                             continue
@@ -829,6 +851,7 @@ class Gemini:
                     break
                 except ValueError:
                     if attempt == 1:
+                        wait = 1
                         continue
                     self.note(model, "gave no usable JSON")
                     break
@@ -1262,5 +1285,298 @@ def main():
         log("run:", json.dumps(run))
 
 
+# ---------------------------------------------------------------- the probe (27 Dec 2026)
+# Runs once, when this file is uploaded. It answers three questions before anything is built on them:
+#   1. what the podcast's own feed lists: every episode and where its audio is;
+#   2. what the free transcription model returns for an episode's audio, with a label for each speaker;
+#   3. how a second free family of models (Gemma) reads two episodes that were also read by hand.
+# It changes nothing in the results. The feed list is saved as plain titles and addresses; the rest is sealed.
+
+FEED = "https://rss.art19.com/human-upgrade"
+PROBE_EPISODES = ["1463", "1464"]
+
+
+def feed_items():
+    """Every episode the feed lists: title, date, the feed's own number, length, and the address of the audio file."""
+    import xml.etree.ElementTree as ET
+    from email.utils import parsedate_to_datetime
+    root = ET.fromstring(http_get(FEED, timeout=240))
+    it = "{http://www.itunes.com/dtds/podcast-1.0.dtd}"
+    out = []
+    for item in root.iter("item"):
+        enc = item.find("enclosure")
+        try:
+            date = parsedate_to_datetime(item.findtext("pubDate") or "").astimezone(timezone.utc).strftime("%Y-%m-%d")
+        except Exception:  # noqa: BLE001
+            date = ""
+        out.append({"title": short(item.findtext("title"), 300), "date": date,
+                    "n": short(item.findtext(it + "episode"), 12), "type": short(item.findtext(it + "episodeType"), 12),
+                    "dur": short(item.findtext(it + "duration"), 12), "guid": short(item.findtext("guid"), 120),
+                    "mp3": short(enc.get("url") if enc is not None else "", 600)})
+    return out
+
+
+def plain_title(s):
+    return re.sub(r"[^a-z0-9]+", " ", re.sub(r"\s*[:|#-]\s*\d{2,4}\s*$", "", s or "").lower()).strip()
+
+
+def match_feed(ep, feed):
+    """The feed's entry for one page of the site, by title; the date decides between two that are close."""
+    want, best, score = plain_title(ep.get("title")), None, 0.0
+    for f in feed:
+        r = difflib.SequenceMatcher(None, want, plain_title(f["title"])).ratio()
+        if ep.get("date") and f["date"]:
+            try:
+                apart = abs((datetime.strptime(ep["date"][:10], "%Y-%m-%d") - datetime.strptime(f["date"], "%Y-%m-%d")).days)
+                r += 0.15 if apart <= 4 else 0.0
+            except ValueError:
+                pass
+        if r > score:
+            best, score = f, r
+    return (best if score >= 0.6 else None), round(score, 2)
+
+
+def download(url, path, limit=500_000_000):
+    req = urllib.request.Request(url, headers={"User-Agent": UA})
+    n = 0
+    with urllib.request.urlopen(req, timeout=180) as r, open(path, "wb") as f:
+        while True:
+            b = r.read(1 << 20)
+            if not b:
+                break
+            n += len(b)
+            if n > limit:
+                raise RuntimeError("the audio file is too large")
+            f.write(b)
+    return n
+
+
+def ffmpeg_exe():
+    exe = shutil.which("ffmpeg")
+    if exe:
+        return exe
+    try:
+        import imageio_ffmpeg
+    except ImportError:
+        subprocess.run([sys.executable, "-m", "pip", "install", "-q", "imageio-ffmpeg"], check=True, capture_output=True, timeout=300)
+        import imageio_ffmpeg
+    return imageio_ffmpeg.get_ffmpeg_exe()
+
+
+def cut(exe, src, start, seconds, out):
+    """One piece of the audio as a small mono file: speech needs no more, and it fits in one request."""
+    subprocess.run([exe, "-nostdin", "-loglevel", "error", "-y", "-ss", str(start), "-t", str(seconds), "-i", str(src),
+                    "-ac", "1", "-ar", "16000", "-b:a", "32k", "-f", "mp3", str(out)], check=True, capture_output=True, timeout=900)
+    return Path(out).stat().st_size
+
+
+def call(url, key, body=None, headers=None, data=None, timeout=900, method=None):
+    """One request to the model service. Returns (status, answer as JSON or None, the service's short reason, headers)."""
+    h = {"x-goog-api-key": key}
+    if body is not None:
+        h["Content-Type"] = "application/json"
+        data = json.dumps(body).encode()
+    h.update(headers or {})
+    req = urllib.request.Request(url, data=data, headers=h, method=method)
+    try:
+        with urllib.request.urlopen(req, timeout=timeout) as r:
+            raw = r.read()
+            try:
+                ans = json.loads(raw) if raw else {}
+            except ValueError:
+                ans = {"not_json": raw[:300].decode("utf-8", "replace")}
+            return r.status, ans, "", dict(r.headers)
+    except urllib.error.HTTPError as e:
+        return e.code, None, Gemini._why(e), {}
+    except Exception as e:  # noqa: BLE001
+        return 0, None, type(e).__name__, {}
+
+
+def upload_file(key, path, mime):
+    """The service's file store, for when a request may not carry the audio itself. Returns the file's address or ''."""
+    size = Path(path).stat().st_size
+    code, _, why, heads = call(API.replace("/v1beta", "/upload/v1beta") + "/files", key, body={"file": {"display_name": "probe"}},
+                               headers={"X-Goog-Upload-Protocol": "resumable", "X-Goog-Upload-Command": "start",
+                                        "X-Goog-Upload-Header-Content-Length": str(size), "X-Goog-Upload-Header-Content-Type": mime})
+    to = next((v for k, v in heads.items() if k.lower() == "x-goog-upload-url"), "")
+    if not to:
+        return "", "start answered %s %s" % (code, why[:120])
+    code, ans, why, _ = call(to, key, data=Path(path).read_bytes(),
+                             headers={"Content-Length": str(size), "X-Goog-Upload-Offset": "0", "X-Goog-Upload-Command": "upload, finalize"})
+    info = (ans or {}).get("file") or {}
+    if not info.get("uri"):
+        return "", "upload answered %s %s" % (code, why[:120])
+    for _ in range(30):                                   # the file is usable once the service says ACTIVE
+        if info.get("state") in (None, "ACTIVE"):
+            break
+        time.sleep(4)
+        code, ans, why, _ = call("%s/%s" % (API, info.get("name")), key)
+        info = ans or info
+    return info.get("uri", ""), "state %s" % info.get("state")
+
+
+def transcribe_try(key, model, path, how, tries):
+    """One way of asking for a transcript. Appends what happened to `tries`; returns the raw answer or None."""
+    audio = {"inlineData": {"mimeType": "audio/mp3", "data": base64.b64encode(Path(path).read_bytes()).decode()}}
+    config = {"diarization": True}
+    if "en" in how:
+        config["languageCodes"] = ["en-US"]
+    if "words" in how:
+        config["wordTimestamp"] = True
+    if "bare" in how:
+        config = None
+    if "file" in how:
+        uri, said = upload_file(key, path, "audio/mp3")
+        if not uri:
+            tries.append({"how": how, "model": model, "code": 0, "why": "file store: " + said})
+            return None
+        audio = {"fileData": {"fileUri": uri, "mimeType": "audio/mp3"}}
+    body = {"contents": [{"parts": [audio]}]}
+    if config is not None:
+        body["generationConfig"] = {"audioTranscriptionConfig": config}
+    began = time.time()
+    code, ans, why, _ = call("%s/models/%s:generateContent" % (API, model), key, body=body)
+    tries.append({"how": how, "model": model, "code": code, "why": why[:300], "seconds": round(time.time() - began)})
+    time.sleep(8)
+    return ans if code == 200 else None
+
+
+def probe_audio(key, eps, feed, models, out, errors):
+    sn = PROBE_EPISODES[0]
+    ep = eps.get(sn) or {}
+    if "title" not in ep and ep.get("url"):
+        try:
+            read_episode(ep)
+        except Exception as e:  # noqa: BLE001
+            errors.append("page of %s not read: %s" % (sn, type(e).__name__))
+    item, score = match_feed(ep, feed)
+    out["episode"], out["site_title"], out["match"] = sn, ep.get("title", ""), score
+    if not item or not item.get("mp3"):
+        item = next((f for f in feed if f.get("mp3")), None)       # no match: the newest episode still shows the answer's shape
+        out["note"] = "no feed entry matched the page; the newest episode was used"
+    if not item:
+        errors.append("the feed has no audio address")
+        return
+    out["feed_title"], out["feed_date"], out["feed_n"], out["dur"] = item["title"], item["date"], item["n"], item["dur"]
+    out["host"] = re.sub(r"^https?://([^/]+)/.*$", r"\1", item["mp3"])
+    scribes = sorted((m for m in models if "transcribe" in m["name"] and "live" not in m["name"] and "generateContent" in m["methods"]),
+                     key=lambda m: ("3.5" in m["name"], m["name"]))
+    out["scribes"] = [m["name"] for m in scribes]
+    with tempfile.TemporaryDirectory() as tmp:
+        src = Path(tmp) / "episode.mp3"
+        began = time.time()
+        out["bytes"] = download(item["mp3"], src)
+        out["download_seconds"] = round(time.time() - began)
+        exe = ffmpeg_exe()
+        pieces = {"p0": (0, 1440), "p1": (1410, 1440), "short": (300, 180), "ten": (600, 600)}
+        for name, (start, seconds) in pieces.items():
+            out["piece_" + name] = {"start": start, "seconds": seconds, "bytes": cut(exe, src, start, seconds, Path(tmp) / (name + ".mp3"))}
+        path = lambda name: Path(tmp) / (name + ".mp3")
+        if scribes:
+            first = scribes[0]["name"]
+            ways = ["inline en", "inline", "file en", "inline bare"]
+            good = None
+            tries = out.setdefault("tries", [])
+            for how in ways:                               # the short piece first: it shows which way of asking is accepted
+                ans = transcribe_try(key, first, path("short"), how, tries)
+                if ans is not None:
+                    good, out["short"] = how, ans
+                    break
+            out["way"] = good
+            if good:
+                out["short_words"] = transcribe_try(key, first, path("short"), good + " words", tries)
+                for name in ("p0", "p1"):
+                    out[name] = transcribe_try(key, first, path(name), good, tries)
+                if len(scribes) > 1:                       # the older transcription model: is its answer the same, is its quota separate
+                    out["short_other"] = transcribe_try(key, scribes[-1]["name"], path("short"), good, tries)
+        else:
+            errors.append("no transcription model is listed for this key")
+        lite = next((m["name"] for m in models if "flash-lite" in m["name"] and "generateContent" in m["methods"]
+                     and not any(w in m["name"] for w in ("tts", "image", "live", "audio", "transcribe"))), None)
+        if lite:                                           # the general model on the same ten minutes, to compare
+            ask = ('Transcribe this audio word for word, in English. Two or more people speak. Return JSON only: '
+                   '{"segments": [{"speaker": "A" or "B" or "C", "text": "..."}]} with one segment per turn of speech. '
+                   'Use the same letter for the same voice throughout. Do not summarise and do not leave anything out.')
+            body = {"contents": [{"parts": [{"inlineData": {"mimeType": "audio/mp3", "data": base64.b64encode(path("ten").read_bytes()).decode()}},
+                                            {"text": ask}]}],
+                    "generationConfig": {"temperature": 0, "maxOutputTokens": 8192, "responseMimeType": "application/json"}}
+            began = time.time()
+            code, ans, why, _ = call("%s/models/%s:generateContent" % (API, lite), key, body=body)
+            out["lite"] = {"model": lite, "code": code, "why": why[:300], "seconds": round(time.time() - began), "answer": ans}
+
+
+def probe_gemma(key, eps, errors, run):
+    llm = Gemini(key, errors, family="gemma")
+    run["gemma_models"] = llm.models
+    if not llm.models:
+        errors.append("no Gemma model is listed for this key")
+        return
+    for sn in PROBE_EPISODES:
+        ep = eps.get(sn)
+        if not ep:
+            continue
+        began, before = time.time(), llm.calls
+        try:
+            paras = read_episode(ep)
+            title = ep.get("title") or ep["url"]
+            who, how = name_speakers(llm, title, paras)
+            text = render(paras, who)
+            items, principles, used, bad, nparts = extract(llm, title, text, sn, labelled=bool(who))
+        except Exception as e:  # noqa: BLE001
+            errors.append("gemma on %s stopped: %s %s" % (sn, type(e).__name__, str(e)[:120]))
+            continue
+        seal("probe_gemma_" + sn, {"schema": SCHEMA, "episode": sn, "title": title, "date": ep.get("date", ""), "url": ep["url"],
+                                   "speakers": who, "speakers_how": how, "models": sorted(used), "parts": nparts, "bad": bad,
+                                   "calls": llm.calls - before, "seconds": round(time.time() - began), "plain": sorted(llm.plain),
+                                   "items": items, "principles": principles})
+        log("probe gemma", sn, ":", len(items), "items,", nparts, "parts,", llm.calls - before, "calls,", round(time.time() - began), "s")
+    run["calls"] = run.get("calls", 0) + llm.calls
+
+
+def probe_main():
+    state = load_state()
+    errors = []
+    run = {"at": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%MZ"), "event": "push", "episodes": [], "calls": 0,
+           "note": "probe: feed, audio, gemma", "errors": errors}
+    try:
+        key = (os.environ.get("GEMINI_API_KEY") or "").strip()
+        if not key:
+            run["note"] = "no GEMINI_API_KEY"
+            return
+        DATA.mkdir(exist_ok=True)
+        eps = all_episodes(errors)
+        feed = []
+        try:
+            feed = feed_items()
+            (DATA / "feed.json").write_text(json.dumps({"read_at": run["at"], "items": feed}, ensure_ascii=False, indent=0) + "\n")
+            log("feed:", len(feed), "entries;", sum(1 for f in feed if f["mp3"]), "with audio")
+        except Exception as e:  # noqa: BLE001
+            errors.append("feed not read: %s %s" % (type(e).__name__, getattr(e, "code", "")))
+        code, ans, why, _ = call("%s/models?pageSize=200" % API, key)
+        models = [{"name": m.get("name", "").split("/")[-1], "methods": m.get("supportedGenerationMethods", []),
+                   "in": m.get("inputTokenLimit"), "out": m.get("outputTokenLimit")} for m in (ans or {}).get("models", [])]
+        if not models:
+            errors.append("the list of models answered %s %s" % (code, why[:120]))
+        out = {"at": run["at"], "models": models, "feed_count": len(feed)}
+        try:
+            if feed:
+                probe_audio(key, eps, feed, models, out, errors)
+        except Exception as e:  # noqa: BLE001
+            errors.append("audio probe stopped: %s %s" % (type(e).__name__, str(e)[:160]))
+        out["errors"] = list(errors)
+        seal("probe_audio", out)
+        log("probe audio: way =", out.get("way"), "; tries =", json.dumps([[t["how"], t["model"], t["code"], t.get("seconds")] for t in out.get("tries", [])]))
+        publish("probe: feed and audio")
+        try:
+            probe_gemma(key, eps, errors, run)
+        except Exception as e:  # noqa: BLE001
+            errors.append("gemma probe stopped: %s %s" % (type(e).__name__, str(e)[:160]))
+    finally:
+        del errors[40:]
+        state["runs"] = (state.get("runs") or [])[-29:] + [run]
+        save_state(state)
+        log("run:", json.dumps(run))
+
+
 if __name__ == "__main__":
-    sys.exit(main())
+    sys.exit(probe_main() if PROBE else main())
