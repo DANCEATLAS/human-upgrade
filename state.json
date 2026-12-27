@@ -1,5 +1,33 @@
 {
  "done": {
+  "1223": {
+   "date": "2024-11-19",
+   "dave": 30,
+   "items": 40,
+   "parts": 6,
+   "principles": 9,
+   "proven": 39,
+   "read_at": "2026-12-26T23:53Z",
+   "redo": 0,
+   "schema": 4,
+   "second_look": 12,
+   "speakers_how": "named in the transcript",
+   "who_fixed": 2
+  },
+  "1232": {
+   "date": "2024-12-13",
+   "dave": 54,
+   "items": 70,
+   "parts": 9,
+   "principles": 14,
+   "proven": 69,
+   "read_at": "2026-12-26T23:53Z",
+   "redo": 0,
+   "schema": 4,
+   "second_look": 20,
+   "speakers_how": "named in the transcript",
+   "who_fixed": 5
+  },
   "1243": {
    "date": "2025-01-21",
    "dave": 54,
@@ -1067,6 +1095,20 @@
    "second_look": 0,
    "speakers_how": "named in the transcript",
    "who_fixed": 0
+  },
+  "1361": {
+   "date": "2025-12-30",
+   "dave": 46,
+   "items": 46,
+   "parts": 4,
+   "principles": 5,
+   "proven": 44,
+   "read_at": "2026-12-26T23:53Z",
+   "redo": 0,
+   "schema": 4,
+   "second_look": 18,
+   "speakers_how": "one speaker",
+   "who_fixed": 1
   },
   "1362": {
    "date": "2026-01-01",
@@ -2245,10 +2287,10 @@
   }
  },
  "episodes_known": 1003,
- "failed": {
-  "1361": 2
- },
+ "failed": {},
  "links": {
+  "1223": "https://daveasprey.com/wp-content/uploads/2024/11/1224-Sunlighten-Transcript.docx",
+  "1232": "https://daveasprey.com/wp-content/uploads/2024/12/EP_1232_EQUILIBRIUM_LABs_Transcript.docx",
   "1243": "https://daveasprey.com/wp-content/uploads/2025/01/EP_1243_SANDRA_KAUFMAN_MD_Transcript.pdf",
   "1260": "https://daveasprey.com/wp-content/uploads/2025/03/EP_1260_APOLLO_NEURO_Transcript.docx",
   "1261": "https://daveasprey.com/wp-content/uploads/2025/03/EP_1261_SCOTT_BARRY_KAUFMAN_Transcript.docx",
