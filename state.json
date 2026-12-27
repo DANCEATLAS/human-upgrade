@@ -2340,6 +2340,21 @@
    "speakers_how": "no speaker names",
    "who_fixed": 0
   },
+  "1449": {
+   "date": "2026-10-27",
+   "dave": 23,
+   "items": 27,
+   "parts": 6,
+   "principles": 6,
+   "proven": 27,
+   "read_at": "2026-12-27T15:35Z",
+   "redo": 0,
+   "schema": 4,
+   "second_look": 0,
+   "source": "audio",
+   "speakers_how": "model and counting agree",
+   "who_fixed": 3
+  },
   "1450": {
    "date": "2026-10-29",
    "dave": 11,
@@ -2565,6 +2580,36 @@
    "second_look": 7,
    "speakers_how": "named in the transcript",
    "who_fixed": 3
+  },
+  "f1562": {
+   "date": "2026-10-25",
+   "dave": 34,
+   "items": 36,
+   "parts": 4,
+   "principles": 4,
+   "proven": 34,
+   "read_at": "2026-12-27T15:35Z",
+   "redo": 0,
+   "schema": 4,
+   "second_look": 4,
+   "source": "audio",
+   "speakers_how": "UNSURE: counting only",
+   "who_fixed": 15
+  },
+  "f1564": {
+   "date": "2026-10-30",
+   "dave": 8,
+   "items": 8,
+   "parts": 2,
+   "principles": 3,
+   "proven": 8,
+   "read_at": "2026-12-27T15:35Z",
+   "redo": 0,
+   "schema": 4,
+   "second_look": 0,
+   "source": "audio",
+   "speakers_how": "model and counting agree",
+   "who_fixed": 0
   },
   "f1566": {
    "date": "2026-11-01",
@@ -2965,7 +3010,7 @@
   "1445": "https://daveasprey.com/wp-content/uploads/2026/10/Kirin-Krishnan-Transcritp.docx",
   "1446": "https://daveasprey.com/wp-content/uploads/2026/10/Breus-Transcript.docx",
   "1448": "https://daveasprey.com/wp-content/uploads/2026/10/1448-Transcript.docx",
-  "1449": "https://daveasprey.com/wp-content/uploads/2026/10/1448-Transcript.docx",
+  "1449": "gid://art19-episode-locator/V0/vHkxr54rkqUyodNNEQw9eQbJKUIU6DMQzjl7Qh1Q6R8",
   "1450": "https://daveasprey.com/wp-content/uploads/2026/10/Calorcub-transcript.docx",
   "1451": "https://daveasprey.com/wp-content/uploads/2026/11/1451-Triquetra-transcript.docx",
   "1452": "https://daveasprey.com/wp-content/uploads/2026/11/1452-Roman-Transcript.docx",
@@ -2983,6 +3028,8 @@
   "1465": "https://daveasprey.com/wp-content/uploads/2026/12/Pendelum-Transcript.docx",
   "61": "https://daveasprey.com/wp-content/uploads/2014/03/61-Dr.-OBryan-Transcript1.pdf",
   "847": "https://daveasprey.com/wp-content/uploads/2021/08/5-Ways-to-Find-Meaning-and-Trust-in-a-Skeptical-World-\u2013-Jamie-Wheal-Part-3-with-Dave-Asprey-\u2013-847.pdf",
+  "f1562": "gid://art19-episode-locator/V0/2JNv_76FmfKkcwiIcfn-VPKteMWC37qzzU2ejHLK6E8",
+  "f1564": "gid://art19-episode-locator/V0/BPwhNnEJsbThOf-8agQeyDE47xBAa3H5ahJU_2FZyU8",
   "f1566": "gid://art19-episode-locator/V0/WsmFsFI3bVxp9vD48goRUNqpaosTUhD5cqjn4UuQvrU",
   "f1568": "gid://art19-episode-locator/V0/OdILaxPQLJwmFMEPuVog2OFApvSR8D_fIUQ91lvdOfA",
   "f1570": "gid://art19-episode-locator/V0/uxwGzJhsSp_HaT5zYXwEMgHrJQdXSNa2jglcvgRkIA0",
@@ -3005,8 +3052,7 @@
   "1331": "2025-09-30",
   "1335b": "2025-10-14",
   "1339": "2025-10-23",
-  "1443": "the page links the transcript file of 1442",
-  "1449": "the page links the transcript file of 1448"
+  "1443": "the page links the transcript file of 1442"
  },
  "runs": [
   {
