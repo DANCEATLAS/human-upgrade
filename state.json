@@ -28,6 +28,48 @@
    "speakers_how": "named in the transcript",
    "who_fixed": 5
   },
+  "1240": {
+   "date": "2025-01-09",
+   "dave": 29,
+   "items": 40,
+   "parts": 6,
+   "principles": 10,
+   "proven": 40,
+   "read_at": "2026-12-26T23:53Z",
+   "redo": 0,
+   "schema": 4,
+   "second_look": 11,
+   "speakers_how": "named in the transcript",
+   "who_fixed": 3
+  },
+  "1241": {
+   "date": "2025-01-14",
+   "dave": 54,
+   "items": 68,
+   "parts": 8,
+   "principles": 17,
+   "proven": 68,
+   "read_at": "2026-12-26T23:53Z",
+   "redo": 0,
+   "schema": 4,
+   "second_look": 19,
+   "speakers_how": "named in the transcript",
+   "who_fixed": 10
+  },
+  "1242": {
+   "date": "2025-01-16",
+   "dave": 13,
+   "items": 34,
+   "parts": 8,
+   "principles": 13,
+   "proven": 34,
+   "read_at": "2026-12-26T23:53Z",
+   "redo": 0,
+   "schema": 4,
+   "second_look": 9,
+   "speakers_how": "named in the transcript",
+   "who_fixed": 5
+  },
   "1243": {
    "date": "2025-01-21",
    "dave": 54,
@@ -2503,6 +2545,9 @@
  "links": {
   "1223": "https://daveasprey.com/wp-content/uploads/2024/11/1224-Sunlighten-Transcript.docx",
   "1232": "https://daveasprey.com/wp-content/uploads/2024/12/EP_1232_EQUILIBRIUM_LABs_Transcript.docx",
+  "1240": "https://daveasprey.com/wp-content/uploads/2025/01/EP_1240_DR_BRYCE_APPLEBAUM_Transcript.docx",
+  "1241": "https://daveasprey.com/wp-content/uploads/2025/01/EP_1241_PETER_DIAMANDIS_transcript.docx",
+  "1242": "https://daveasprey.com/wp-content/uploads/2025/01/EP_1242_BARRY_MORGUELAN_transcript.docx",
   "1243": "https://daveasprey.com/wp-content/uploads/2025/01/EP_1243_SANDRA_KAUFMAN_MD_Transcript.pdf",
   "1244": "https://daveasprey.com/wp-content/uploads/2025/01/EP_1244_JEFF_KRASNO_Transcript.docx",
   "1245": "https://daveasprey.com/wp-content/uploads/2025/01/EP_1245_NICK_NORWITZ_Transcript.docx",
