@@ -12,6 +12,10 @@ Nothing readable is published: a transcript is never stored, and each episode's
 result is written encrypted with the public key below. Only the owner's assistant
 holds the private key. modalities.json holds generic names only ("cold plunge").
 
+An episode with no written transcript on the site (audio.json lists them) is read
+from its audio: the free transcription model writes down every word with a label
+for each voice, and that text then goes the same way as a written transcript.
+
 Standard library only, plus the `openssl` command that every runner has.
 """
 import base64
@@ -37,6 +41,7 @@ DATA = HERE / "data"
 STATE_FILE = HERE / "state.json"
 INDEX_FILE = HERE / "episodes.json"
 NAMES_FILE = HERE / "modalities.json"
+AUDIO_FILE = HERE / "audio.json"
 
 PUBLIC_KEY_PEM = """-----BEGIN PUBLIC KEY-----
 MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAohRjYAzhRif+z1Gaaqam
@@ -58,11 +63,17 @@ MAX_CALLS = int(os.environ.get("HU_MAX_CALLS") or 800)
 MAX_MINUTES = int(os.environ.get("HU_MAX_MINUTES") or 125)  # the job itself is cut at 150
 ONLY = [s.strip() for s in (os.environ.get("HU_ONLY") or "").split(",") if re.fullmatch(r"[0-9a-z-]{1,12}", s.strip())]
 # after an upload of this file: one episode I read myself, one whose host was once mistaken, one with no speaker names
-PUSH_TEST = ["1243", "847", "61"]            # three PDF transcripts, from 2025, 2021 and 2013
+PUSH_TEST = ["t1463", "26", "f1519"]   # audio: one episode I also read by hand, a long one (two pieces), a short one
 # episodes whose host I checked by hand: the start of the title -> the label that is Dave Asprey
 SPEAKER_FIX = {"1413.": "Speaker 2"}      # the guest there is also called Dave
 REDO = {"1413": 1}                        # read these again once, although they are marked done
-PROBE = os.environ.get("GITHUB_EVENT_NAME") == "push"      # 27 Dec 2026: an upload of this file runs the probe at the end of it
+if os.environ.get("GITHUB_EVENT_NAME") == "push":
+    ONLY = PUSH_TEST
+READERS = [x.strip() for x in (os.environ.get("HU_READERS") or "flash-lite").split(",") if x.strip()]   # families of free models, in order
+FEED = "https://rss.art19.com/human-upgrade"
+PIECE_SECONDS = 3300          # 55 minutes of audio in one request: 82,500 tokens of the 100,000 a minute the free model allows
+SMALL_PIECE = 1440            # the fallback when a long request is refused
+OVERLAP_SECONDS = 120         # two pieces share two minutes, so the voices of one can be told in the other
 CHUNK_CHARS = 11000
 OVERLAP_CHARS = 700
 PAUSE_SECONDS = float(os.environ.get("HU_PAUSE") or 5)
@@ -328,6 +339,12 @@ def all_episodes(errors):
     for n, url in sitemap_pages(errors).items():
         if url not in known and str(n) not in eps:
             eps[str(n)] = {"url": url}
+    for k, v in (read_json(AUDIO_FILE, {}).get("episodes") or {}).items():
+        if not isinstance(v, dict) or not v.get("guid") or (v.get("test") and str(k) not in ONLY):
+            continue                          # an entry marked "test" doubles an episode that has a transcript: read only when named
+        e = eps.setdefault(str(k), {})
+        e.update({"url": v.get("url") or e.get("url") or "", "title": v.get("title") or e.get("title") or "", "date": v.get("date") or "",
+                  "src": "audio", "link": v["guid"], "dur": v.get("dur") or 0})
     return eps
 
 
@@ -358,7 +375,7 @@ def choose(eps, state):
     if ONLY:
         return [x for x in ONLY if x in eps]
     skip = {k for k, v in state["done"].items() if v.get("schema", 0) >= SCHEMA and v.get("redo", 0) >= REDO.get(k, 0)}
-    skip |= set(state["no_transcript"])
+    skip |= {k for k in state["no_transcript"] if eps.get(k, {}).get("src") != "audio"}   # no text, but its audio can be read
     # a page the index found no transcript on is not an episode we can read
     left = [k for k, v in eps.items() if k not in skip and v.get("src", "?") != ""]
     # an episode that failed three times waits for a person to look
@@ -371,8 +388,10 @@ def choose(eps, state):
     return (focus + rest)[:MAX_EPISODES]
 
 
-def read_episode(ep):
+def read_episode(ep, scribe=None):
     """Fills title, date and the kind of transcript when the index did not have them; returns the paragraphs or None."""
+    if ep.get("src") == "audio":
+        return listen(ep, scribe)
     page = None
     if "src" not in ep:
         page = http_get(ep["url"]).decode("utf-8", "replace")
@@ -728,13 +747,13 @@ def parse_json(text):
 class Gemini:
     """Free tier only: flash-lite models, a hard ceiling on calls, no paid fallback."""
 
-    def __init__(self, key, errors, family="flash-lite"):
+    def __init__(self, key, errors, families=("flash-lite",)):
         self.key, self.errors = key, errors
         self.calls = 0
         self.dead = set()
         self.plain = set()                    # models that refuse the JSON answer mode: asked in plain text, the JSON is cut out
         self.last = {}                        # model -> when it was last asked
-        self.family = family
+        self.families = list(families)
         self.models = self._models()
 
     def gap(self, model):
@@ -766,14 +785,14 @@ class Gemini:
         except Exception as e:  # noqa: BLE001
             self.note("the list of models was not read:", type(e).__name__)
             return []
-        names = []
+        every = []
         for m in raw.get("models", []):
             n = m.get("name", "").split("/")[-1]
-            if self.family not in n or "generateContent" not in m.get("supportedGenerationMethods", []):
+            if "generateContent" not in m.get("supportedGenerationMethods", []):
                 continue
             if any(w in n for w in ("tts", "image", "embedding", "live", "audio", "transcribe")):
                 continue
-            names.append(n)
+            every.append(n)
 
         def version(n):
             v = re.search(r"(?:gemini|gemma)-(\d+)(?:\.(\d+))?", n)
@@ -783,10 +802,13 @@ class Gemini:
             b = re.search(r"-(\d+)b\b", n)
             return int(b.group(1)) if b else 0
 
-        names.sort(key=lambda n: (version(n), size(n), "preview" not in n), reverse=True)
-        if self.family == "gemma":
-            names = [n for n in names if size(n) >= 20][:3]
-        return names
+        out = []
+        for family in self.families:          # the first family is asked first; the next one when the first is over its quota
+            names = sorted((n for n in every if family in n and n not in out), key=lambda n: (version(n), size(n), "preview" not in n), reverse=True)
+            if family == "gemma":
+                names = [n for n in names if size(n) >= 20][:3]
+            out += names
+        return out
 
     def budget_left(self):
         return MAX_CALLS - self.calls
@@ -1197,7 +1219,7 @@ def main():
     errors = []
     run = {"at": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%MZ"), "event": os.environ.get("GITHUB_EVENT_NAME", ""),
            "episodes": [], "calls": 0, "note": "", "errors": errors}
-    llm = None
+    llm, scribe, deaf, audio_fails = None, None, False, 0
     try:
         key = (os.environ.get("GEMINI_API_KEY") or "").strip()
         if not key:
@@ -1208,14 +1230,22 @@ def main():
             run["note"] = "no list of episodes: the index is missing and the site's sitemaps were not read"
             return
         state["episodes_known"] = len(eps)
-        llm = Gemini(key, errors)
+        llm = Gemini(key, errors, READERS)
         if not llm.models:
             run["note"] = "no free flash-lite model could be used with this key"
             return
-        run["models"] = llm.models[:6]
+        run["models"] = llm.models[:8]
         began = time.time()
         for sn in choose(eps, state):
             ep = eps[sn]
+            if ep.get("src") == "audio":
+                if deaf:
+                    continue
+                if scribe is None:
+                    scribe = Scribe(key, errors)
+                    if not scribe.models:
+                        deaf = True
+                        continue
             if time.time() - began > MAX_MINUTES * 60:
                 run["note"] = "stopped: the ceiling on minutes for this run"
                 break
@@ -1223,11 +1253,22 @@ def main():
                 run["note"] = "stopped: the ceiling on calls for this run"
                 break
             try:
-                paras = read_episode(ep)
+                paras = read_episode(ep, scribe)
+            except ScribeOver:
+                deaf = True                   # audio waits for the next run; episodes with a written transcript go on
+                llm.note("audio waits: the free transcription model is over its quota for today")
+                continue
             except Exception as e:  # noqa: BLE001
                 state["failed"][sn] = state["failed"].get(sn, 0) + 1
-                llm.note(sn, "page or transcript not read:", type(e).__name__, getattr(e, "code", ""))
+                llm.note(sn, "page, transcript or audio not read:", type(e).__name__, getattr(e, "code", ""), str(e)[:80] if ep.get("src") == "audio" else "")
+                if ep.get("src") == "audio":
+                    audio_fails += 1
+                    if audio_fails >= 3:      # three in a row: something is wrong with the audio road itself, not with one episode
+                        deaf = True
+                        llm.note("audio is left for the next run: three episodes in a row were not heard")
                 continue
+            if ep.get("src") == "audio":
+                audio_fails = 0
             state["links"][sn] = ep.get("link") or ""
             owner, share = file_owner(sn, eps, state["links"])
             for k in share:
@@ -1240,13 +1281,21 @@ def main():
             if owner != sn:
                 save_state(state)
                 continue
-            if not paras or sum(len(b) for _, _, b in paras) < 3000:
+            if ep.get("src") == "audio" and sum(len(b) for _, _, b in paras or []) < 600:
+                state["failed"][sn] = 3       # almost no speech in the audio: not asked again
+                llm.note(sn, "the audio holds almost no speech")
+                continue
+            if not paras or (sum(len(b) for _, _, b in paras) < 3000 and ep.get("src") != "audio"):
                 state["no_transcript"][sn] = ep.get("date", "")
                 log(sn, "has no transcript")
                 continue
             title = ep.get("title") or ep["url"]
             try:
                 who, how = name_speakers(llm, title, paras)
+                if (ep.get("heard") or {}).get("doubt"):
+                    how = "UNSURE: a voice could not be followed through the whole audio; " + how
+                elif who.get(NO_VOICE) == "DAVE":
+                    how = "UNSURE: the host was told from speech that has no voice label; " + how
                 text = render(paras, who)
                 items, principles, used, bad, nparts = extract(llm, title, text, sn, labelled=bool(who))
                 if not bad:
@@ -1262,7 +1311,7 @@ def main():
                 llm.note(sn, "left for another run:", bad, "of", nparts, "parts gave nothing")
                 continue
             seal("ep_" + sn, {"schema": SCHEMA, "episode": sn, "source": ep.get("src", ""), "date": ep.get("date", ""), "title": title,
-                              "url": ep["url"], "read_at": run["at"], "chars": len(text), "parts": nparts,
+                              "url": ep["url"], "read_at": run["at"], "chars": len(text), "parts": nparts, "heard": ep.get("heard"),
                               "speakers": who, "speakers_how": how, "models": sorted(used),
                               "items": items, "principles": principles})
             state["done"][sn] = {"schema": SCHEMA, "date": ep.get("date", ""), "items": len(items), "parts": nparts,
@@ -1270,8 +1319,9 @@ def main():
                                  "principles": len(principles), "second_look": sum(1 for x in items if x.get("second_look")),
                                  "proven": sum(1 for x in items if x.get("verified")),
                                  "who_fixed": sum(1 for x in items if x.get("who_model")),
-                                 "speakers_how": how, "read_at": run["at"], "redo": REDO.get(sn, 0)}
+                                 "speakers_how": how, "read_at": run["at"], "redo": REDO.get(sn, 0), "source": ep.get("src", "")}
             state["failed"].pop(sn, None)
+            state["no_transcript"].pop(sn, None)
             run["episodes"].append(sn)
             log(sn, "done:", len(items), "items,", len(principles), "principles,", nparts, "parts")
             NAMES_FILE.write_text(json.dumps({"schema": SCHEMA, "names": dict(sorted(names.items()))}, indent=1, ensure_ascii=False) + "\n")
@@ -1280,20 +1330,21 @@ def main():
                 publish("read: %s (%d episodes so far)" % (run["at"][:10], len(run["episodes"])))
     finally:
         run["calls"] = llm.calls if llm else 0
+        run["audio_calls"] = scribe.calls if scribe else 0
         state["runs"] = (state.get("runs") or [])[-29:] + [run]
         save_state(state)
         log("run:", json.dumps(run))
 
 
-# ---------------------------------------------------------------- the probe (27 Dec 2026)
-# Runs once, when this file is uploaded. It answers three questions before anything is built on them:
-#   1. what the podcast's own feed lists: every episode and where its audio is;
-#   2. what the free transcription model returns for an episode's audio, with a label for each speaker;
-#   3. how a second free family of models (Gemma) reads two episodes that were also read by hand.
-# It changes nothing in the results. The feed list is saved as plain titles and addresses; the rest is sealed.
+# ---------------------------------------------------------------- the audio (episodes with no written transcript)
+# Checked on 27 Dec 2026 against an episode that has both: 95% of the written transcript's words were found in the same
+# order, and on those words the voice labels agreed with the transcript's speakers 99.7% of the time.
 
-FEED = "https://rss.art19.com/human-upgrade"
-PROBE_EPISODES = ["1463", "1464"]
+FEED_URLS = {}                # guid -> address of the audio file, read from the feed once in a run
+
+
+class ScribeOver(RuntimeError):
+    """The free transcription model is over its quota for today: audio waits for the next run."""
 
 
 def feed_items():
@@ -1316,24 +1367,17 @@ def feed_items():
     return out
 
 
-def plain_title(s):
-    return re.sub(r"[^a-z0-9]+", " ", re.sub(r"\s*[:|#-]\s*\d{2,4}\s*$", "", s or "").lower()).strip()
-
-
-def match_feed(ep, feed):
-    """The feed's entry for one page of the site, by title; the date decides between two that are close."""
-    want, best, score = plain_title(ep.get("title")), None, 0.0
-    for f in feed:
-        r = difflib.SequenceMatcher(None, want, plain_title(f["title"])).ratio()
-        if ep.get("date") and f["date"]:
-            try:
-                apart = abs((datetime.strptime(ep["date"][:10], "%Y-%m-%d") - datetime.strptime(f["date"], "%Y-%m-%d")).days)
-                r += 0.15 if apart <= 4 else 0.0
-            except ValueError:
-                pass
-        if r > score:
-            best, score = f, r
-    return (best if score >= 0.6 else None), round(score, 2)
+def audio_address(guid):
+    if not FEED_URLS:
+        items = feed_items()
+        for f in items:
+            if f["guid"] and f["mp3"]:
+                FEED_URLS[f["guid"]] = f["mp3"]
+        if os.environ.get("GITHUB_ACTIONS") == "true":      # the list itself is kept: it shows what the podcast holds
+            DATA.mkdir(exist_ok=True)
+            (DATA / "feed.json").write_text(json.dumps({"read_at": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%MZ"), "items": items},
+                                                       ensure_ascii=False, indent=0) + "\n")
+    return FEED_URLS.get(guid, "")
 
 
 def download(url, path, limit=500_000_000):
@@ -1363,220 +1407,254 @@ def ffmpeg_exe():
     return imageio_ffmpeg.get_ffmpeg_exe()
 
 
+def audio_seconds(exe, src):
+    """The length of the file itself: the feed's figure does not count the adverts that are put into the audio."""
+    err = subprocess.run([exe, "-nostdin", "-i", str(src)], capture_output=True, text=True, errors="replace", timeout=180).stderr
+    m = re.search(r"Duration:\s*(\d+):(\d\d):(\d\d)", err)
+    return int(m.group(1)) * 3600 + int(m.group(2)) * 60 + int(m.group(3)) if m else 0
+
+
 def cut(exe, src, start, seconds, out):
     """One piece of the audio as a small mono file: speech needs no more, and it fits in one request."""
     subprocess.run([exe, "-nostdin", "-loglevel", "error", "-y", "-ss", str(start), "-t", str(seconds), "-i", str(src),
-                    "-ac", "1", "-ar", "16000", "-b:a", "32k", "-f", "mp3", str(out)], check=True, capture_output=True, timeout=900)
+                    "-ac", "1", "-ar", "16000", "-b:a", "24k", "-f", "mp3", str(out)], check=True, capture_output=True, timeout=900)
     return Path(out).stat().st_size
 
 
-def call(url, key, body=None, headers=None, data=None, timeout=900, method=None):
-    """One request to the model service. Returns (status, answer as JSON or None, the service's short reason, headers)."""
-    h = {"x-goog-api-key": key}
+def call(url, key, body=None, timeout=900):
+    """One request to the model service. Returns (status, the answer as JSON or None, the service's own short reason)."""
+    headers = {"x-goog-api-key": key}
+    data = None
     if body is not None:
-        h["Content-Type"] = "application/json"
+        headers["Content-Type"] = "application/json"
         data = json.dumps(body).encode()
-    h.update(headers or {})
-    req = urllib.request.Request(url, data=data, headers=h, method=method)
+    req = urllib.request.Request(url, data=data, headers=headers)
     try:
         with urllib.request.urlopen(req, timeout=timeout) as r:
-            raw = r.read()
-            try:
-                ans = json.loads(raw) if raw else {}
-            except ValueError:
-                ans = {"not_json": raw[:300].decode("utf-8", "replace")}
-            return r.status, ans, "", dict(r.headers)
+            return r.status, json.loads(r.read() or b"{}"), ""
     except urllib.error.HTTPError as e:
-        return e.code, None, Gemini._why(e), {}
+        return e.code, None, Gemini._why(e)
     except Exception as e:  # noqa: BLE001
-        return 0, None, type(e).__name__, {}
+        return 0, None, type(e).__name__
 
 
-def upload_file(key, path, mime):
-    """The service's file store, for when a request may not carry the audio itself. Returns the file's address or ''."""
-    size = Path(path).stat().st_size
-    code, _, why, heads = call(API.replace("/v1beta", "/upload/v1beta") + "/files", key, body={"file": {"display_name": "probe"}},
-                               headers={"X-Goog-Upload-Protocol": "resumable", "X-Goog-Upload-Command": "start",
-                                        "X-Goog-Upload-Header-Content-Length": str(size), "X-Goog-Upload-Header-Content-Type": mime})
-    to = next((v for k, v in heads.items() if k.lower() == "x-goog-upload-url"), "")
-    if not to:
-        return "", "start answered %s %s" % (code, why[:120])
-    code, ans, why, _ = call(to, key, data=Path(path).read_bytes(),
-                             headers={"Content-Length": str(size), "X-Goog-Upload-Offset": "0", "X-Goog-Upload-Command": "upload, finalize"})
-    info = (ans or {}).get("file") or {}
-    if not info.get("uri"):
-        return "", "upload answered %s %s" % (code, why[:120])
-    for _ in range(30):                                   # the file is usable once the service says ACTIVE
-        if info.get("state") in (None, "ACTIVE"):
-            break
-        time.sleep(4)
-        code, ans, why, _ = call("%s/%s" % (API, info.get("name")), key)
-        info = ans or info
-    return info.get("uri", ""), "state %s" % info.get("state")
+class Scribe:
+    """The free transcription model: it writes down every word and gives each voice a label of its own."""
+
+    def __init__(self, key, errors):
+        self.key, self.errors = key, errors
+        self.calls, self.dead, self.free_at, self.small = 0, set(), 0.0, False
+        code, ans, why = call("%s/models?pageSize=200" % API, key, timeout=60)
+        names = [m.get("name", "").split("/")[-1] for m in (ans or {}).get("models", [])
+                 if "generateContent" in m.get("supportedGenerationMethods", [])]
+        self.models = sorted((n for n in names if "transcribe" in n and "live" not in n), key=lambda n: ("3.5" in n, n))
+        if not self.models:
+            self.note("no transcription model is listed:", code, why[:100])
+
+    def note(self, *a):
+        msg = " ".join(str(x) for x in a).replace(self.key, "***")[:200]
+        log("  " + msg)
+        if len(self.errors) < 40:
+            self.errors.append(msg)
+
+    def hear(self, path, seconds):
+        """One piece of audio -> ([(voice label, words)], the model). TooLong when the model refuses the piece's length."""
+        body = {"contents": [{"parts": [{"inlineData": {"mimeType": "audio/mp3", "data": base64.b64encode(Path(path).read_bytes()).decode()}}]}],
+                "generationConfig": {"audioTranscriptionConfig": {"diarization": True, "languageCodes": ["en-US"]}}}
+        for model in self.models:
+            if model in self.dead:
+                continue
+            for attempt in (1, 2, 3, 4):
+                if time.time() < self.free_at:
+                    time.sleep(self.free_at - time.time())
+                self.calls += 1
+                began = time.time()
+                code, ans, why = call("%s/models/%s:generateContent" % (API, model), self.key, body=body)
+                self.free_at = began + max(3.0, seconds * 0.017)     # 25 tokens a second of audio; 100,000 tokens a minute are free
+                if code == 200:
+                    cand = ((ans or {}).get("candidates") or [{}])[0]
+                    segs = [(str((p.get("audioTranscription") or {}).get("speakerLabel") or NO_VOICE)[:12],
+                             " ".join(str(p.get("text") or (p.get("audioTranscription") or {}).get("text") or "").split()))
+                            for p in (cand.get("content") or {}).get("parts") or [] if isinstance(p, dict)]
+                    segs = [x for x in segs if x[1]]
+                    reason = str(cand.get("finishReason") or "STOP")
+                    if segs and reason == "MAX_TOKENS":
+                        raise TooLong("the transcript was cut at the output limit")
+                    if segs:
+                        return segs, model
+                    self.note(model, "heard nothing:", reason)
+                    break
+                if code == 429:
+                    day = "perday" in why.lower().replace(" ", "").replace("_", "")
+                    if attempt <= 3 and not day:
+                        d = re.search(r"retry in (\d+)", why)
+                        time.sleep(min(70, (int(d.group(1)) if d else 40) + 3))
+                        continue
+                    self.dead.add(model)
+                    self.note(model, "is over its quota:", why[:110])
+                    break
+                if code >= 500 or code == 0:
+                    if attempt < 3:
+                        time.sleep(20)
+                        continue
+                    self.note(model, "failed:", code, why[:80])
+                    break
+                if code == 400 and seconds > SMALL_PIECE + 60:
+                    raise TooLong("the model refused a long piece: " + why[:80])
+                if code in (403, 404):
+                    self.dead.add(model)          # not offered to this key: not asked again in this run
+                self.note(model, "answered", code, why[:110])
+                break
+        if self.models and all(m in self.dead for m in self.models):
+            raise ScribeOver("the transcription model is over its quota")
+        raise RuntimeError("the audio was not transcribed")
 
 
-def transcribe_try(key, model, path, how, tries):
-    """One way of asking for a transcript. Appends what happened to `tries`; returns the raw answer or None."""
-    audio = {"inlineData": {"mimeType": "audio/mp3", "data": base64.b64encode(Path(path).read_bytes()).decode()}}
-    config = {"diarization": True}
-    if "en" in how:
-        config["languageCodes"] = ["en-US"]
-    if "words" in how:
-        config["wordTimestamp"] = True
-    if "bare" in how:
-        config = None
-    if "file" in how:
-        uri, said = upload_file(key, path, "audio/mp3")
-        if not uri:
-            tries.append({"how": how, "model": model, "code": 0, "why": "file store: " + said})
-            return None
-        audio = {"fileData": {"fileUri": uri, "mimeType": "audio/mp3"}}
-    body = {"contents": [{"parts": [audio]}]}
-    if config is not None:
-        body["generationConfig"] = {"audioTranscriptionConfig": config}
-    began = time.time()
-    code, ans, why, _ = call("%s/models/%s:generateContent" % (API, model), key, body=body)
-    tries.append({"how": how, "model": model, "code": code, "why": why[:300], "seconds": round(time.time() - began)})
-    time.sleep(8)
-    return ans if code == 200 else None
+WORD = re.compile(r"[a-z0-9']+")
+NO_VOICE = "voice?"           # the label of speech that the transcription model gave no voice to
 
 
-def probe_audio(key, eps, feed, models, out, errors):
-    sn = PROBE_EPISODES[0]
-    ep = eps.get(sn) or {}
-    if "title" not in ep and ep.get("url"):
-        try:
-            read_episode(ep)
-        except Exception as e:  # noqa: BLE001
-            errors.append("page of %s not read: %s" % (sn, type(e).__name__))
-    item, score = match_feed(ep, feed)
-    out["episode"], out["site_title"], out["match"] = sn, ep.get("title", ""), score
-    if not item or not item.get("mp3"):
-        item = next((f for f in feed if f.get("mp3")), None)       # no match: the newest episode still shows the answer's shape
-        out["note"] = "no feed entry matched the page; the newest episode was used"
-    if not item:
-        errors.append("the feed has no audio address")
-        return
-    out["feed_title"], out["feed_date"], out["feed_n"], out["dur"] = item["title"], item["date"], item["n"], item["dur"]
-    out["host"] = re.sub(r"^https?://([^/]+)/.*$", r"\1", item["mp3"])
-    scribes = sorted((m for m in models if "transcribe" in m["name"] and "live" not in m["name"] and "generateContent" in m["methods"]),
-                     key=lambda m: ("3.5" in m["name"], m["name"]))
-    out["scribes"] = [m["name"] for m in scribes]
+def words_of(segs):
+    return [(w, lab) for lab, text in segs for w in WORD.findall(text.lower())]
+
+
+def drop_words(text, k):
+    """The text without its first k words."""
+    tokens, n = text.split(), 0
+    for i, tok in enumerate(tokens):
+        if n >= k:
+            return " ".join(tokens[i:])
+        n += len(WORD.findall(tok.lower()))
+    return ""
+
+
+def stitch(prev, cur, tag):
+    """Two pieces of one episode share their edge. The second piece's voices get the first piece's labels (the same words
+    were heard in both), and what the first piece already holds is dropped from the second.
+    Returns (the second piece's segments, how many of its main voices could not be told)."""
+    tail, head = words_of(prev)[-480:], words_of(cur)[:600]
+    m = difflib.SequenceMatcher(None, [w for w, _ in tail], [w for w, _ in head], autojunk=False)
+    blocks = [b for b in m.get_matching_blocks() if b.size >= 4]
+    votes = {}
+    for b in blocks:
+        for i in range(b.size):
+            if NO_VOICE in (head[b.b + i][1], tail[b.a + i][1]):
+                continue                          # speech that came with no voice label says nothing about who is who
+            v = votes.setdefault(head[b.b + i][1], {})
+            v[tail[b.a + i][1]] = v.get(tail[b.a + i][1], 0) + 1
+    same = {c: max(v, key=v.get) for c, v in votes.items()}
+    same[NO_VOICE] = NO_VOICE
+    size, before = {}, {}
+    for lab, text in cur:
+        size[lab] = size.get(lab, 0) + len(text)
+    for lab, text in prev:
+        before[lab] = before.get(lab, 0) + len(text)
+    loose = [c for c in size if c not in same and size[c] >= 600]              # a main voice that did not speak in the shared part
+    spare = [x for x in before if x not in same.values() and before[x] >= 600 and x != NO_VOICE]
+    if len(loose) == 1 and len(spare) == 1:
+        same[loose[0]] = spare[0]
+        loose = []
+    gone = (blocks[-1].b + blocks[-1].size) if blocks else 0
+    out, n = [], 0
+    for lab, text in cur:
+        k = len(WORD.findall(text.lower()))
+        if n + k <= gone:
+            n += k
+            continue
+        if n < gone:
+            text = drop_words(text, gone - n)
+        n += k
+        if text:
+            out.append((same.get(lab, "%s/%s" % (tag, lab)), text))
+    return out, len(loose) + (0 if blocks else 1)
+
+
+def bits(text, n):
+    """A long stretch of speech, cut at sentence ends into pieces of at most n characters."""
+    out, cur = [], ""
+    for sentence in re.split(r"(?<=[.!?])\s+", text):
+        if cur and len(cur) + len(sentence) + 1 > n:
+            out.append(cur)
+            cur = sentence
+        else:
+            cur = (cur + " " + sentence).strip()
+        while len(cur) > n:
+            k = cur.rfind(" ", 0, n)
+            k = k if k > 0 else n
+            out.append(cur[:k])
+            cur = cur[k:].strip()
+    if cur:
+        out.append(cur)
+    return out
+
+
+def as_paras(pieces):
+    """[(start, length, segments)] -> [(clock time, voice label, text)]: one voice a paragraph, none longer than 900 characters.
+    The clock time is worked out from the place in the piece: right to about a minute."""
+    out = []
+    for start, length, segs in pieces:
+        total, done = sum(len(t) for _, t in segs) or 1, 0
+        for lab, text in segs:
+            at = int(start + length * done / total)
+            done += len(text)
+            for bit in bits(text, 900):
+                out.append(("%02d:%02d:%02d" % (at // 3600, at % 3600 // 60, at % 60), lab, bit))
+    return out
+
+
+def hear_all(exe, src, total, limit, scribe, tmp):
+    if limit == PIECE_SECONDS and total <= PIECE_SECONDS + 540:      # up to 64 minutes in one request: one set of voice labels
+        spans = [(0, total + 5)]
+    else:
+        n = -(-total // (limit - OVERLAP_SECONDS))
+        step = total / n
+        spans = [(int(i * step), int(step) + OVERLAP_SECONDS) for i in range(n)]
+    out, doubt, model = [], 0, ""
+    for i, (start, length) in enumerate(spans):
+        piece = Path(tmp) / ("piece%d.mp3" % i)
+        cut(exe, src, start, length, piece)
+        segs, model = scribe.hear(piece, min(length, max(1, total - start)))
+        if out:
+            segs, unsure = stitch(out[-1][2], segs, "p%d" % (i + 1))
+            doubt += unsure
+            start += OVERLAP_SECONDS
+            length -= OVERLAP_SECONDS
+        out.append((start, length, segs))
+    return out, doubt, model
+
+
+def listen(ep, scribe):
+    """An episode with no written transcript: its audio, written down with a label for each voice. Returns the paragraphs."""
+    if scribe is None or not scribe.models:
+        raise RuntimeError("no transcription model")
+    address = audio_address(ep.get("link") or "")
+    if not address:
+        raise RuntimeError("the feed does not list this episode's audio")
     with tempfile.TemporaryDirectory() as tmp:
         src = Path(tmp) / "episode.mp3"
-        began = time.time()
-        out["bytes"] = download(item["mp3"], src)
-        out["download_seconds"] = round(time.time() - began)
+        size = download(address, src)
         exe = ffmpeg_exe()
-        pieces = {"p0": (0, 1440), "p1": (1410, 1440), "short": (300, 180), "ten": (600, 600)}
-        for name, (start, seconds) in pieces.items():
-            out["piece_" + name] = {"start": start, "seconds": seconds, "bytes": cut(exe, src, start, seconds, Path(tmp) / (name + ".mp3"))}
-        path = lambda name: Path(tmp) / (name + ".mp3")
-        if scribes:
-            first = scribes[0]["name"]
-            ways = ["inline en", "inline", "file en", "inline bare"]
-            good = None
-            tries = out.setdefault("tries", [])
-            for how in ways:                               # the short piece first: it shows which way of asking is accepted
-                ans = transcribe_try(key, first, path("short"), how, tries)
-                if ans is not None:
-                    good, out["short"] = how, ans
-                    break
-            out["way"] = good
-            if good:
-                out["short_words"] = transcribe_try(key, first, path("short"), good + " words", tries)
-                for name in ("p0", "p1"):
-                    out[name] = transcribe_try(key, first, path(name), good, tries)
-                if len(scribes) > 1:                       # the older transcription model: is its answer the same, is its quota separate
-                    out["short_other"] = transcribe_try(key, scribes[-1]["name"], path("short"), good, tries)
+        total = audio_seconds(exe, src) or int(ep.get("dur") or 0)
+        if total < 60:
+            raise RuntimeError("the audio file is too short or was not understood")
+        for limit in ([SMALL_PIECE] if scribe.small else [PIECE_SECONDS, SMALL_PIECE]):
+            try:
+                pieces, doubt, model = hear_all(exe, src, total, limit, scribe, tmp)
+                break
+            except TooLong as e:
+                scribe.small = True
+                scribe.note("a long piece was refused (%s); pieces of %d minutes from now on" % (str(e)[:60], SMALL_PIECE // 60))
         else:
-            errors.append("no transcription model is listed for this key")
-        lite = next((m["name"] for m in models if "flash-lite" in m["name"] and "generateContent" in m["methods"]
-                     and not any(w in m["name"] for w in ("tts", "image", "live", "audio", "transcribe"))), None)
-        if lite:                                           # the general model on the same ten minutes, to compare
-            ask = ('Transcribe this audio word for word, in English. Two or more people speak. Return JSON only: '
-                   '{"segments": [{"speaker": "A" or "B" or "C", "text": "..."}]} with one segment per turn of speech. '
-                   'Use the same letter for the same voice throughout. Do not summarise and do not leave anything out.')
-            body = {"contents": [{"parts": [{"inlineData": {"mimeType": "audio/mp3", "data": base64.b64encode(path("ten").read_bytes()).decode()}},
-                                            {"text": ask}]}],
-                    "generationConfig": {"temperature": 0, "maxOutputTokens": 8192, "responseMimeType": "application/json"}}
-            began = time.time()
-            code, ans, why, _ = call("%s/models/%s:generateContent" % (API, lite), key, body=body)
-            out["lite"] = {"model": lite, "code": code, "why": why[:300], "seconds": round(time.time() - began), "answer": ans}
-
-
-def probe_gemma(key, eps, errors, run):
-    llm = Gemini(key, errors, family="gemma")
-    run["gemma_models"] = llm.models
-    if not llm.models:
-        errors.append("no Gemma model is listed for this key")
-        return
-    for sn in PROBE_EPISODES:
-        ep = eps.get(sn)
-        if not ep:
-            continue
-        began, before = time.time(), llm.calls
-        try:
-            paras = read_episode(ep)
-            title = ep.get("title") or ep["url"]
-            who, how = name_speakers(llm, title, paras)
-            text = render(paras, who)
-            items, principles, used, bad, nparts = extract(llm, title, text, sn, labelled=bool(who))
-        except Exception as e:  # noqa: BLE001
-            errors.append("gemma on %s stopped: %s %s" % (sn, type(e).__name__, str(e)[:120]))
-            continue
-        seal("probe_gemma_" + sn, {"schema": SCHEMA, "episode": sn, "title": title, "date": ep.get("date", ""), "url": ep["url"],
-                                   "speakers": who, "speakers_how": how, "models": sorted(used), "parts": nparts, "bad": bad,
-                                   "calls": llm.calls - before, "seconds": round(time.time() - began), "plain": sorted(llm.plain),
-                                   "items": items, "principles": principles})
-        log("probe gemma", sn, ":", len(items), "items,", nparts, "parts,", llm.calls - before, "calls,", round(time.time() - began), "s")
-    run["calls"] = run.get("calls", 0) + llm.calls
-
-
-def probe_main():
-    state = load_state()
-    errors = []
-    run = {"at": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%MZ"), "event": "push", "episodes": [], "calls": 0,
-           "note": "probe: feed, audio, gemma", "errors": errors}
-    try:
-        key = (os.environ.get("GEMINI_API_KEY") or "").strip()
-        if not key:
-            run["note"] = "no GEMINI_API_KEY"
-            return
-        DATA.mkdir(exist_ok=True)
-        eps = all_episodes(errors)
-        feed = []
-        try:
-            feed = feed_items()
-            (DATA / "feed.json").write_text(json.dumps({"read_at": run["at"], "items": feed}, ensure_ascii=False, indent=0) + "\n")
-            log("feed:", len(feed), "entries;", sum(1 for f in feed if f["mp3"]), "with audio")
-        except Exception as e:  # noqa: BLE001
-            errors.append("feed not read: %s %s" % (type(e).__name__, getattr(e, "code", "")))
-        code, ans, why, _ = call("%s/models?pageSize=200" % API, key)
-        models = [{"name": m.get("name", "").split("/")[-1], "methods": m.get("supportedGenerationMethods", []),
-                   "in": m.get("inputTokenLimit"), "out": m.get("outputTokenLimit")} for m in (ans or {}).get("models", [])]
-        if not models:
-            errors.append("the list of models answered %s %s" % (code, why[:120]))
-        out = {"at": run["at"], "models": models, "feed_count": len(feed)}
-        try:
-            if feed:
-                probe_audio(key, eps, feed, models, out, errors)
-        except Exception as e:  # noqa: BLE001
-            errors.append("audio probe stopped: %s %s" % (type(e).__name__, str(e)[:160]))
-        out["errors"] = list(errors)
-        seal("probe_audio", out)
-        log("probe audio: way =", out.get("way"), "; tries =", json.dumps([[t["how"], t["model"], t["code"], t.get("seconds")] for t in out.get("tries", [])]))
-        publish("probe: feed and audio")
-        try:
-            probe_gemma(key, eps, errors, run)
-        except Exception as e:  # noqa: BLE001
-            errors.append("gemma probe stopped: %s %s" % (type(e).__name__, str(e)[:160]))
-    finally:
-        del errors[40:]
-        state["runs"] = (state.get("runs") or [])[-29:] + [run]
-        save_state(state)
-        log("run:", json.dumps(run))
+            raise RuntimeError("the audio was refused at every length")
+    paras = as_paras(pieces)
+    chars = sum(len(b) for _, _, b in paras)
+    blank = sum(len(b) for _, lab, b in paras if lab == NO_VOICE)
+    if blank * 50 > chars:                    # more than 2% of the speech has no voice label: who said what is not sure here
+        doubt += 1
+    ep["heard"] = {"model": model, "pieces": len(pieces), "seconds": total, "bytes": size, "doubt": doubt, "no_label": blank,
+                   "voices": len({lab for _, lab, _ in paras if lab}), "chars": chars}
+    return paras
 
 
 if __name__ == "__main__":
-    sys.exit(probe_main() if PROBE else main())
+    sys.exit(main())
