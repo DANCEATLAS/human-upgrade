@@ -2550,9 +2550,54 @@
    "second_look": 7,
    "speakers_how": "named in the transcript",
    "who_fixed": 3
+  },
+  "f1588": {
+   "date": "2026-12-06",
+   "dave": 2,
+   "items": 27,
+   "parts": 5,
+   "principles": 5,
+   "proven": 27,
+   "read_at": "2026-12-27T15:35Z",
+   "redo": 0,
+   "schema": 4,
+   "second_look": 4,
+   "source": "audio",
+   "speakers_how": "the guest addresses Dave by name (the model said spk:0)",
+   "who_fixed": 10
+  },
+  "f1591": {
+   "date": "2026-12-11",
+   "dave": 14,
+   "items": 14,
+   "parts": 2,
+   "principles": 3,
+   "proven": 13,
+   "read_at": "2026-12-27T15:35Z",
+   "redo": 0,
+   "schema": 4,
+   "second_look": 0,
+   "source": "audio",
+   "speakers_how": "model and counting agree",
+   "who_fixed": 0
+  },
+  "f1592": {
+   "date": "2026-12-13",
+   "dave": 23,
+   "items": 23,
+   "parts": 2,
+   "principles": 2,
+   "proven": 23,
+   "read_at": "2026-12-27T15:35Z",
+   "redo": 0,
+   "schema": 4,
+   "second_look": 0,
+   "source": "audio",
+   "speakers_how": "model and counting agree",
+   "who_fixed": 1
   }
  },
- "episodes_known": 1003,
+ "episodes_known": 1688,
  "failed": {
   "1259": 1
  },
@@ -2757,7 +2802,10 @@
   "1464": "https://daveasprey.com/wp-content/uploads/2026/12/1464-The-Light-System-Transcript.docx",
   "1465": "https://daveasprey.com/wp-content/uploads/2026/12/Pendelum-Transcript.docx",
   "61": "https://daveasprey.com/wp-content/uploads/2014/03/61-Dr.-OBryan-Transcript1.pdf",
-  "847": "https://daveasprey.com/wp-content/uploads/2021/08/5-Ways-to-Find-Meaning-and-Trust-in-a-Skeptical-World-\u2013-Jamie-Wheal-Part-3-with-Dave-Asprey-\u2013-847.pdf"
+  "847": "https://daveasprey.com/wp-content/uploads/2021/08/5-Ways-to-Find-Meaning-and-Trust-in-a-Skeptical-World-\u2013-Jamie-Wheal-Part-3-with-Dave-Asprey-\u2013-847.pdf",
+  "f1588": "gid://art19-episode-locator/V0/kHCU_xijpZz1dfdtIgSRrwO5EeVv48THjOjqHvFYa30",
+  "f1591": "gid://art19-episode-locator/V0/QDlTgwBSq5Z6J6vjYwRX1hJlqdp8fH2V6263bKjZExQ",
+  "f1592": "gid://art19-episode-locator/V0/QRUd9za_gizrK1510HyyQeCAYVA-X6QhA5n_DT0mvno"
  },
  "no_transcript": {
   "1279": "2025-05-09",
