@@ -1052,6 +1052,21 @@
    "speakers_how": "named in the transcript",
    "who_fixed": 8
   },
+  "1331": {
+   "date": "2025-09-30",
+   "dave": 58,
+   "items": 58,
+   "parts": 6,
+   "principles": 1,
+   "proven": 51,
+   "read_at": "2026-12-29T03:09Z",
+   "redo": 0,
+   "schema": 4,
+   "second_look": 4,
+   "source": "audio",
+   "speakers_how": "model and counting agree",
+   "who_fixed": 0
+  },
   "1332": {
    "date": "2025-10-02",
    "dave": 27,
@@ -2685,6 +2700,36 @@
    "second_look": 7,
    "speakers_how": "named in the transcript",
    "who_fixed": 3
+  },
+  "f1336": {
+   "date": "2025-09-28",
+   "dave": 18,
+   "items": 18,
+   "parts": 2,
+   "principles": 2,
+   "proven": 18,
+   "read_at": "2026-12-29T03:09Z",
+   "redo": 0,
+   "schema": 4,
+   "second_look": 1,
+   "source": "audio",
+   "speakers_how": "model and counting agree",
+   "who_fixed": 0
+  },
+  "f1339": {
+   "date": "2025-10-03",
+   "dave": 15,
+   "items": 15,
+   "parts": 2,
+   "principles": 0,
+   "proven": 15,
+   "read_at": "2026-12-29T03:09Z",
+   "redo": 0,
+   "schema": 4,
+   "second_look": 2,
+   "source": "audio",
+   "speakers_how": "model and counting agree",
+   "who_fixed": 1
   },
   "f1340": {
    "date": "2025-10-05",
@@ -4737,7 +4782,7 @@
   "1328": "https://daveasprey.com/wp-content/uploads/2025/09/EP_1328_ROGER_LOVE_Transcript.html",
   "1329": "https://daveasprey.com/wp-content/uploads/2025/09/EP_1329_STEVEN_PINKER_AUDIO_Transcript.html",
   "1330": "https://daveasprey.com/wp-content/uploads/2025/09/EP_1330_ENERGY_BITs_Transcript.html",
-  "1331": "https://daveasprey.com/wp-content/uploads/2025/09/EP_1331_DAVE_SOLO_2_MODAFINIL_Transcript.html",
+  "1331": "gid://art19-episode-locator/V0/fQAdf6lL0plY1VI89Gj1cnDlGgHyNBaQmEgw9Nc9ccc",
   "1332": "https://daveasprey.com/wp-content/uploads/2025/10/EP_1332_BRENNAN_SPIEGEL_Transcript.docx",
   "1333": "https://daveasprey.com/wp-content/uploads/2025/10/EP_1333_JASON_SNIBBE_Transcript2.docx",
   "1334": "https://daveasprey.com/wp-content/uploads/2025/10/EP_1334_DERYA_UNUTMAZ_Transcript.docx",
@@ -4862,6 +4907,8 @@
   "1465": "https://daveasprey.com/wp-content/uploads/2026/12/Pendelum-Transcript.docx",
   "61": "https://daveasprey.com/wp-content/uploads/2014/03/61-Dr.-OBryan-Transcript1.pdf",
   "847": "https://daveasprey.com/wp-content/uploads/2021/08/5-Ways-to-Find-Meaning-and-Trust-in-a-Skeptical-World-\u2013-Jamie-Wheal-Part-3-with-Dave-Asprey-\u2013-847.pdf",
+  "f1336": "gid://art19-episode-locator/V0/I7xb01QV2WgiEXyoZR_S6QHlXrBcQawwyGeiq1Fplng",
+  "f1339": "gid://art19-episode-locator/V0/BhkrB85ynq8TpjdBcbKzPiroHbWSK32yqG3PPzH9aZw",
   "f1340": "gid://art19-episode-locator/V0/VATGAAtrWQ9EI9OLWedE7oxyDGcLsC4ab2FRfAXuW6k",
   "f1344": "gid://art19-episode-locator/V0/HqMdCc_UH15vXFCZlgKRW9B75m9Qa_nnscu14GMz-0k",
   "f1347": "gid://art19-episode-locator/V0/CWmlReX8sQWPy0M4NuRD9Imhnc9kVXAkYHcvhuYZRRQ",
@@ -4997,8 +5044,7 @@
  "no_transcript": {
   "1279": "2025-05-09",
   "1298": "2025-07-03",
-  "1329": "2025-09-23",
-  "1331": "2025-09-30"
+  "1329": "2025-09-23"
  },
  "runs": [
   {
