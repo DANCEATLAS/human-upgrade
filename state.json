@@ -30,6 +30,36 @@
    "speakers_how": "one speaker",
    "who_fixed": 11
   },
+  "1221": {
+   "date": "2024-11-12",
+   "dave": 14,
+   "items": 38,
+   "parts": 9,
+   "principles": 9,
+   "proven": 38,
+   "read_at": "2026-12-29T16:43Z",
+   "redo": 0,
+   "schema": 4,
+   "second_look": 6,
+   "source": "docx",
+   "speakers_how": "named in the transcript",
+   "who_fixed": 1
+  },
+  "1222": {
+   "date": "2024-11-14",
+   "dave": 8,
+   "items": 17,
+   "parts": 12,
+   "principles": 2,
+   "proven": 17,
+   "read_at": "2026-12-29T16:43Z",
+   "redo": 0,
+   "schema": 4,
+   "second_look": 1,
+   "source": "docx",
+   "speakers_how": "named in the transcript",
+   "who_fixed": 1
+  },
   "1223": {
    "date": "2024-11-19",
    "dave": 30,
@@ -43,6 +73,21 @@
    "second_look": 12,
    "speakers_how": "named in the transcript",
    "who_fixed": 2
+  },
+  "1224": {
+   "date": "2024-11-21",
+   "dave": 31,
+   "items": 53,
+   "parts": 9,
+   "principles": 7,
+   "proven": 51,
+   "read_at": "2026-12-29T16:43Z",
+   "redo": 0,
+   "schema": 4,
+   "second_look": 4,
+   "source": "docx",
+   "speakers_how": "named in the transcript",
+   "who_fixed": 8
   },
   "1225": {
    "date": "2024-11-22",
@@ -5274,7 +5319,10 @@
  "links": {
   "1206": "https://daveasprey.com/wp-content/uploads/2024/09/EP_1206_Best_of_SLEEP__10_FINAL_ART19_transcript.pdf",
   "1213": "https://daveasprey.com/wp-content/uploads/2024/10/EP_1213_ENERGY_BITs_transcript.docx",
+  "1221": "https://daveasprey.com/wp-content/uploads/2024/11/EP_1221_DR_MITHU_STORONI_transcript.docx",
+  "1222": "https://daveasprey.com/wp-content/uploads/2024/11/1222-Kasia-Transcript.docx",
   "1223": "https://daveasprey.com/wp-content/uploads/2024/11/1224-Sunlighten-Transcript.docx",
+  "1224": "https://daveasprey.com/wp-content/uploads/2024/11/1225-Park-Transcript.docx",
   "1225": "https://daveasprey.com/wp-content/uploads/2024/11/EP_1225_TIMELINE_transcript.docx",
   "1226": "https://daveasprey.com/wp-content/uploads/2024/11/EP_1226_TRU_KAVA_transcript.docx",
   "1227": "https://daveasprey.com/wp-content/uploads/2024/11/EP_1227_PRIYANKA_JAIN_Transcript.docx",
