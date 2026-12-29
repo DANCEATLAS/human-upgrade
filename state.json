@@ -547,6 +547,21 @@
    "speakers_how": "named in the transcript",
    "who_fixed": 4
   },
+  "1279": {
+   "date": "2025-05-09",
+   "dave": 18,
+   "items": 48,
+   "parts": 8,
+   "principles": 14,
+   "proven": 47,
+   "read_at": "2026-12-29T03:09Z",
+   "redo": 0,
+   "schema": 4,
+   "second_look": 17,
+   "source": "audio",
+   "speakers_how": "UNSURE: a voice could not be followed through the whole audio; the guest addresses Dave by name (the model said spk:1)",
+   "who_fixed": 14
+  },
   "1280": {
    "date": "2025-05-13",
    "dave": 21,
@@ -602,6 +617,21 @@
    "second_look": 4,
    "speakers_how": "named in the transcript",
    "who_fixed": 1
+  },
+  "1284": {
+   "date": "2025-05-22",
+   "dave": 27,
+   "items": 81,
+   "parts": 8,
+   "principles": 15,
+   "proven": 80,
+   "read_at": "2026-12-29T03:09Z",
+   "redo": 0,
+   "schema": 4,
+   "second_look": 25,
+   "source": "audio",
+   "speakers_how": "model and counting agree",
+   "who_fixed": 3
   },
   "1285": {
    "date": "2025-05-27",
@@ -5012,11 +5042,12 @@
   "1276": "https://daveasprey.com/wp-content/uploads/2025/04/EP_1276_528_INNOVATIONs_TranscriptV1.html",
   "1277": "https://daveasprey.com/wp-content/uploads/2025/05/EP_1277_TIMELINE_v1_Transcript.html",
   "1278": "https://daveasprey.com/wp-content/uploads/2025/05/EP_1278_ALY_COHEN_Transcript.html",
-  "1279": "https://daveasprey.com/wp-content/uploads/2025/05/EP_1279_MARIUS_transcript1.html",
+  "1279": "gid://art19-episode-locator/V0/FxZecS7S2yuvP711KfGmUlmaeK_4nTp_HCjf7xXJwew",
   "1280": "https://daveasprey.com/wp-content/uploads/2025/05/EP_1280_MATT_ZEMON_v2_Transcript.html",
   "1281": "https://daveasprey.com/wp-content/uploads/2025/05/EP_1281_OXY_HEALTH_Transcript.html",
   "1282": "https://daveasprey.com/wp-content/uploads/2025/05/EP_1281_KEYTONE_IQ_transcript-1.html",
   "1283": "https://daveasprey.com/wp-content/uploads/2025/05/EP_1283_REBECCA_LEMOV_Transcript.html",
+  "1284": "gid://art19-episode-locator/V0/XXO8bS9Pszy6SpEQQ2iVv8_CbmGrFoI9eCumExtZU1s",
   "1285": "gid://art19-episode-locator/V0/yY4ABm1rdBQIkKpDlNLNYNQkGk3RXVERX9P6LSlJqXQ",
   "1286": "gid://art19-episode-locator/V0/lC4CY99WdXi8KNywiwi2VyzzpY7BL2sUI4hl1gXEBIA",
   "1287": "gid://art19-episode-locator/V0/LCgzjyr_UhakvsiNHdLNOJMrnJrKXGftIzVsfbEHISA",
@@ -5327,9 +5358,7 @@
   "f1591": "gid://art19-episode-locator/V0/QDlTgwBSq5Z6J6vjYwRX1hJlqdp8fH2V6263bKjZExQ",
   "f1592": "gid://art19-episode-locator/V0/QRUd9za_gizrK1510HyyQeCAYVA-X6QhA5n_DT0mvno"
  },
- "no_transcript": {
-  "1279": "2025-05-09"
- },
+ "no_transcript": {},
  "runs": [
   {
    "at": "2026-12-22T02:32Z",
@@ -6102,6 +6131,55 @@
     "gemini-transcribe-1 failed: 503 This model is currently experiencing high demand. Spikes in demand are usually t",
     "gemini-transcribe-1 failed: 503 This model is currently experiencing high demand. Spikes in demand are usually t",
     "gemini-transcribe-1 failed: 503 This model is currently experiencing high demand. Spikes in demand are usually t"
+   ],
+   "event": "schedule",
+   "models": [
+    "gemini-3.5-flash-lite",
+    "gemini-3.1-flash-lite",
+    "gemini-3.1-flash-lite-preview",
+    "gemini-2.5-flash-lite",
+    "gemini-flash-lite-latest"
+   ],
+   "note": "stopped: the ceiling on minutes for this run"
+  },
+  {
+   "at": "2026-12-29T03:09Z",
+   "audio_calls": 38,
+   "calls": 398,
+   "episodes": [
+    "1269",
+    "f1348",
+    "f1347",
+    "1335b",
+    "f1344",
+    "f1340",
+    "f1339",
+    "1331",
+    "f1336",
+    "f1335",
+    "1329",
+    "f1332",
+    "f1331",
+    "f1328",
+    "f1327",
+    "f1324",
+    "f1321",
+    "f1318",
+    "f1312",
+    "f1310",
+    "f1309",
+    "f1306",
+    "1298",
+    "1291",
+    "1287",
+    "1286",
+    "1285",
+    "1284",
+    "1279"
+   ],
+   "errors": [
+    "gemini-3.5-flash-lite answered 503 This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again lat",
+    "gemini-3.5-flash-lite is over its quota: You exceeded your current quota, please check your plan and billing details. For more information on this erro"
    ],
    "event": "schedule",
    "models": [
