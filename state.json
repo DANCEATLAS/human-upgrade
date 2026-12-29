@@ -1,5 +1,35 @@
 {
  "done": {
+  "1206": {
+   "date": "2024-10-01",
+   "dave": 32,
+   "items": 49,
+   "parts": 7,
+   "principles": 4,
+   "proven": 48,
+   "read_at": "2026-12-29T16:43Z",
+   "redo": 0,
+   "schema": 4,
+   "second_look": 4,
+   "source": "pdf",
+   "speakers_how": "no speaker names",
+   "who_fixed": 0
+  },
+  "1213": {
+   "date": "2024-10-18",
+   "dave": 29,
+   "items": 32,
+   "parts": 7,
+   "principles": 6,
+   "proven": 29,
+   "read_at": "2026-12-29T16:43Z",
+   "redo": 0,
+   "schema": 4,
+   "second_look": 3,
+   "source": "docx",
+   "speakers_how": "one speaker",
+   "who_fixed": 11
+  },
   "1223": {
    "date": "2024-11-19",
    "dave": 30,
@@ -2793,6 +2823,21 @@
    "speakers_how": "model and counting agree",
    "who_fixed": 5
   },
+  "1467": {
+   "date": "2026-12-29",
+   "dave": 9,
+   "items": 60,
+   "parts": 8,
+   "principles": 4,
+   "proven": 56,
+   "read_at": "2026-12-29T16:43Z",
+   "redo": 0,
+   "schema": 4,
+   "second_look": 11,
+   "source": "docx",
+   "speakers_how": "model and counting agree",
+   "who_fixed": 4
+  },
   "61": {
    "date": "2013-09-26",
    "dave": 25,
@@ -4997,11 +5042,13 @@
    "who_fixed": 1
   }
  },
- "episodes_known": 1688,
+ "episodes_known": 1689,
  "failed": {
   "1259": 1
  },
  "links": {
+  "1206": "https://daveasprey.com/wp-content/uploads/2024/09/EP_1206_Best_of_SLEEP__10_FINAL_ART19_transcript.pdf",
+  "1213": "https://daveasprey.com/wp-content/uploads/2024/10/EP_1213_ENERGY_BITs_transcript.docx",
   "1223": "https://daveasprey.com/wp-content/uploads/2024/11/1224-Sunlighten-Transcript.docx",
   "1232": "https://daveasprey.com/wp-content/uploads/2024/12/EP_1232_EQUILIBRIUM_LABs_Transcript.docx",
   "1238": "https://daveasprey.com/wp-content/uploads/2024/12/EP_1238_DR_GATOR_WALSH_transcript.docx",
@@ -5210,6 +5257,7 @@
   "1463": "https://daveasprey.com/wp-content/uploads/2026/12/1463-Sunlighten-Transcript.docx",
   "1464": "https://daveasprey.com/wp-content/uploads/2026/12/1464-The-Light-System-Transcript.docx",
   "1465": "https://daveasprey.com/wp-content/uploads/2026/12/Pendelum-Transcript.docx",
+  "1467": "https://daveasprey.com/wp-content/uploads/2026/09/1438-JJ-Virgin-Transcript.docx",
   "61": "https://daveasprey.com/wp-content/uploads/2014/03/61-Dr.-OBryan-Transcript1.pdf",
   "847": "https://daveasprey.com/wp-content/uploads/2021/08/5-Ways-to-Find-Meaning-and-Trust-in-a-Skeptical-World-\u2013-Jamie-Wheal-Part-3-with-Dave-Asprey-\u2013-847.pdf",
   "f1306": "gid://art19-episode-locator/V0/aIY663lRO0zHplAndgAz1riHaDSn1LRC5iyADGlIAU4",
