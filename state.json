@@ -645,6 +645,21 @@
    "speakers_how": "named in the transcript",
    "who_fixed": 2
   },
+  "1291": {
+   "date": "2025-06-13",
+   "dave": 23,
+   "items": 43,
+   "parts": 6,
+   "principles": 10,
+   "proven": 43,
+   "read_at": "2026-12-29T03:09Z",
+   "redo": 0,
+   "schema": 4,
+   "second_look": 11,
+   "source": "audio",
+   "speakers_how": "UNSURE: model said spk:1, counting said spk:2",
+   "who_fixed": 10
+  },
   "1292": {
    "date": "2025-06-17",
    "dave": 28,
@@ -727,6 +742,21 @@
    "schema": 4,
    "second_look": 0,
    "speakers_how": "named in the transcript",
+   "who_fixed": 0
+  },
+  "1298": {
+   "date": "2025-07-03",
+   "dave": 29,
+   "items": 29,
+   "parts": 4,
+   "principles": 7,
+   "proven": 28,
+   "read_at": "2026-12-29T03:09Z",
+   "redo": 0,
+   "schema": 4,
+   "second_look": 5,
+   "source": "audio",
+   "speakers_how": "model and counting agree",
    "who_fixed": 0
   },
   "1299": {
@@ -2715,6 +2745,21 @@
    "second_look": 7,
    "speakers_how": "named in the transcript",
    "who_fixed": 3
+  },
+  "f1306": {
+   "date": "2025-07-25",
+   "dave": 37,
+   "items": 45,
+   "parts": 8,
+   "principles": 14,
+   "proven": 45,
+   "read_at": "2026-12-29T03:09Z",
+   "redo": 0,
+   "schema": 4,
+   "second_look": 18,
+   "source": "audio",
+   "speakers_how": "model and counting agree",
+   "who_fixed": 1
   },
   "f1309": {
    "date": "2025-08-01",
@@ -4930,13 +4975,14 @@
   "1288": "https://daveasprey.com/wp-content/uploads/2025/06/EP_1287_LEELA_Q_Transcript.html",
   "1289": "https://daveasprey.com/wp-content/uploads/2025/06/EP_1289_DR_JOSH_AXE_transcript.html",
   "1290": "https://daveasprey.com/wp-content/uploads/2025/06/EP_1290_RICK_DOBLIN_transcript.html",
+  "1291": "gid://art19-episode-locator/V0/IyvolcF3i1XNRXPj7qnbUFOn32ChTa164EsCl8i1zb4",
   "1292": "https://daveasprey.com/wp-content/uploads/2025/06/EP_1292_AMITAY_ESHEL_Transcript.html",
   "1293": "https://daveasprey.com/wp-content/uploads/2025/06/EP_1293_DARIN_OLIEN_Transcript.html",
   "1294": "https://daveasprey.com/wp-content/uploads/2025/06/EP_1294_NICK_BARRE_Transcript.html",
   "1295": "https://daveasprey.com/wp-content/uploads/2025/06/EP_1295_BEN_AZADI_Transcript.html",
   "1296": "https://daveasprey.com/wp-content/uploads/2025/06/EP_1296_QUALIA_Transcript.html",
   "1297": "https://daveasprey.com/wp-content/uploads/2025/06/EP_1297_STEPHEN_CAVE_Transcript.html",
-  "1298": "https://daveasprey.com/wp-content/uploads/2025/07/EP_1298_DAVE_SOLO_POD_Creatine_Transcript.html",
+  "1298": "gid://art19-episode-locator/V0/-WoJeJiGnyaLtdE2lbc9NLYNGowuozKp-bDmDhKXufo",
   "1299": "https://daveasprey.com/wp-content/uploads/2025/07/1299-Soren-Transcript.html",
   "1300": "https://daveasprey.com/wp-content/uploads/2025/07/EP_1300_DR_URZOLA_Transcript.html",
   "1301": "https://daveasprey.com/wp-content/uploads/2025/07/EP_1301_BRAD_PITZELE_Transcript.html",
@@ -5087,6 +5133,7 @@
   "1465": "https://daveasprey.com/wp-content/uploads/2026/12/Pendelum-Transcript.docx",
   "61": "https://daveasprey.com/wp-content/uploads/2014/03/61-Dr.-OBryan-Transcript1.pdf",
   "847": "https://daveasprey.com/wp-content/uploads/2021/08/5-Ways-to-Find-Meaning-and-Trust-in-a-Skeptical-World-\u2013-Jamie-Wheal-Part-3-with-Dave-Asprey-\u2013-847.pdf",
+  "f1306": "gid://art19-episode-locator/V0/aIY663lRO0zHplAndgAz1riHaDSn1LRC5iyADGlIAU4",
   "f1309": "gid://art19-episode-locator/V0/z4Zjvc7DfQUpvJ9o9Ad7aaiENXWMH8WcAy8-9AUpJcQ",
   "f1310": "gid://art19-episode-locator/V0/u_mHEEoHTxAmsCxMAFGgo2fxH07WZaUPJ9p-jxl48FM",
   "f1312": "gid://art19-episode-locator/V0/FaKrpN-nrrff00jiv8ajlYXLPKpiUApE-Mu2NEkm55s",
@@ -5233,8 +5280,7 @@
   "f1592": "gid://art19-episode-locator/V0/QRUd9za_gizrK1510HyyQeCAYVA-X6QhA5n_DT0mvno"
  },
  "no_transcript": {
-  "1279": "2025-05-09",
-  "1298": "2025-07-03"
+  "1279": "2025-05-09"
  },
  "runs": [
   {
