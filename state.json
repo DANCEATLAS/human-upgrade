@@ -1104,6 +1104,21 @@
    "speakers_how": "named in the transcript",
    "who_fixed": 3
   },
+  "1335b": {
+   "date": "2025-10-14",
+   "dave": 34,
+   "items": 34,
+   "parts": 4,
+   "principles": 2,
+   "proven": 29,
+   "read_at": "2026-12-29T03:09Z",
+   "redo": 0,
+   "schema": 4,
+   "second_look": 3,
+   "source": "audio",
+   "speakers_how": "model and counting agree",
+   "who_fixed": 1
+  },
   "1337": {
    "date": "2025-10-16",
    "dave": 8,
@@ -2670,6 +2685,36 @@
    "second_look": 7,
    "speakers_how": "named in the transcript",
    "who_fixed": 3
+  },
+  "f1340": {
+   "date": "2025-10-05",
+   "dave": 28,
+   "items": 28,
+   "parts": 2,
+   "principles": 1,
+   "proven": 23,
+   "read_at": "2026-12-29T03:09Z",
+   "redo": 0,
+   "schema": 4,
+   "second_look": 0,
+   "source": "audio",
+   "speakers_how": "counting only, clear",
+   "who_fixed": 2
+  },
+  "f1344": {
+   "date": "2025-10-13",
+   "dave": 18,
+   "items": 18,
+   "parts": 2,
+   "principles": 2,
+   "proven": 18,
+   "read_at": "2026-12-29T03:09Z",
+   "redo": 0,
+   "schema": 4,
+   "second_look": 0,
+   "source": "audio",
+   "speakers_how": "model and counting agree",
+   "who_fixed": 0
   },
   "f1347": {
    "date": "2025-10-17",
@@ -4697,7 +4742,7 @@
   "1333": "https://daveasprey.com/wp-content/uploads/2025/10/EP_1333_JASON_SNIBBE_Transcript2.docx",
   "1334": "https://daveasprey.com/wp-content/uploads/2025/10/EP_1334_DERYA_UNUTMAZ_Transcript.docx",
   "1335": "https://daveasprey.com/wp-content/uploads/2025/10/EP_1335_ENG3_v1_Transcript.docx",
-  "1335b": "https://daveasprey.com/wp-content/uploads/2025/10/EP_1336_DAVE_SOLO_3_NICOTINE_Transcript1.html",
+  "1335b": "gid://art19-episode-locator/V0/WCC_gmx1tviFJmFHkK6LX561uuZb8iXBY8L16jG8qgY",
   "1337": "https://daveasprey.com/wp-content/uploads/2025/10/EP_1337_ALBERTO_VILLODO_Transcript.html",
   "1338": "https://daveasprey.com/wp-content/uploads/2025/10/MC_EP_1339_CALROY_transcript.docx",
   "1339": "gid://art19-episode-locator/V0/Etznk4hYKI8s7WCXVMICGL63B-LMFbsC_6Pe9T2qTUs",
@@ -4817,6 +4862,8 @@
   "1465": "https://daveasprey.com/wp-content/uploads/2026/12/Pendelum-Transcript.docx",
   "61": "https://daveasprey.com/wp-content/uploads/2014/03/61-Dr.-OBryan-Transcript1.pdf",
   "847": "https://daveasprey.com/wp-content/uploads/2021/08/5-Ways-to-Find-Meaning-and-Trust-in-a-Skeptical-World-\u2013-Jamie-Wheal-Part-3-with-Dave-Asprey-\u2013-847.pdf",
+  "f1340": "gid://art19-episode-locator/V0/VATGAAtrWQ9EI9OLWedE7oxyDGcLsC4ab2FRfAXuW6k",
+  "f1344": "gid://art19-episode-locator/V0/HqMdCc_UH15vXFCZlgKRW9B75m9Qa_nnscu14GMz-0k",
   "f1347": "gid://art19-episode-locator/V0/CWmlReX8sQWPy0M4NuRD9Imhnc9kVXAkYHcvhuYZRRQ",
   "f1348": "gid://art19-episode-locator/V0/E-Afqr3YqMfbqUCAuJp2M2KRV-EEFb_yCJeGNw6XW1s",
   "f1351": "gid://art19-episode-locator/V0/xpraTlH2LaW4X7JxIqLa7xxplauZQ5pj0dHf1JenbE4",
@@ -4951,8 +4998,7 @@
   "1279": "2025-05-09",
   "1298": "2025-07-03",
   "1329": "2025-09-23",
-  "1331": "2025-09-30",
-  "1335b": "2025-10-14"
+  "1331": "2025-09-30"
  },
  "runs": [
   {
