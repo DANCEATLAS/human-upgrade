@@ -58,6 +58,21 @@
    "speakers_how": "named in the transcript",
    "who_fixed": 5
   },
+  "1238": {
+   "date": "2025-01-02",
+   "dave": 12,
+   "items": 20,
+   "parts": 10,
+   "principles": 7,
+   "proven": 20,
+   "read_at": "2026-12-29T16:43Z",
+   "redo": 0,
+   "schema": 4,
+   "second_look": 2,
+   "source": "docx",
+   "speakers_how": "named in the transcript",
+   "who_fixed": 0
+  },
   "1239": {
    "date": "2025-01-07",
    "dave": 24,
@@ -507,6 +522,21 @@
    "speakers_how": "model and counting agree",
    "who_fixed": 7
   },
+  "1272": {
+   "date": "2025-04-22",
+   "dave": 15,
+   "items": 28,
+   "parts": 9,
+   "principles": 8,
+   "proven": 27,
+   "read_at": "2026-12-29T16:43Z",
+   "redo": 0,
+   "schema": 4,
+   "second_look": 5,
+   "source": "audio",
+   "speakers_how": "UNSURE: a voice could not be followed through the whole audio; model and counting agree",
+   "who_fixed": 1
+  },
   "1273": {
    "date": "2025-04-24",
    "dave": 26,
@@ -520,6 +550,21 @@
    "second_look": 1,
    "speakers_how": "named in the transcript",
    "who_fixed": 13
+  },
+  "1274": {
+   "date": "2025-04-25",
+   "dave": 23,
+   "items": 39,
+   "parts": 7,
+   "principles": 7,
+   "proven": 38,
+   "read_at": "2026-12-29T16:43Z",
+   "redo": 0,
+   "schema": 4,
+   "second_look": 2,
+   "source": "audio",
+   "speakers_how": "UNSURE: a voice could not be followed through the whole audio; model and counting agree",
+   "who_fixed": 6
   },
   "1275": {
    "date": "2025-04-29",
@@ -5044,7 +5089,7 @@
  },
  "episodes_known": 1689,
  "failed": {
-  "1259": 1
+  "1259": 2
  },
  "links": {
   "1206": "https://daveasprey.com/wp-content/uploads/2024/09/EP_1206_Best_of_SLEEP__10_FINAL_ART19_transcript.pdf",
@@ -5084,7 +5129,9 @@
   "1269": "gid://art19-episode-locator/V0/jQHh33EfEP17BQKjpy2L5w1EL__RoLhrV6ZY_b9S_V0",
   "1270": "https://daveasprey.com/wp-content/uploads/2025/04/EP_1270_DR_STEVEN_GUNDRY_Transcript.docx",
   "1271": "https://daveasprey.com/wp-content/uploads/2025/04/EP_1271_NILLION_Transcript.docx",
+  "1272": "gid://art19-episode-locator/V0/riQyrt8CBYLioQEe-pOjq1zgJOFcBpFd8IpqOxvY6sA",
   "1273": "https://daveasprey.com/wp-content/uploads/2025/04/EP_1273_DR_POMPA_Transcript-1.html",
+  "1274": "gid://art19-episode-locator/V0/pGIoko3tOkdS1gGvER164yj5lPfU2L6suPffL79ONLo",
   "1275": "https://daveasprey.com/wp-content/uploads/2025/04/EP_1275_ZACH_BUSH_Transcript.html",
   "1276": "https://daveasprey.com/wp-content/uploads/2025/04/EP_1276_528_INNOVATIONs_TranscriptV1.html",
   "1277": "https://daveasprey.com/wp-content/uploads/2025/05/EP_1277_TIMELINE_v1_Transcript.html",
