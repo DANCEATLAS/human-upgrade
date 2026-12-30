@@ -1,5 +1,50 @@
 {
  "done": {
+  "1166": {
+   "date": "2024-05-28",
+   "dave": 19,
+   "items": 50,
+   "parts": 7,
+   "principles": 4,
+   "proven": 46,
+   "read_at": "2026-12-30T16:27Z",
+   "redo": 0,
+   "schema": 4,
+   "second_look": 2,
+   "source": "pdf",
+   "speakers_how": "no speaker names",
+   "who_fixed": 0
+  },
+  "1167": {
+   "date": "2024-05-30",
+   "dave": 20,
+   "items": 37,
+   "parts": 7,
+   "principles": 8,
+   "proven": 36,
+   "read_at": "2026-12-30T16:27Z",
+   "redo": 0,
+   "schema": 4,
+   "second_look": 4,
+   "source": "pdf",
+   "speakers_how": "no speaker names",
+   "who_fixed": 0
+  },
+  "1168": {
+   "date": "2024-06-04",
+   "dave": 22,
+   "items": 43,
+   "parts": 11,
+   "principles": 9,
+   "proven": 40,
+   "read_at": "2026-12-30T16:27Z",
+   "redo": 0,
+   "schema": 4,
+   "second_look": 0,
+   "source": "pdf",
+   "speakers_how": "no speaker names",
+   "who_fixed": 0
+  },
   "1169": {
    "date": "2024-06-06",
    "dave": 18,
@@ -6067,6 +6112,9 @@
   "1259": 3
  },
  "links": {
+  "1166": "https://daveasprey.com/wp-content/uploads/2024/05/Protecting-Our-Children-from-Chemical-Toxins-1166-David-Steinman.pdf",
+  "1167": "https://daveasprey.com/wp-content/uploads/2024/05/Good-Energy-Transformative-Metabolic-Health-Tips-1167-Dr.-Casey-Means.pdf",
+  "1168": "https://daveasprey.com/wp-content/uploads/2024/06/Why-Seed-Oils-Are-the-Worst-Foods-in-Your-Diet-How-To-Avoid-Them-1168-Dr-Cate-Shanahan.pdf",
   "1169": "https://daveasprey.com/wp-content/uploads/2024/06/Master-Neuroplasticity-to-Improve-Your-Life-1169-Nicole-Vignola.pdf",
   "1170": "https://daveasprey.com/wp-content/uploads/2024/06/Daymond-John-How-Overcoming-a-Health-Scare-and-Embracing-Biohacking-Led-to-New-Purpose-and-Vitality-1170.pdf",
   "1171": "https://daveasprey.com/wp-content/uploads/2024/06/Natures-Remedy-The-Surprising-Health-Benefits-of-Urine-Therapy-1171-Darlene-Teahen.pdf",
