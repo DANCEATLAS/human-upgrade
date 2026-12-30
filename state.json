@@ -120,6 +120,21 @@
    "speakers_how": "one speaker",
    "who_fixed": 11
   },
+  "1218": {
+   "date": "2024-10-31",
+   "dave": 15,
+   "items": 32,
+   "parts": 6,
+   "principles": 10,
+   "proven": 31,
+   "read_at": "2026-12-30T01:28Z",
+   "redo": 0,
+   "schema": 4,
+   "second_look": 14,
+   "source": "docx",
+   "speakers_how": "named in the transcript",
+   "who_fixed": 1
+  },
   "1219": {
    "date": "2024-11-05",
    "dave": 18,
@@ -3256,6 +3271,36 @@
    "speakers_how": "named in the transcript",
    "who_fixed": 3
   },
+  "f1214": {
+   "date": "2024-10-22",
+   "dave": 49,
+   "items": 62,
+   "parts": 11,
+   "principles": 19,
+   "proven": 57,
+   "read_at": "2026-12-30T01:28Z",
+   "redo": 0,
+   "schema": 4,
+   "second_look": 22,
+   "source": "audio",
+   "speakers_how": "UNSURE: a voice could not be followed through the whole audio; model and counting agree",
+   "who_fixed": 8
+  },
+  "f1217": {
+   "date": "2024-10-29",
+   "dave": 28,
+   "items": 74,
+   "parts": 9,
+   "principles": 16,
+   "proven": 71,
+   "read_at": "2026-12-30T01:28Z",
+   "redo": 0,
+   "schema": 4,
+   "second_look": 20,
+   "source": "audio",
+   "speakers_how": "UNSURE: a voice could not be followed through the whole audio; UNSURE: model said voice?, counting said p2/spk:0",
+   "who_fixed": 40
+  },
   "f1306": {
    "date": "2025-07-25",
    "dave": 37,
@@ -5434,7 +5479,7 @@
  },
  "episodes_known": 1689,
  "failed": {
-  "1259": 2
+  "1259": 3
  },
  "links": {
   "1181": "https://daveasprey.com/wp-content/uploads/2024/07/Ep-1181-TRANSCRIPT-How-to-Build-Muscle-BEST-OF.pdf",
@@ -5445,6 +5490,9 @@
   "1199": "https://daveasprey.com/wp-content/uploads/2024/09/EP_1199_DR_SANDISON_Natural-Ways-to-Prevent-Alzheimers-and-Boost-Brain-Health_Transcript.pdf",
   "1206": "https://daveasprey.com/wp-content/uploads/2024/09/EP_1206_Best_of_SLEEP__10_FINAL_ART19_transcript.pdf",
   "1213": "https://daveasprey.com/wp-content/uploads/2024/10/EP_1213_ENERGY_BITs_transcript.docx",
+  "1215": "https://daveasprey.com/wp-content/uploads/2024/10/EP_1214_LEVELS_FINAL_Transcript.docx",
+  "1216": "https://daveasprey.com/wp-content/uploads/2024/10/EP_1214_LEVELS_FINAL_Transcript.docx",
+  "1218": "https://daveasprey.com/wp-content/uploads/2024/10/EP_1218_DR_DAVID_SPIEGEL_Transcript.docx",
   "1219": "https://daveasprey.com/wp-content/uploads/2024/11/1219-Brooks-transcript.docx",
   "1220": "https://daveasprey.com/wp-content/uploads/2024/11/1220-Tim-Ferriss-transcript.docx",
   "1221": "https://daveasprey.com/wp-content/uploads/2024/11/EP_1221_DR_MITHU_STORONI_transcript.docx",
@@ -5675,6 +5723,8 @@
   "1467": "https://daveasprey.com/wp-content/uploads/2026/09/1438-JJ-Virgin-Transcript.docx",
   "61": "https://daveasprey.com/wp-content/uploads/2014/03/61-Dr.-OBryan-Transcript1.pdf",
   "847": "https://daveasprey.com/wp-content/uploads/2021/08/5-Ways-to-Find-Meaning-and-Trust-in-a-Skeptical-World-\u2013-Jamie-Wheal-Part-3-with-Dave-Asprey-\u2013-847.pdf",
+  "f1214": "gid://art19-episode-locator/V0/1FF4jC_VOEKYYZFG23_J7L2kUR_xrNj0EBV4wHVz1D0",
+  "f1217": "gid://art19-episode-locator/V0/qqXgo7vFQl_MoOmDAHr5_yp5UC_xBkejkVwG_CWa5Sk",
   "f1306": "gid://art19-episode-locator/V0/aIY663lRO0zHplAndgAz1riHaDSn1LRC5iyADGlIAU4",
   "f1309": "gid://art19-episode-locator/V0/z4Zjvc7DfQUpvJ9o9Ad7aaiENXWMH8WcAy8-9AUpJcQ",
   "f1310": "gid://art19-episode-locator/V0/u_mHEEoHTxAmsCxMAFGgo2fxH07WZaUPJ9p-jxl48FM",
@@ -5821,7 +5871,10 @@
   "f1591": "gid://art19-episode-locator/V0/QDlTgwBSq5Z6J6vjYwRX1hJlqdp8fH2V6263bKjZExQ",
   "f1592": "gid://art19-episode-locator/V0/QRUd9za_gizrK1510HyyQeCAYVA-X6QhA5n_DT0mvno"
  },
- "no_transcript": {},
+ "no_transcript": {
+  "1215": "the page links the transcript file of another episode",
+  "1216": "the page links the transcript file of another episode"
+ },
  "runs": [
   {
    "at": "2026-12-22T02:32Z",
