@@ -1,5 +1,50 @@
 {
  "done": {
+  "1160": {
+   "date": "2024-05-16",
+   "dave": 26,
+   "items": 46,
+   "parts": 8,
+   "principles": 9,
+   "proven": 44,
+   "read_at": "2026-12-30T16:27Z",
+   "redo": 0,
+   "schema": 4,
+   "second_look": 8,
+   "source": "pdf",
+   "speakers_how": "no speaker names",
+   "who_fixed": 0
+  },
+  "1161": {
+   "date": "2024-05-20",
+   "dave": 8,
+   "items": 12,
+   "parts": 2,
+   "principles": 1,
+   "proven": 12,
+   "read_at": "2026-12-30T16:27Z",
+   "redo": 0,
+   "schema": 4,
+   "second_look": 0,
+   "source": "pdf",
+   "speakers_how": "no speaker names",
+   "who_fixed": 0
+  },
+  "1162": {
+   "date": "2024-05-21",
+   "dave": 2,
+   "items": 5,
+   "parts": 2,
+   "principles": 1,
+   "proven": 5,
+   "read_at": "2026-12-30T16:27Z",
+   "redo": 0,
+   "schema": 4,
+   "second_look": 0,
+   "source": "pdf",
+   "speakers_how": "no speaker names",
+   "who_fixed": 0
+  },
   "1163": {
    "date": "2024-05-22",
    "dave": 3,
@@ -6157,6 +6202,9 @@
   "1259": 3
  },
  "links": {
+  "1160": "https://daveasprey.com/wp-content/uploads/2024/05/Spermidines-Role-in-Cellular-Health-1160-Dr.-Elizabeth-Yurth.pdf",
+  "1161": "https://daveasprey.com/wp-content/uploads/2024/05/Biohacking-with-Advanced-Laser-Innovations-1161-Dr.-Brandon-Crawford.pdf",
+  "1162": "https://daveasprey.com/wp-content/uploads/2024/05/Unlock-the-Benefits-of-Light-and-Sound-Therapy-1162-Dr.-Patrick-Porter_BrainTap.pdf",
   "1163": "https://daveasprey.com/wp-content/uploads/2024/05/Enhance-Stem-Cell-Activation-Through-Hyperbarics-1163-Dr.-Allen-Meglin.pdf",
   "1164": "https://daveasprey.com/wp-content/uploads/2024/05/Achieve-Deeper-Healing-with-Innovative-Light-Therapy-1164-MIKE-McINTYRE.pdf",
   "1165": "https://daveasprey.com/wp-content/uploads/2024/05/Enhance-Stem-Cell-Activation-Naturally-1165-Christian-Drapeau.pdf",
