@@ -75,6 +75,36 @@
    "speakers_how": "no speaker names",
    "who_fixed": 0
   },
+  "1197": {
+   "date": "2024-09-05",
+   "dave": 15,
+   "items": 33,
+   "parts": 6,
+   "principles": 12,
+   "proven": 33,
+   "read_at": "2026-12-30T01:28Z",
+   "redo": 0,
+   "schema": 4,
+   "second_look": 14,
+   "source": "pdf",
+   "speakers_how": "no speaker names",
+   "who_fixed": 0
+  },
+  "1198": {
+   "date": "2024-09-06",
+   "dave": 16,
+   "items": 17,
+   "parts": 5,
+   "principles": 8,
+   "proven": 17,
+   "read_at": "2026-12-30T01:28Z",
+   "redo": 0,
+   "schema": 4,
+   "second_look": 2,
+   "source": "pdf",
+   "speakers_how": "no speaker names",
+   "who_fixed": 0
+  },
   "1199": {
    "date": "2024-09-10",
    "dave": 32,
@@ -5655,6 +5685,21 @@
    "source": "audio",
    "speakers_how": "model and counting agree",
    "who_fixed": 1
+  },
+  "f240903": {
+   "date": "2024-09-03",
+   "dave": 36,
+   "items": 47,
+   "parts": 9,
+   "principles": 16,
+   "proven": 46,
+   "read_at": "2026-12-30T01:28Z",
+   "redo": 0,
+   "schema": 4,
+   "second_look": 19,
+   "source": "audio",
+   "speakers_how": "UNSURE: a voice could not be followed through the whole audio; model and counting agree",
+   "who_fixed": 10
   }
  },
  "episodes_known": 1689,
@@ -5667,6 +5712,8 @@
   "1188": "https://daveasprey.com/wp-content/uploads/2024/08/4-Experts-Share-Secrets-to-Biohack-Skin-1188.pdf",
   "1190": "https://daveasprey.com/wp-content/uploads/2024/08/4-Experts-Share-Tips-to-Protect-You-from-Mold-Toxins-1190.pdf",
   "1196": "https://daveasprey.com/wp-content/uploads/2024/08/EP_1196_BEST_OF_VISION_6_TRANSCRIPT.pdf",
+  "1197": "https://daveasprey.com/wp-content/uploads/2024/09/Rewiring-Your-Brain-for-Hope-How-to-Overcome-Cynicism-with-Dr-Jamil-Zaki-1197.pdf",
+  "1198": "https://daveasprey.com/wp-content/uploads/2024/09/EP_1198_AMATEA_The_Cognitive_Power_of_AmaTea_Transcript.pdf",
   "1199": "https://daveasprey.com/wp-content/uploads/2024/09/EP_1199_DR_SANDISON_Natural-Ways-to-Prevent-Alzheimers-and-Boost-Brain-Health_Transcript.pdf",
   "1200": "https://daveasprey.com/wp-content/uploads/2024/09/EP_1200_BEST_OF_GUT_7_TRANSCRIPT-1.pdf",
   "1201": "https://daveasprey.com/wp-content/uploads/2024/09/EP_1201_BEST_OF_NUTRITION_TRANSCRIPT.pdf",
@@ -6061,7 +6108,8 @@
   "f1587": "gid://art19-episode-locator/V0/SomUp6ZyfLA6OJcAgXcu_x0pQGYZiqnqv31a2vHU2Zs",
   "f1588": "gid://art19-episode-locator/V0/kHCU_xijpZz1dfdtIgSRrwO5EeVv48THjOjqHvFYa30",
   "f1591": "gid://art19-episode-locator/V0/QDlTgwBSq5Z6J6vjYwRX1hJlqdp8fH2V6263bKjZExQ",
-  "f1592": "gid://art19-episode-locator/V0/QRUd9za_gizrK1510HyyQeCAYVA-X6QhA5n_DT0mvno"
+  "f1592": "gid://art19-episode-locator/V0/QRUd9za_gizrK1510HyyQeCAYVA-X6QhA5n_DT0mvno",
+  "f240903": "gid://art19-episode-locator/V0/8hdtjVgpaC6zjLi1LOMXi-GUpcg0-SBPX7L3vX5Bfq0"
  },
  "no_transcript": {
   "1215": "the page links the transcript file of another episode",
