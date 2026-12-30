@@ -1,5 +1,35 @@
 {
  "done": {
+  "1178": {
+   "date": "2024-07-09",
+   "dave": 9,
+   "items": 13,
+   "parts": 5,
+   "principles": 3,
+   "proven": 13,
+   "read_at": "2026-12-30T16:27Z",
+   "redo": 0,
+   "schema": 4,
+   "second_look": 1,
+   "source": "pdf",
+   "speakers_how": "no speaker names",
+   "who_fixed": 0
+  },
+  "1179": {
+   "date": "2024-07-11",
+   "dave": 39,
+   "items": 56,
+   "parts": 11,
+   "principles": 12,
+   "proven": 56,
+   "read_at": "2026-12-30T16:27Z",
+   "redo": 0,
+   "schema": 4,
+   "second_look": 5,
+   "source": "pdf",
+   "speakers_how": "no speaker names",
+   "who_fixed": 0
+  },
   "1180": {
    "date": "2024-07-16",
    "dave": 28,
@@ -5866,6 +5896,21 @@
    "speakers_how": "model and counting agree",
    "who_fixed": 1
   },
+  "f240704": {
+   "date": "2024-07-04",
+   "dave": 2,
+   "items": 22,
+   "parts": 8,
+   "principles": 7,
+   "proven": 22,
+   "read_at": "2026-12-30T16:27Z",
+   "redo": 0,
+   "schema": 4,
+   "second_look": 1,
+   "source": "audio",
+   "speakers_how": "UNSURE: a voice could not be followed through the whole audio; model and counting agree",
+   "who_fixed": 1
+  },
   "f240903": {
    "date": "2024-09-03",
    "dave": 36,
@@ -5887,6 +5932,8 @@
   "1259": 3
  },
  "links": {
+  "1178": "https://daveasprey.com/wp-content/uploads/2024/07/Why-Sustainable-Farming-Will-Save-The-World-1178-Peter-Ballerstedt.pdf",
+  "1179": "https://daveasprey.com/wp-content/uploads/2024/07/Lies-I-Taught-in-Medical-School-1179-Dr.-Robert-Lufkin.pdf",
   "1180": "https://daveasprey.com/wp-content/uploads/2024/07/Oral-vs.-Gut-Microbiomes-Everything-You-Need-To-Know-1180-Naveen-Jain.pdf",
   "1181": "https://daveasprey.com/wp-content/uploads/2024/07/Ep-1181-TRANSCRIPT-How-to-Build-Muscle-BEST-OF.pdf",
   "1182": "https://daveasprey.com/wp-content/uploads/2024/07/Simple-Steps-to-Boost-Your-Daily-Energy-with-NAD-1182-Nuchido.pdf",
@@ -6301,6 +6348,7 @@
   "f1588": "gid://art19-episode-locator/V0/kHCU_xijpZz1dfdtIgSRrwO5EeVv48THjOjqHvFYa30",
   "f1591": "gid://art19-episode-locator/V0/QDlTgwBSq5Z6J6vjYwRX1hJlqdp8fH2V6263bKjZExQ",
   "f1592": "gid://art19-episode-locator/V0/QRUd9za_gizrK1510HyyQeCAYVA-X6QhA5n_DT0mvno",
+  "f240704": "gid://art19-episode-locator/V0/1gUkSgaeGC3g33lzy68e-68JuG5XB-Z8j-WOU9QoOLY",
   "f240903": "gid://art19-episode-locator/V0/8hdtjVgpaC6zjLi1LOMXi-GUpcg0-SBPX7L3vX5Bfq0"
  },
  "no_transcript": {
