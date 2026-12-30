@@ -1,5 +1,20 @@
 {
  "done": {
+  "1159": {
+   "date": "2024-05-14",
+   "dave": 30,
+   "items": 53,
+   "parts": 8,
+   "principles": 16,
+   "proven": 51,
+   "read_at": "2026-12-30T16:27Z",
+   "redo": 0,
+   "schema": 4,
+   "second_look": 19,
+   "source": "pdf",
+   "speakers_how": "no speaker names",
+   "who_fixed": 0
+  },
   "1160": {
    "date": "2024-05-16",
    "dave": 26,
@@ -6202,6 +6217,7 @@
   "1259": 3
  },
  "links": {
+  "1159": "https://daveasprey.com/wp-content/uploads/2024/05/Leveraging-AI-and-Innovation-for-Health-1159-Peter-Diamandis.pdf",
   "1160": "https://daveasprey.com/wp-content/uploads/2024/05/Spermidines-Role-in-Cellular-Health-1160-Dr.-Elizabeth-Yurth.pdf",
   "1161": "https://daveasprey.com/wp-content/uploads/2024/05/Biohacking-with-Advanced-Laser-Innovations-1161-Dr.-Brandon-Crawford.pdf",
   "1162": "https://daveasprey.com/wp-content/uploads/2024/05/Unlock-the-Benefits-of-Light-and-Sound-Therapy-1162-Dr.-Patrick-Porter_BrainTap.pdf",
@@ -7591,6 +7607,72 @@
     "gemini-flash-lite-latest"
    ],
    "note": "stopped: the free models are over their quota; the rest waits for the next run"
+  },
+  {
+   "at": "2026-12-30T16:27Z",
+   "audio_calls": 2,
+   "calls": 560,
+   "episodes": [
+    "1187",
+    "1186",
+    "1185",
+    "1184",
+    "1182",
+    "1180",
+    "1179",
+    "1178",
+    "f240704",
+    "1177",
+    "1176",
+    "1175",
+    "1174",
+    "1173",
+    "1172",
+    "1171",
+    "1170",
+    "1169",
+    "1168",
+    "1167",
+    "1166",
+    "1165",
+    "1164",
+    "1163",
+    "1162",
+    "1161",
+    "1160",
+    "1159"
+   ],
+   "errors": [
+    "gemini-3.5-flash-lite gave no usable JSON",
+    "gemini-3.5-flash-lite answered 503 This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again lat",
+    "gemini-3.5-flash-lite answered 503 This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again lat",
+    "gemini-3.5-flash-lite answered 503 This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again lat",
+    "gemini-3.5-flash-lite answered 503 This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again lat",
+    "gemini-3.5-flash-lite answered 503 This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again lat",
+    "gemini-3.5-flash-lite answered 503 This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again lat",
+    "gemini-3.5-flash-lite answered 503 This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again lat",
+    "gemini-3.5-flash-lite answered 503 This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again lat",
+    "gemini-3.5-flash-lite answered 503 This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again lat",
+    "gemini-3.5-flash-lite answered 503 This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again lat",
+    "gemini-3.5-flash-lite answered 503 This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again lat",
+    "gemini-3.5-flash-lite answered 503 This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again lat",
+    "gemini-3.5-flash-lite answered 503 This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again lat",
+    "gemini-3.5-flash-lite gave no usable JSON",
+    "gemini-3.5-flash-lite answered 503 This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again lat",
+    "gemini-3.5-flash-lite answered 503 This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again lat",
+    "gemini-3.5-flash-lite answered 503 This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again lat",
+    "gemini-3.5-flash-lite is over its quota: You exceeded your current quota, please check your plan and billing details. For more information on this erro",
+    "gemini-3.1-flash-lite answered 503 This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again lat"
+   ],
+   "event": "schedule",
+   "models": [
+    "gemini-3.5-flash-lite",
+    "gemini-3.1-flash-lite",
+    "gemini-3.1-flash-lite-preview",
+    "gemini-2.5-flash-lite",
+    "gemini-flash-lite-latest"
+   ],
+   "note": "stopped: the ceiling on minutes for this run"
   }
  ]
 }
