@@ -1,5 +1,50 @@
 {
  "done": {
+  "1175": {
+   "date": "2024-06-25",
+   "dave": 32,
+   "items": 38,
+   "parts": 6,
+   "principles": 5,
+   "proven": 38,
+   "read_at": "2026-12-30T16:27Z",
+   "redo": 0,
+   "schema": 4,
+   "second_look": 4,
+   "source": "pdf",
+   "speakers_how": "no speaker names",
+   "who_fixed": 0
+  },
+  "1176": {
+   "date": "2024-06-27",
+   "dave": 15,
+   "items": 29,
+   "parts": 8,
+   "principles": 5,
+   "proven": 27,
+   "read_at": "2026-12-30T16:27Z",
+   "redo": 0,
+   "schema": 4,
+   "second_look": 0,
+   "source": "pdf",
+   "speakers_how": "no speaker names",
+   "who_fixed": 0
+  },
+  "1177": {
+   "date": "2024-07-02",
+   "dave": 17,
+   "items": 24,
+   "parts": 8,
+   "principles": 8,
+   "proven": 24,
+   "read_at": "2026-12-30T16:27Z",
+   "redo": 0,
+   "schema": 4,
+   "second_look": 1,
+   "source": "pdf",
+   "speakers_how": "no speaker names",
+   "who_fixed": 0
+  },
   "1178": {
    "date": "2024-07-09",
    "dave": 9,
@@ -5932,6 +5977,9 @@
   "1259": 3
  },
  "links": {
+  "1175": "https://daveasprey.com/wp-content/uploads/2024/06/How-Much-LONGER-Will-You-Live-By-Eating-Sulforaphane-David-Roberts-John-Gildea-1175-Mara-Labs.pdf",
+  "1176": "https://daveasprey.com/wp-content/uploads/2024/06/Healing-from-Mold-Toxicity-and-Lyme-Disease-1176-Dr.-Neil-Nathan.pdf",
+  "1177": "https://daveasprey.com/wp-content/uploads/2024/07/Bioenergetics-The-Secret-To-More-Energy-1177-Harry-Massey.pdf",
   "1178": "https://daveasprey.com/wp-content/uploads/2024/07/Why-Sustainable-Farming-Will-Save-The-World-1178-Peter-Ballerstedt.pdf",
   "1179": "https://daveasprey.com/wp-content/uploads/2024/07/Lies-I-Taught-in-Medical-School-1179-Dr.-Robert-Lufkin.pdf",
   "1180": "https://daveasprey.com/wp-content/uploads/2024/07/Oral-vs.-Gut-Microbiomes-Everything-You-Need-To-Know-1180-Naveen-Jain.pdf",
