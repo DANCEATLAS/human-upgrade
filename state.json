@@ -1,5 +1,50 @@
 {
  "done": {
+  "1169": {
+   "date": "2024-06-06",
+   "dave": 18,
+   "items": 39,
+   "parts": 7,
+   "principles": 7,
+   "proven": 39,
+   "read_at": "2026-12-30T16:27Z",
+   "redo": 0,
+   "schema": 4,
+   "second_look": 0,
+   "source": "pdf",
+   "speakers_how": "no speaker names",
+   "who_fixed": 0
+  },
+  "1170": {
+   "date": "2024-06-11",
+   "dave": 17,
+   "items": 29,
+   "parts": 5,
+   "principles": 5,
+   "proven": 27,
+   "read_at": "2026-12-30T16:27Z",
+   "redo": 0,
+   "schema": 4,
+   "second_look": 2,
+   "source": "pdf",
+   "speakers_how": "no speaker names",
+   "who_fixed": 0
+  },
+  "1171": {
+   "date": "2024-06-13",
+   "dave": 21,
+   "items": 36,
+   "parts": 8,
+   "principles": 4,
+   "proven": 36,
+   "read_at": "2026-12-30T16:27Z",
+   "redo": 0,
+   "schema": 4,
+   "second_look": 1,
+   "source": "pdf",
+   "speakers_how": "no speaker names",
+   "who_fixed": 0
+  },
   "1172": {
    "date": "2024-06-14",
    "dave": 34,
@@ -6022,6 +6067,9 @@
   "1259": 3
  },
  "links": {
+  "1169": "https://daveasprey.com/wp-content/uploads/2024/06/Master-Neuroplasticity-to-Improve-Your-Life-1169-Nicole-Vignola.pdf",
+  "1170": "https://daveasprey.com/wp-content/uploads/2024/06/Daymond-John-How-Overcoming-a-Health-Scare-and-Embracing-Biohacking-Led-to-New-Purpose-and-Vitality-1170.pdf",
+  "1171": "https://daveasprey.com/wp-content/uploads/2024/06/Natures-Remedy-The-Surprising-Health-Benefits-of-Urine-Therapy-1171-Darlene-Teahen.pdf",
   "1172": "https://daveasprey.com/wp-content/uploads/2024/06/Upgrade-Spotlight-How-Probiotics-Enhance-Athletic-Performance-and-Reduce-Stress-1172-Hannah-Kleinfeld.pdf",
   "1173": "https://daveasprey.com/wp-content/uploads/2024/06/Reverse-Tissue-Aging-The-Power-of-Wasabi-Method-1173-Adam-Gavine.pdf",
   "1174": "https://daveasprey.com/wp-content/uploads/2024/06/Simple-Lifestyle-Changes-to-Prevent-Dementia-1174-Max-Lugavere.pdf",
