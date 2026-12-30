@@ -5799,6 +5799,7 @@
  "links": {
   "1181": "https://daveasprey.com/wp-content/uploads/2024/07/Ep-1181-TRANSCRIPT-How-to-Build-Muscle-BEST-OF.pdf",
   "1183": "https://daveasprey.com/wp-content/uploads/2024/07/4-Experts-Share-Tips-to-Boost-Brain-Health-Focus-and-Thinking-1183-Best-of_Brain-Health.pdf",
+  "1187": "https://daveasprey.com/wp-content/uploads/2024/08/Memory-Psychedelics-and-Biohacking-1187-Manoj-Doss.pdf",
   "1188": "https://daveasprey.com/wp-content/uploads/2024/08/4-Experts-Share-Secrets-to-Biohack-Skin-1188.pdf",
   "1189": "https://daveasprey.com/wp-content/uploads/2024/08/Aging-Clocks-How-to-Reverse-Aging-1189-RMI.pdf",
   "1190": "https://daveasprey.com/wp-content/uploads/2024/08/4-Experts-Share-Tips-to-Protect-You-from-Mold-Toxins-1190.pdf",
@@ -7104,6 +7105,61 @@
     "gemini-flash-lite-latest"
    ],
    "note": "stopped: the ceiling on minutes for this run"
+  },
+  {
+   "at": "2026-12-30T01:28Z",
+   "audio_calls": 9,
+   "calls": 469,
+   "episodes": [
+    "1199",
+    "1196",
+    "1190",
+    "1188",
+    "1183",
+    "1181",
+    "1218",
+    "f1217",
+    "f1214",
+    "1212",
+    "1211",
+    "1210",
+    "1209",
+    "1208",
+    "1207",
+    "1205",
+    "1204",
+    "1203",
+    "1202",
+    "1201",
+    "1200",
+    "1198",
+    "1197",
+    "f240903",
+    "1195",
+    "1194",
+    "1193",
+    "1192",
+    "1191",
+    "1189"
+   ],
+   "errors": [
+    "gemini-3.5-flash-lite is over its quota: You exceeded your current quota, please check your plan and billing details. For more information on this erro",
+    "1259 page, transcript or audio not read: URLError  ",
+    "gemini-3.1-flash-lite gave no usable JSON",
+    "gemini-3.1-flash-lite is over its quota: You exceeded your current quota, please check your plan and billing details. For more information on this erro",
+    "gemini-3.1-flash-lite-preview is over its quota: You exceeded your current quota, please check your plan and billing details. For more information on this erro",
+    "gemini-2.5-flash-lite answered 404 This model models/gemini-2.5-flash-lite is no longer available to new users. Please update your code to use mo",
+    "gemini-flash-lite-latest is over its quota: You exceeded your current quota, please check your plan and billing details. For more information on this erro"
+   ],
+   "event": "schedule",
+   "models": [
+    "gemini-3.5-flash-lite",
+    "gemini-3.1-flash-lite",
+    "gemini-3.1-flash-lite-preview",
+    "gemini-2.5-flash-lite",
+    "gemini-flash-lite-latest"
+   ],
+   "note": "stopped: the free models are over their quota; the rest waits for the next run"
   }
  ]
 }
