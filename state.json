@@ -1,5 +1,20 @@
 {
  "done": {
+  "1180": {
+   "date": "2024-07-16",
+   "dave": 28,
+   "items": 71,
+   "parts": 9,
+   "principles": 9,
+   "proven": 69,
+   "read_at": "2026-12-30T16:27Z",
+   "redo": 0,
+   "schema": 4,
+   "second_look": 6,
+   "source": "pdf",
+   "speakers_how": "no speaker names",
+   "who_fixed": 0
+  },
   "1181": {
    "date": "2024-07-18",
    "dave": 35,
@@ -15,6 +30,21 @@
    "speakers_how": "no speaker names",
    "who_fixed": 0
   },
+  "1182": {
+   "date": "2024-07-19",
+   "dave": 20,
+   "items": 23,
+   "parts": 5,
+   "principles": 3,
+   "proven": 21,
+   "read_at": "2026-12-30T16:27Z",
+   "redo": 0,
+   "schema": 4,
+   "second_look": 1,
+   "source": "pdf",
+   "speakers_how": "no speaker names",
+   "who_fixed": 0
+  },
   "1183": {
    "date": "2024-07-23",
    "dave": 18,
@@ -26,6 +56,21 @@
    "redo": 0,
    "schema": 4,
    "second_look": 18,
+   "source": "pdf",
+   "speakers_how": "no speaker names",
+   "who_fixed": 0
+  },
+  "1184": {
+   "date": "2024-07-25",
+   "dave": 58,
+   "items": 108,
+   "parts": 12,
+   "principles": 15,
+   "proven": 106,
+   "read_at": "2026-12-30T16:27Z",
+   "redo": 0,
+   "schema": 4,
+   "second_look": 7,
    "source": "pdf",
    "speakers_how": "no speaker names",
    "who_fixed": 0
@@ -5842,8 +5887,11 @@
   "1259": 3
  },
  "links": {
+  "1180": "https://daveasprey.com/wp-content/uploads/2024/07/Oral-vs.-Gut-Microbiomes-Everything-You-Need-To-Know-1180-Naveen-Jain.pdf",
   "1181": "https://daveasprey.com/wp-content/uploads/2024/07/Ep-1181-TRANSCRIPT-How-to-Build-Muscle-BEST-OF.pdf",
+  "1182": "https://daveasprey.com/wp-content/uploads/2024/07/Simple-Steps-to-Boost-Your-Daily-Energy-with-NAD-1182-Nuchido.pdf",
   "1183": "https://daveasprey.com/wp-content/uploads/2024/07/4-Experts-Share-Tips-to-Boost-Brain-Health-Focus-and-Thinking-1183-Best-of_Brain-Health.pdf",
+  "1184": "https://daveasprey.com/wp-content/uploads/2024/07/Biohacking-Tips-to-Boost-Testosterone-1184-Dr.-Tracy-Gapin.pdf",
   "1185": "https://daveasprey.com/wp-content/uploads/2024/07/How-to-Use-Music-to-Heal-Your-Mind-and-Body-1185-Renee-Fleming.pdf",
   "1186": "https://daveasprey.com/wp-content/uploads/2024/07/The-Iron-Curse-with-Dr.-Christy-Sutton-1186-Dr.-Christy-Sutton.pdf",
   "1187": "https://daveasprey.com/wp-content/uploads/2024/08/Memory-Psychedelics-and-Biohacking-1187-Manoj-Doss.pdf",
