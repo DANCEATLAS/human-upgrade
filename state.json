@@ -1,5 +1,50 @@
 {
  "done": {
+  "1172": {
+   "date": "2024-06-14",
+   "dave": 34,
+   "items": 50,
+   "parts": 7,
+   "principles": 8,
+   "proven": 49,
+   "read_at": "2026-12-30T16:27Z",
+   "redo": 0,
+   "schema": 4,
+   "second_look": 2,
+   "source": "pdf",
+   "speakers_how": "no speaker names",
+   "who_fixed": 0
+  },
+  "1173": {
+   "date": "2024-06-18",
+   "dave": 19,
+   "items": 25,
+   "parts": 7,
+   "principles": 4,
+   "proven": 25,
+   "read_at": "2026-12-30T16:27Z",
+   "redo": 0,
+   "schema": 4,
+   "second_look": 1,
+   "source": "pdf",
+   "speakers_how": "no speaker names",
+   "who_fixed": 0
+  },
+  "1174": {
+   "date": "2024-06-20",
+   "dave": 20,
+   "items": 27,
+   "parts": 8,
+   "principles": 5,
+   "proven": 27,
+   "read_at": "2026-12-30T16:27Z",
+   "redo": 0,
+   "schema": 4,
+   "second_look": 2,
+   "source": "pdf",
+   "speakers_how": "no speaker names",
+   "who_fixed": 0
+  },
   "1175": {
    "date": "2024-06-25",
    "dave": 32,
@@ -5977,6 +6022,9 @@
   "1259": 3
  },
  "links": {
+  "1172": "https://daveasprey.com/wp-content/uploads/2024/06/Upgrade-Spotlight-How-Probiotics-Enhance-Athletic-Performance-and-Reduce-Stress-1172-Hannah-Kleinfeld.pdf",
+  "1173": "https://daveasprey.com/wp-content/uploads/2024/06/Reverse-Tissue-Aging-The-Power-of-Wasabi-Method-1173-Adam-Gavine.pdf",
+  "1174": "https://daveasprey.com/wp-content/uploads/2024/06/Simple-Lifestyle-Changes-to-Prevent-Dementia-1174-Max-Lugavere.pdf",
   "1175": "https://daveasprey.com/wp-content/uploads/2024/06/How-Much-LONGER-Will-You-Live-By-Eating-Sulforaphane-David-Roberts-John-Gildea-1175-Mara-Labs.pdf",
   "1176": "https://daveasprey.com/wp-content/uploads/2024/06/Healing-from-Mold-Toxicity-and-Lyme-Disease-1176-Dr.-Neil-Nathan.pdf",
   "1177": "https://daveasprey.com/wp-content/uploads/2024/07/Bioenergetics-The-Secret-To-More-Energy-1177-Harry-Massey.pdf",
