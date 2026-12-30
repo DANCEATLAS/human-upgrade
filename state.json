@@ -1,5 +1,50 @@
 {
  "done": {
+  "1181": {
+   "date": "2024-07-18",
+   "dave": 35,
+   "items": 71,
+   "parts": 7,
+   "principles": 14,
+   "proven": 71,
+   "read_at": "2026-12-30T01:28Z",
+   "redo": 0,
+   "schema": 4,
+   "second_look": 23,
+   "source": "pdf",
+   "speakers_how": "no speaker names",
+   "who_fixed": 0
+  },
+  "1183": {
+   "date": "2024-07-23",
+   "dave": 18,
+   "items": 53,
+   "parts": 7,
+   "principles": 11,
+   "proven": 51,
+   "read_at": "2026-12-30T01:28Z",
+   "redo": 0,
+   "schema": 4,
+   "second_look": 18,
+   "source": "pdf",
+   "speakers_how": "no speaker names",
+   "who_fixed": 0
+  },
+  "1188": {
+   "date": "2024-08-08",
+   "dave": 22,
+   "items": 51,
+   "parts": 5,
+   "principles": 8,
+   "proven": 48,
+   "read_at": "2026-12-30T01:28Z",
+   "redo": 0,
+   "schema": 4,
+   "second_look": 15,
+   "source": "pdf",
+   "speakers_how": "no speaker names",
+   "who_fixed": 0
+  },
   "1190": {
    "date": "2024-08-15",
    "dave": 22,
@@ -5392,6 +5437,9 @@
   "1259": 2
  },
  "links": {
+  "1181": "https://daveasprey.com/wp-content/uploads/2024/07/Ep-1181-TRANSCRIPT-How-to-Build-Muscle-BEST-OF.pdf",
+  "1183": "https://daveasprey.com/wp-content/uploads/2024/07/4-Experts-Share-Tips-to-Boost-Brain-Health-Focus-and-Thinking-1183-Best-of_Brain-Health.pdf",
+  "1188": "https://daveasprey.com/wp-content/uploads/2024/08/4-Experts-Share-Secrets-to-Biohack-Skin-1188.pdf",
   "1190": "https://daveasprey.com/wp-content/uploads/2024/08/4-Experts-Share-Tips-to-Protect-You-from-Mold-Toxins-1190.pdf",
   "1196": "https://daveasprey.com/wp-content/uploads/2024/08/EP_1196_BEST_OF_VISION_6_TRANSCRIPT.pdf",
   "1199": "https://daveasprey.com/wp-content/uploads/2024/09/EP_1199_DR_SANDISON_Natural-Ways-to-Prevent-Alzheimers-and-Boost-Brain-Health_Transcript.pdf",
