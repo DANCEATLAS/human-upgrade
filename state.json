@@ -842,18 +842,18 @@
   },
   "1188": {
    "date": "2024-08-08",
-   "dave": 22,
-   "items": 51,
-   "parts": 5,
-   "principles": 8,
-   "proven": 48,
-   "read_at": "2026-12-30T01:28Z",
-   "redo": 0,
+   "dave": 23,
+   "items": 59,
+   "parts": 6,
+   "principles": 3,
+   "proven": 56,
+   "read_at": "2026-12-31T16:40Z",
+   "redo": 1,
    "schema": 4,
-   "second_look": 15,
-   "source": "pdf",
-   "speakers_how": "no speaker names",
-   "who_fixed": 0
+   "second_look": 6,
+   "source": "audio",
+   "speakers_how": "model (counting was close)",
+   "who_fixed": 8
   },
   "1189": {
    "date": "2024-08-13",
@@ -1007,18 +1007,18 @@
   },
   "1199": {
    "date": "2024-09-10",
-   "dave": 32,
-   "items": 83,
-   "parts": 7,
-   "principles": 8,
-   "proven": 81,
-   "read_at": "2026-12-30T01:28Z",
-   "redo": 0,
+   "dave": 42,
+   "items": 85,
+   "parts": 8,
+   "principles": 7,
+   "proven": 76,
+   "read_at": "2026-12-31T16:40Z",
+   "redo": 1,
    "schema": 4,
-   "second_look": 5,
-   "source": "pdf",
-   "speakers_how": "no speaker names",
-   "who_fixed": 0
+   "second_look": 2,
+   "source": "audio",
+   "speakers_how": "a later piece of the audio has a voice of its own; model and counting agree",
+   "who_fixed": 1
   },
   "1200": {
    "date": "2024-09-12",
@@ -1822,6 +1822,21 @@
    "second_look": 10,
    "speakers_how": "model and counting agree",
    "who_fixed": 0
+  },
+  "1259": {
+   "date": "2025-03-13",
+   "dave": 14,
+   "items": 14,
+   "parts": 8,
+   "principles": 1,
+   "proven": 14,
+   "read_at": "2026-12-31T16:40Z",
+   "redo": 0,
+   "schema": 4,
+   "second_look": 0,
+   "source": "docx",
+   "speakers_how": "named in the transcript",
+   "who_fixed": 2
   },
   "1260": {
    "date": "2025-03-14",
@@ -6665,7 +6680,12 @@
  },
  "episodes_known": 1689,
  "failed": {
-  "1259": 3
+  "1181": 1,
+  "1183": 1,
+  "1190": 1,
+  "1196": 1,
+  "1206": 1,
+  "1448": 1
  },
  "links": {
   "1127": "https://daveasprey.com/wp-content/uploads/2024/01/Knees-Over-Toes-Fix-Knees-Calves-Shins-Shoulders-Ben-Patrick-1127.pdf",
@@ -6794,6 +6814,7 @@
   "1256": "https://daveasprey.com/wp-content/uploads/2025/03/THU-BJ-Fogg_James-Clear_Transcript.docx",
   "1257": "https://daveasprey.com/wp-content/uploads/2025/03/EP_1257_SHARON_HAUSMAN-COHEN_Transcript.docx",
   "1258": "https://daveasprey.com/wp-content/uploads/2025/03/EP_1258_DAN_EVERETT_Transcript.docx",
+  "1259": "https://daveasprey.com/wp-content/uploads/2025/03/EP_1259_BIZZIE_GOLD_Transcript.docx",
   "1260": "https://daveasprey.com/wp-content/uploads/2025/03/EP_1260_APOLLO_NEURO_Transcript.docx",
   "1261": "https://daveasprey.com/wp-content/uploads/2025/03/EP_1261_SCOTT_BARRY_KAUFMAN_Transcript.docx",
   "1262": "https://daveasprey.com/wp-content/uploads/2025/03/EP_1262_MARK_GOBER_Transcript.docx",
