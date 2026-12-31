@@ -827,18 +827,18 @@
   },
   "1187": {
    "date": "2024-08-06",
-   "dave": 30,
-   "items": 35,
-   "parts": 10,
-   "principles": 2,
-   "proven": 35,
-   "read_at": "2026-12-30T16:27Z",
-   "redo": 0,
+   "dave": 54,
+   "items": 62,
+   "parts": 12,
+   "principles": 12,
+   "proven": 60,
+   "read_at": "2026-12-31T20:59Z",
+   "redo": 1,
    "schema": 4,
-   "second_look": 3,
-   "source": "pdf",
-   "speakers_how": "no speaker names",
-   "who_fixed": 0
+   "second_look": 20,
+   "source": "audio",
+   "speakers_how": "a later piece of the audio has a voice of its own; model and counting agree",
+   "who_fixed": 9
   },
   "1188": {
    "date": "2024-08-08",
@@ -857,18 +857,18 @@
   },
   "1189": {
    "date": "2024-08-13",
-   "dave": 37,
-   "items": 63,
-   "parts": 10,
-   "principles": 19,
-   "proven": 60,
-   "read_at": "2026-12-30T01:28Z",
-   "redo": 0,
+   "dave": 61,
+   "items": 70,
+   "parts": 11,
+   "principles": 22,
+   "proven": 69,
+   "read_at": "2026-12-31T20:59Z",
+   "redo": 1,
    "schema": 4,
-   "second_look": 13,
-   "source": "pdf",
-   "speakers_how": "no speaker names",
-   "who_fixed": 0
+   "second_look": 16,
+   "source": "audio",
+   "speakers_how": "model and counting agree",
+   "who_fixed": 7
   },
   "1190": {
    "date": "2024-08-15",
@@ -7196,14 +7196,6 @@
  "no_transcript": {},
  "runs": [
   {
-   "at": "2026-12-22T02:32Z",
-   "calls": 0,
-   "episodes": [],
-   "errors": [],
-   "event": "push",
-   "note": "no GEMINI_API_KEY"
-  },
-  {
    "at": "2026-12-22T02:40Z",
    "calls": 214,
    "episodes": [
@@ -8421,6 +8413,61 @@
     "gemma-4-26b-a4b-it"
    ],
    "note": ""
+  },
+  {
+   "at": "2026-12-31T20:59Z",
+   "audio_calls": 61,
+   "calls": 565,
+   "episodes": [
+    "1206",
+    "1196",
+    "1190",
+    "1183",
+    "1181",
+    "1448",
+    "1446",
+    "1445",
+    "1352",
+    "1348",
+    "1260",
+    "1255",
+    "1229",
+    "1216",
+    "1215",
+    "1211",
+    "1207",
+    "1205",
+    "1204",
+    "1203",
+    "1202",
+    "1201",
+    "1200",
+    "1198",
+    "1197",
+    "1195",
+    "1194",
+    "1193",
+    "1192",
+    "1191",
+    "1189",
+    "1187"
+   ],
+   "errors": [
+    "gemini-3.5-flash-lite gave no usable JSON",
+    "gemini-3.5-flash-lite gave no usable JSON",
+    "gemini-3.5-flash-lite is over its quota: You exceeded your current quota, please check your plan and billing details. For more information on this erro"
+   ],
+   "event": "schedule",
+   "models": [
+    "gemini-3.5-flash-lite",
+    "gemini-3.1-flash-lite",
+    "gemini-3.1-flash-lite-preview",
+    "gemini-2.5-flash-lite",
+    "gemini-flash-lite-latest",
+    "gemma-4-31b-it",
+    "gemma-4-26b-a4b-it"
+   ],
+   "note": "stopped: the ceiling on minutes for this run"
   }
  ]
 }
