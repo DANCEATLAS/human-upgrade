@@ -1,5 +1,35 @@
 {
  "done": {
+  "1127": {
+   "date": "2024-01-23",
+   "dave": 57,
+   "items": 59,
+   "parts": 8,
+   "principles": 14,
+   "proven": 59,
+   "read_at": "2026-12-31T01:15Z",
+   "redo": 0,
+   "schema": 4,
+   "second_look": 14,
+   "source": "pdf",
+   "speakers_how": "one speaker",
+   "who_fixed": 21
+  },
+  "1158": {
+   "date": "2024-05-10",
+   "dave": 17,
+   "items": 24,
+   "parts": 5,
+   "principles": 10,
+   "proven": 23,
+   "read_at": "2026-12-31T01:15Z",
+   "redo": 0,
+   "schema": 4,
+   "second_look": 7,
+   "source": "pdf",
+   "speakers_how": "no speaker names",
+   "who_fixed": 0
+  },
   "1159": {
    "date": "2024-05-14",
    "dave": 30,
@@ -6181,6 +6211,21 @@
    "speakers_how": "model and counting agree",
    "who_fixed": 1
   },
+  "f240509": {
+   "date": "2024-05-09",
+   "dave": 34,
+   "items": 45,
+   "parts": 7,
+   "principles": 10,
+   "proven": 45,
+   "read_at": "2026-12-31T01:15Z",
+   "redo": 0,
+   "schema": 4,
+   "second_look": 16,
+   "source": "audio",
+   "speakers_how": "UNSURE: a voice could not be followed through the whole audio; model and counting agree",
+   "who_fixed": 3
+  },
   "f240704": {
    "date": "2024-07-04",
    "dave": 2,
@@ -6217,6 +6262,8 @@
   "1259": 3
  },
  "links": {
+  "1127": "https://daveasprey.com/wp-content/uploads/2024/01/Knees-Over-Toes-Fix-Knees-Calves-Shins-Shoulders-Ben-Patrick-1127.pdf",
+  "1158": "https://daveasprey.com/wp-content/uploads/2024/05/Energize-Your-Life-Quantum-Biohacking-1158-Philipp-Samor-von-Holtzendorff-Fehling.pdf",
   "1159": "https://daveasprey.com/wp-content/uploads/2024/05/Leveraging-AI-and-Innovation-for-Health-1159-Peter-Diamandis.pdf",
   "1160": "https://daveasprey.com/wp-content/uploads/2024/05/Spermidines-Role-in-Cellular-Health-1160-Dr.-Elizabeth-Yurth.pdf",
   "1161": "https://daveasprey.com/wp-content/uploads/2024/05/Biohacking-with-Advanced-Laser-Innovations-1161-Dr.-Brandon-Crawford.pdf",
@@ -6652,6 +6699,7 @@
   "f1588": "gid://art19-episode-locator/V0/kHCU_xijpZz1dfdtIgSRrwO5EeVv48THjOjqHvFYa30",
   "f1591": "gid://art19-episode-locator/V0/QDlTgwBSq5Z6J6vjYwRX1hJlqdp8fH2V6263bKjZExQ",
   "f1592": "gid://art19-episode-locator/V0/QRUd9za_gizrK1510HyyQeCAYVA-X6QhA5n_DT0mvno",
+  "f240509": "gid://art19-episode-locator/V0/K3qijP4ptJpzKJqzz4s-BL2PV3ehKaiKkJvp8mj3qaQ",
   "f240704": "gid://art19-episode-locator/V0/1gUkSgaeGC3g33lzy68e-68JuG5XB-Z8j-WOU9QoOLY",
   "f240903": "gid://art19-episode-locator/V0/8hdtjVgpaC6zjLi1LOMXi-GUpcg0-SBPX7L3vX5Bfq0"
  },
