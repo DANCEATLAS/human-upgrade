@@ -6668,6 +6668,7 @@
  },
  "links": {
   "1127": "https://daveasprey.com/wp-content/uploads/2024/01/Knees-Over-Toes-Fix-Knees-Calves-Shins-Shoulders-Ben-Patrick-1127.pdf",
+  "1132": "https://daveasprey.com/wp-content/uploads/2024/02/Save-Face-Non-Surgical-Solutions-From-a-Plastic-Surgeon-Dr.-Rob-Whitfield-1132.pdf",
   "1133": "https://daveasprey.com/wp-content/uploads/2024/02/The-Art-of-Deep-Rest-Tracee-Stanley-1133.pdf",
   "1134": "https://daveasprey.com/wp-content/uploads/2024/02/What-Youre-Getting-Wrong-About-Exercise-Sal-di-Stefano-1134.pdf",
   "1135": "https://daveasprey.com/wp-content/uploads/2024/02/Upgrade-Spotlight-Glutathione-for-Ageless-Skin-Dr-Nayan-Patel-1135.pdf",
@@ -8153,6 +8154,59 @@
     "gemini-flash-lite-latest"
    ],
    "note": "stopped: the ceiling on minutes for this run"
+  },
+  {
+   "at": "2026-12-31T01:15Z",
+   "audio_calls": 4,
+   "calls": 472,
+   "episodes": [
+    "1127",
+    "1158",
+    "f240509",
+    "1157",
+    "1156",
+    "1155",
+    "1154",
+    "1153",
+    "f240418",
+    "1152",
+    "1151",
+    "1150",
+    "f240404",
+    "1149",
+    "1148",
+    "1147",
+    "1146",
+    "1145",
+    "1144",
+    "1143",
+    "1142",
+    "1141",
+    "1140",
+    "1139",
+    "1138",
+    "1137",
+    "1136",
+    "1135",
+    "1134",
+    "1133"
+   ],
+   "errors": [
+    "gemini-3.5-flash-lite is over its quota: You exceeded your current quota, please check your plan and billing details. For more information on this erro",
+    "gemini-3.1-flash-lite is over its quota: You exceeded your current quota, please check your plan and billing details. For more information on this erro",
+    "gemini-3.1-flash-lite-preview is over its quota: You exceeded your current quota, please check your plan and billing details. For more information on this erro",
+    "gemini-2.5-flash-lite answered 404 This model models/gemini-2.5-flash-lite is no longer available to new users. Please update your code to use mo",
+    "gemini-flash-lite-latest is over its quota: You exceeded your current quota, please check your plan and billing details. For more information on this erro"
+   ],
+   "event": "schedule",
+   "models": [
+    "gemini-3.5-flash-lite",
+    "gemini-3.1-flash-lite",
+    "gemini-3.1-flash-lite-preview",
+    "gemini-2.5-flash-lite",
+    "gemini-flash-lite-latest"
+   ],
+   "note": "stopped: the free models are over their quota; the rest waits for the next run"
   }
  ]
 }
