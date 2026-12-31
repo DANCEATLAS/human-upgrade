@@ -1,10 +1,12 @@
 name: human-upgrade
-# Reads full transcripts of a podcast once a day with a free model and saves ENCRYPTED results under data/.
+# Reads full transcripts of a podcast (written, or heard from the audio) with free models and saves ENCRYPTED results under data/.
 # No transcript is stored. A change to the code starts one short test run by itself.
 on:
   schedule:
     - cron: "30 20 * * *"
     - cron: "30 8 * * *"   # a second run each day: the older episodes are many
+    - cron: "30 2 * * *"   # a third and a fourth: when the fast model's day quota is used up, the free helper models read on
+    - cron: "30 14 * * *"
   workflow_dispatch:
     inputs:
       max_episodes:
@@ -32,6 +34,8 @@ jobs:
     timeout-minutes: 150
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: main   # always the newest commit: a run that waited behind another one must start from that one's saved results
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
@@ -40,7 +44,8 @@ jobs:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           HU_MAX_EPISODES: ${{ github.event.inputs.max_episodes || '' }}
           HU_MAX_CALLS: ${{ github.event.inputs.max_calls || '' }}
-          HU_ONLY: ${{ github.event_name == 'push' && '1463,1464' || github.event.inputs.only || '' }}
+          HU_ONLY: ${{ github.event.inputs.only || '' }}   # after an upload the code itself chooses its test episodes
+          HU_READERS: flash-lite,gemma   # the fast free model first; when its quota is over, the two free helper models, in turn
         run: python extract.py
       - name: save results
         if: always()
