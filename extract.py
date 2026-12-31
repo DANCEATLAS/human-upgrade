@@ -63,6 +63,7 @@ MAX_CALLS = int(os.environ.get("HU_MAX_CALLS") or 800)
 MAX_MINUTES = int(os.environ.get("HU_MAX_MINUTES") or 125)  # the job itself is cut at 150
 ONLY = [s.strip() for s in (os.environ.get("HU_ONLY") or "").split(",") if re.fullmatch(r"[0-9a-z-]{1,12}", s.strip())]
 # after an upload of this file: one episode I read myself, one whose host was once mistaken, one with no speaker names
+AGAIN = {"1259": 6}           # 31 Dec 2026: its page writes the transcript's address twice; read_episode now repairs that. Up to 6 failures.
 PUSH_TEST = ["t1463", "26", "f1519"]   # audio: one episode I also read by hand, a long one (two pieces), a short one
 # episodes whose host I checked by hand: the start of the title -> the label that is Dave Asprey
 SPEAKER_FIX = {"1413.": "Speaker 2"}      # the guest there is also called Dave
@@ -71,7 +72,8 @@ if os.environ.get("GITHUB_EVENT_NAME") == "push":
     ONLY = PUSH_TEST
 READERS = [x.strip() for x in (os.environ.get("HU_READERS") or "flash-lite").split(",") if x.strip()]   # families of free models, in order
 FEED = "https://rss.art19.com/human-upgrade"
-PIECE_SECONDS = 3300          # 55 minutes of audio in one request: 82,500 tokens of the 100,000 a minute the free model allows
+PIECE_SECONDS = 3300          # 55 minutes of audio in one request: 82,500 of the 100,000 tokens a minute that are free, and 13 MB at
+                              # 32 kbit/s, the sound quality the check of 27 Dec was made with (a request holds 20 MB at most)
 SMALL_PIECE = 1440            # the fallback when a long request is refused
 OVERLAP_SECONDS = 120         # two pieces share two minutes, so the voices of one can be told in the other
 CHUNK_CHARS = 11000
@@ -253,6 +255,10 @@ class QuotaOver(RuntimeError):
     """Every free model is over its quota for now: stop the run, nothing failed."""
 
 
+class Busy(QuotaOver):
+    """The free helper models answer "high demand" again and again: stop the run, nothing failed."""
+
+
 class Budget(RuntimeError):
     """The run's own ceiling on calls was reached."""
 
@@ -378,8 +384,8 @@ def choose(eps, state):
     skip |= {k for k in state["no_transcript"] if eps.get(k, {}).get("src") != "audio"}   # no text, but its audio can be read
     # a page the index found no transcript on is not an episode we can read
     left = [k for k, v in eps.items() if k not in skip and v.get("src", "?") != ""]
-    # an episode that failed three times waits for a person to look
-    left = [k for k in left if state["failed"].get(k, 0) < 3]
+    # an episode that failed three times waits for a person to look; AGAIN: the person looked and repaired the cause
+    left = [k for k in left if state["failed"].get(k, 0) < 3 or (k in AGAIN and state["failed"].get(k, 0) < AGAIN[k])]
     # the newest first: what Dave says now counts more than what he said years ago; unknown dates are new pages
     left.sort(key=lambda k: (eps[k].get("date") or "9999", k), reverse=True)
     head = left[:40]
@@ -397,6 +403,9 @@ def read_episode(ep, scribe=None):
         page = http_get(ep["url"]).decode("utf-8", "replace")
         ep["title"], ep["date"], ep["src"], ep["link"] = probe(page, ep["url"])
         time.sleep(2)
+    k = str(ep.get("link") or "").rfind("https://")
+    if k > 0 and "daveasprey.com" in ep["link"][k:]:
+        ep["link"] = ep["link"][k:]           # the page wrote the address twice ("https://daveasphttps://daveasprey.com/..."): the last is the real one
     if ep["src"] == "docx":
         return docx_paras(http_get(ep["link"], timeout=120))
     if ep["src"] == "html":
@@ -813,8 +822,28 @@ class Gemini:
     def budget_left(self):
         return MAX_CALLS - self.calls
 
+    def order(self):
+        """The models to ask, in turn. The fast ones first, as listed. Among the paced helpers the one that has waited longest:
+        two helpers share the work, each at its own pace, so together they answer twice as often."""
+        alive = [m for m in self.models if m not in self.dead]
+        return [m for m in alive if not self.gap(m)] + sorted((m for m in alive if self.gap(m)), key=lambda m: self.last.get(m, 0))
+
     def ask(self, prompt):
-        for model in self.models:
+        """One question. When only the helpers are left and all of them are busy, it waits and asks again, twice; after that
+        the run stops (Busy) and the episode waits for the next run: nothing is counted as failed."""
+        for wait in (45, 90, 0):
+            try:
+                return self._ask(prompt)
+            except Busy:
+                if not wait:
+                    self.note("the helper models stayed busy: the run stops here")
+                    raise
+                log("  the helper models are busy; asking again in %d s" % wait)
+                time.sleep(wait)
+
+    def _ask(self, prompt):
+        busy = set()
+        for model in self.order():
             if model in self.dead:
                 continue
             for attempt in (1, 2, 3, 4):
@@ -864,6 +893,10 @@ class Gemini:
                         self.dead.add(model)
                         self.note(model, "is over its quota:", why[:110])
                         break
+                    if e.code >= 500 and self.gap(model):
+                        busy.add(model)                # a helper under high demand: the other helper is asked, not this one again
+                        wait = 2
+                        break
                     if e.code >= 500 and attempt < 3:
                         wait = 20
                         continue
@@ -887,6 +920,9 @@ class Gemini:
                     time.sleep(wait)
         if all(m in self.dead for m in self.models):
             raise QuotaOver("every free model is over its quota or refused")
+        alive = [m for m in self.models if m not in self.dead]
+        if busy and all(m in busy for m in alive):
+            raise Busy("the free helper models are busy")
         raise RuntimeError("no free model gave a usable answer")
 
 
@@ -1292,16 +1328,22 @@ def main():
             title = ep.get("title") or ep["url"]
             try:
                 who, how = name_speakers(llm, title, paras)
-                if (ep.get("heard") or {}).get("doubt"):
-                    how = "UNSURE: a voice could not be followed through the whole audio; " + how
-                elif who.get(NO_VOICE) == "DAVE":
-                    how = "UNSURE: the host was told from speech that has no voice label; " + how
+                heard = ep.get("heard") or {}
+                host = next((lab for lab, role in who.items() if role == "DAVE"), "")
+                if heard.get("gaps") or re.match(r"p\d+/", host) or host == NO_VOICE:
+                    # two pieces shared no words, much speech has no voice label, or the voice named as Dave is not one of the first
+                    # piece's voices: his lines cannot be told through the whole episode
+                    how = "UNSURE: the host's voice could not be followed through the whole audio; " + how
+                elif heard.get("doubt"):
+                    # a later piece holds a voice of its own (an advert, a second guest): Dave's voice itself was followed
+                    how = "a later piece of the audio has a voice of its own; " + how
                 text = render(paras, who)
                 items, principles, used, bad, nparts = extract(llm, title, text, sn, labelled=bool(who))
                 if not bad:
                     items = canon(items, names)
-            except QuotaOver:
-                run["note"] = "stopped: the free models are over their quota; the rest waits for the next run"
+            except QuotaOver as e:
+                run["note"] = ("stopped: the free helper models are busy; the rest waits for the next run" if isinstance(e, Busy) else
+                               "stopped: the free models are over their quota; the rest waits for the next run")
                 break
             except Budget:
                 run["note"] = "stopped: the ceiling on calls for this run"
@@ -1417,7 +1459,7 @@ def audio_seconds(exe, src):
 def cut(exe, src, start, seconds, out):
     """One piece of the audio as a small mono file: speech needs no more, and it fits in one request."""
     subprocess.run([exe, "-nostdin", "-loglevel", "error", "-y", "-ss", str(start), "-t", str(seconds), "-i", str(src),
-                    "-ac", "1", "-ar", "16000", "-b:a", "24k", "-f", "mp3", str(out)], check=True, capture_output=True, timeout=900)
+                    "-ac", "1", "-ar", "16000", "-b:a", "32k", "-f", "mp3", str(out)], check=True, capture_output=True, timeout=900)
     return Path(out).stat().st_size
 
 
@@ -1443,11 +1485,13 @@ class Scribe:
 
     def __init__(self, key, errors):
         self.key, self.errors = key, errors
-        self.calls, self.dead, self.free_at, self.small = 0, set(), 0.0, False
+        self.calls, self.dead, self.sent, self.small = 0, set(), [], False       # sent: (when, tokens) of the last requests
         code, ans, why = call("%s/models?pageSize=200" % API, key, timeout=60)
         names = [m.get("name", "").split("/")[-1] for m in (ans or {}).get("models", [])
                  if "generateContent" in m.get("supportedGenerationMethods", [])]
-        self.models = sorted((n for n in names if "transcribe" in n and "live" not in n), key=lambda n: ("3.5" in n, n))
+        # gemini-transcribe-1: 300 requests a day and 100,000 tokens a minute are free. gemini-3.5-transcribe is left out: its free
+        # limit is 10,000 tokens a minute, which is less than seven minutes of audio, so it cannot take a piece of an episode
+        self.models = sorted(n for n in names if re.fullmatch(r"gemini-transcribe-\d+", n))
         if not self.models:
             self.note("no transcription model is listed:", code, why[:100])
 
@@ -1457,20 +1501,31 @@ class Scribe:
         if len(self.errors) < 40:
             self.errors.append(msg)
 
+    def wait_for_room(self, tokens, now=None, limit=95000, window=62):
+        """How long to wait so that this request and those of the last minute stay under the free 100,000 tokens a minute.
+        Audio counts 25 tokens a second: two 55-minute pieces can never go out within one minute."""
+        now = time.time() if now is None else now
+        self.sent = [(t, n) for t, n in self.sent if now - t < window]
+        wait, used = 0.0, sum(n for _, n in self.sent)
+        for t, n in sorted(self.sent):          # the oldest requests leave the minute first
+            if used + tokens <= limit:
+                break
+            wait, used = t + window - now, used - n
+        return max(0.0, wait)
+
     def hear(self, path, seconds):
         """One piece of audio -> ([(voice label, words)], the model). TooLong when the model refuses the piece's length."""
+        tokens = int(seconds * 25) + 200
         body = {"contents": [{"parts": [{"inlineData": {"mimeType": "audio/mp3", "data": base64.b64encode(Path(path).read_bytes()).decode()}}]}],
                 "generationConfig": {"audioTranscriptionConfig": {"diarization": True, "languageCodes": ["en-US"]}}}
         for model in self.models:
             if model in self.dead:
                 continue
             for attempt in (1, 2, 3, 4):
-                if time.time() < self.free_at:
-                    time.sleep(self.free_at - time.time())
+                time.sleep(self.wait_for_room(tokens))
                 self.calls += 1
-                began = time.time()
+                self.sent.append((time.time(), tokens))
                 code, ans, why = call("%s/models/%s:generateContent" % (API, model), self.key, body=body)
-                self.free_at = began + max(3.0, seconds * 0.017)     # 25 tokens a second of audio; 100,000 tokens a minute are free
                 if code == 200:
                     cand = ((ans or {}).get("candidates") or [{}])[0]
                     segs = [(str((p.get("audioTranscription") or {}).get("speakerLabel") or NO_VOICE)[:12],
@@ -1566,7 +1621,7 @@ def stitch(prev, cur, tag):
         n += k
         if text:
             out.append((same.get(lab, "%s/%s" % (tag, lab)), text))
-    return out, len(loose) + (0 if blocks else 1)
+    return out, len(loose), (0 if blocks else 1)
 
 
 def bits(text, n):
@@ -1603,24 +1658,25 @@ def as_paras(pieces):
 
 
 def hear_all(exe, src, total, limit, scribe, tmp):
-    if limit == PIECE_SECONDS and total <= PIECE_SECONDS + 540:      # up to 64 minutes in one request: one set of voice labels
+    if limit == PIECE_SECONDS and total <= PIECE_SECONDS + 180:      # up to 58 minutes in one request: one set of voice labels
         spans = [(0, total + 5)]
     else:
         n = -(-total // (limit - OVERLAP_SECONDS))
         step = total / n
         spans = [(int(i * step), int(step) + OVERLAP_SECONDS) for i in range(n)]
-    out, doubt, model = [], 0, ""
+    out, doubt, gaps, model = [], 0, 0, ""
     for i, (start, length) in enumerate(spans):
         piece = Path(tmp) / ("piece%d.mp3" % i)
         cut(exe, src, start, length, piece)
         segs, model = scribe.hear(piece, min(length, max(1, total - start)))
         if out:
-            segs, unsure = stitch(out[-1][2], segs, "p%d" % (i + 1))
+            segs, unsure, gap = stitch(out[-1][2], segs, "p%d" % (i + 1))
             doubt += unsure
+            gaps += gap
             start += OVERLAP_SECONDS
             length -= OVERLAP_SECONDS
         out.append((start, length, segs))
-    return out, doubt, model
+    return out, doubt, gaps, model
 
 
 def listen(ep, scribe):
@@ -1639,7 +1695,7 @@ def listen(ep, scribe):
             raise RuntimeError("the audio file is too short or was not understood")
         for limit in ([SMALL_PIECE] if scribe.small else [PIECE_SECONDS, SMALL_PIECE]):
             try:
-                pieces, doubt, model = hear_all(exe, src, total, limit, scribe, tmp)
+                pieces, doubt, gaps, model = hear_all(exe, src, total, limit, scribe, tmp)
                 break
             except TooLong as e:
                 scribe.small = True
@@ -1650,8 +1706,8 @@ def listen(ep, scribe):
     chars = sum(len(b) for _, _, b in paras)
     blank = sum(len(b) for _, lab, b in paras if lab == NO_VOICE)
     if blank * 50 > chars:                    # more than 2% of the speech has no voice label: who said what is not sure here
-        doubt += 1
-    ep["heard"] = {"model": model, "pieces": len(pieces), "seconds": total, "bytes": size, "doubt": doubt, "no_label": blank,
+        gaps += 1
+    ep["heard"] = {"model": model, "pieces": len(pieces), "seconds": total, "bytes": size, "doubt": doubt, "gaps": gaps, "no_label": blank,
                    "voices": len({lab for _, lab, _ in paras if lab}), "chars": chars}
     return paras
 

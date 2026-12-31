@@ -1,5 +1,5 @@
 {
-"built": "2026-12-27",
+"built": "2026-12-27 (+1215, 1216 on 31 Dec: their pages link the transcript of 1214)",
 "episodes": {
 "10": {
 "date": "2011-11-08",
@@ -5454,6 +5454,20 @@
 "test": true,
 "title": "How Much HEAT Does Your Body Really Need? : 1593",
 "url": "https://daveasprey.com/1463-sunlighten/"
+},
+"1215": {
+"guid": "gid://art19-episode-locator/V0/Leidae9J3tFAdE7peFC9mDy_E785pm-mrBaeV63wawc",
+"title": "Steroids, Gene Therapy, Peptides: The Future of ENHANCED Sports with Aron D’Souza : 1215",
+"date": "2024-10-24",
+"dur": 4059,
+"url": "https://daveasprey.com/1215-enhanced-games/"
+},
+"1216": {
+"guid": "gid://art19-episode-locator/V0/Wy683I9lhUr7PtZnKVq18-xViSwN3qnCnQlsgHDYg_U",
+"title": "How to DETOX Like a Pro! Phosphatidylcholine, Tudca, and Butyrate for Maximum Cellular Cleansing : 1216",
+"date": "2024-10-25",
+"dur": 3869,
+"url": "https://daveasprey.com/1216-bodybio/"
 }
 }
 }
