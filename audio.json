@@ -1,4 +1,92 @@
 {
+"again": [
+"1127",
+"1133",
+"1134",
+"1135",
+"1136",
+"1137",
+"1138",
+"1139",
+"1140",
+"1141",
+"1142",
+"1143",
+"1144",
+"1145",
+"1146",
+"1148",
+"1149",
+"1150",
+"1151",
+"1152",
+"1153",
+"1154",
+"1155",
+"1156",
+"1157",
+"1158",
+"1159",
+"1160",
+"1161",
+"1162",
+"1163",
+"1164",
+"1165",
+"1166",
+"1167",
+"1168",
+"1169",
+"1170",
+"1171",
+"1172",
+"1173",
+"1174",
+"1175",
+"1176",
+"1177",
+"1178",
+"1179",
+"1180",
+"1181",
+"1182",
+"1183",
+"1184",
+"1185",
+"1186",
+"1187",
+"1188",
+"1189",
+"1190",
+"1191",
+"1192",
+"1193",
+"1194",
+"1195",
+"1196",
+"1197",
+"1198",
+"1199",
+"1200",
+"1201",
+"1202",
+"1203",
+"1204",
+"1205",
+"1206",
+"1207",
+"1211",
+"1213",
+"1229",
+"1255",
+"1260",
+"1348",
+"1352",
+"1361",
+"1445",
+"1446",
+"1448"
+],
 "built": "2026-12-27 (+1215, 1216 on 31 Dec: their pages link the transcript of 1214)",
 "episodes": {
 "10": {
@@ -203,6 +291,20 @@
 "guid": "efa25aa4266254c3ce495b3bfbfdf518",
 "title": "#121 Brian Rose from London Real: It’s About the Journey",
 "url": "https://daveasprey.com/121-brian-rose-from-london-real-its-about-the-journey/"
+},
+"1215": {
+"date": "2024-10-24",
+"dur": 4059,
+"guid": "gid://art19-episode-locator/V0/Leidae9J3tFAdE7peFC9mDy_E785pm-mrBaeV63wawc",
+"title": "Steroids, Gene Therapy, Peptides: The Future of ENHANCED Sports with Aron D’Souza : 1215",
+"url": "https://daveasprey.com/1215-enhanced-games/"
+},
+"1216": {
+"date": "2024-10-25",
+"dur": 3869,
+"guid": "gid://art19-episode-locator/V0/Wy683I9lhUr7PtZnKVq18-xViSwN3qnCnQlsgHDYg_U",
+"title": "How to DETOX Like a Pro! Phosphatidylcholine, Tudca, and Butyrate for Maximum Cellular Cleansing : 1216",
+"url": "https://daveasprey.com/1216-bodybio/"
 },
 "122": {
 "date": "2014-05-16",
@@ -5454,20 +5556,3468 @@
 "test": true,
 "title": "How Much HEAT Does Your Body Really Need? : 1593",
 "url": "https://daveasprey.com/1463-sunlighten/"
+}
 },
-"1215": {
-"guid": "gid://art19-episode-locator/V0/Leidae9J3tFAdE7peFC9mDy_E785pm-mrBaeV63wawc",
-"title": "Steroids, Gene Therapy, Peptides: The Future of ENHANCED Sports with Aron D’Souza : 1215",
-"date": "2024-10-24",
-"dur": 4059,
-"url": "https://daveasprey.com/1215-enhanced-games/"
+"fallback": {
+"1000": {
+"dur": 3348,
+"guid": "gid://art19-episode-locator/V0/gwebC8Vq6_L-xj5_EZnt9_qCKZb3gwKFR5LtxgI7NOE"
 },
-"1216": {
-"guid": "gid://art19-episode-locator/V0/Wy683I9lhUr7PtZnKVq18-xViSwN3qnCnQlsgHDYg_U",
-"title": "How to DETOX Like a Pro! Phosphatidylcholine, Tudca, and Butyrate for Maximum Cellular Cleansing : 1216",
-"date": "2024-10-25",
-"dur": 3869,
-"url": "https://daveasprey.com/1216-bodybio/"
+"1001": {
+"dur": 2999,
+"guid": "gid://art19-episode-locator/V0/PctxJbfUNFfEQlIqNpnoNn1XyemQisfkTztatHG2dKM"
+},
+"1002": {
+"dur": 2925,
+"guid": "gid://art19-episode-locator/V0/9ujQd76rigQFzRWNhXhXIB8ohQ7NnDny0DJtjNE7mF8"
+},
+"1003": {
+"dur": 3679,
+"guid": "gid://art19-episode-locator/V0/sc19RVMp6uc4ONIxfuYNNVlk-XFTUl8JKSW0DbJTfsA"
+},
+"1004": {
+"dur": 2663,
+"guid": "gid://art19-episode-locator/V0/R14rtEgUJhZDJXAVaJ2o9kUDjSXAx8fQ9O1RXzyPLKs"
+},
+"1005": {
+"dur": 3847,
+"guid": "gid://art19-episode-locator/V0/ltZqY5lMXdfR8Ewk2c1AIRacOqyeq65E7nKZD0b08Mo"
+},
+"1006": {
+"dur": 1725,
+"guid": "gid://art19-episode-locator/V0/sQMvowADWBXZ04HwSD4x1IbA-PAiLNnhPrP5iICTU8k"
+},
+"1007": {
+"dur": 3726,
+"guid": "gid://art19-episode-locator/V0/kpo3DRiVUCIqsBMhyZWRaVfRBkdHRCzur5m53T4GQg4"
+},
+"1008": {
+"dur": 3113,
+"guid": "gid://art19-episode-locator/V0/S5VVymKERJguXy4Sbg3P3SKzXjXBkQcwHvRoEHWm2l0"
+},
+"1009": {
+"dur": 1926,
+"guid": "gid://art19-episode-locator/V0/K2r5pVBNOmc3cAgNtG_ZIkQ1oDN2nE04hwDvb-Gia2w"
+},
+"1010": {
+"dur": 4387,
+"guid": "gid://art19-episode-locator/V0/eHhIQcRASkJGlO_VgV9vD8rQ2l-qvAqrEaMDX5-F1Oc"
+},
+"1011": {
+"dur": 3752,
+"guid": "gid://art19-episode-locator/V0/T7AiwE2dvE9XYieKfYpm6Gm1i39BAgK7aeCGOenXwA4"
+},
+"1012": {
+"dur": 3326,
+"guid": "gid://art19-episode-locator/V0/ja1ERepDDfX1YMF_s3vJhbp6xetpQi3OSuM8YUlAFSM"
+},
+"1013": {
+"dur": 3958,
+"guid": "gid://art19-episode-locator/V0/3klfuZJeCBQPURxzxMPK6y9nM_F3ziStetmTLSX-Tm4"
+},
+"1014": {
+"dur": 3668,
+"guid": "gid://art19-episode-locator/V0/BbMAQao3rjY5oMa6lOj_QOhmdVscuMiljntrqgPbmhU"
+},
+"1015": {
+"dur": 3376,
+"guid": "gid://art19-episode-locator/V0/4BaTapdPZaHb8pHFS75QXqzhJekis_NPrvFYrNi7lLA"
+},
+"1016": {
+"dur": 3530,
+"guid": "gid://art19-episode-locator/V0/HW-mKPiXog7G4b0Adfg-asDSSPYL_sRJJflhkUxZzC8"
+},
+"1017": {
+"dur": 4949,
+"guid": "gid://art19-episode-locator/V0/lpW485STXrN0fC8AL88-KaZFD0KA7CFm6DdzeMJHs2k"
+},
+"1018": {
+"dur": 2672,
+"guid": "gid://art19-episode-locator/V0/LPXg1yrhujPGu8JoHWA7BK6v-jQBIUNCrQIsEPi0wIE"
+},
+"1019": {
+"dur": 5194,
+"guid": "gid://art19-episode-locator/V0/r8qzMeEOsbGIl-o57zTy1yhC6d9E-Y5FusTFmHv9yo8"
+},
+"1020": {
+"dur": 2120,
+"guid": "gid://art19-episode-locator/V0/jJyfVqRWJlgivt8QhxGnXxJ4Shm_xDoqN1AaA8YV5XQ"
+},
+"1021": {
+"dur": 1983,
+"guid": "gid://art19-episode-locator/V0/2gPM30p6vXp50dNlqPkyNfRthY8lpJ0oG2iphMYSuKg"
+},
+"1023": {
+"dur": 1871,
+"guid": "gid://art19-episode-locator/V0/kwcZ28AsUK3Vt4agTw_TYP3SMPPh0x5ffnNQmZ6_LUg"
+},
+"1024": {
+"dur": 3432,
+"guid": "gid://art19-episode-locator/V0/2XJgGGJY394oYTrNwEwIuNTKhOkUThw2UrPKvLdAM14"
+},
+"1025": {
+"dur": 5469,
+"guid": "gid://art19-episode-locator/V0/1YIjZCgKW6ZMyHggGDOXnjNSAVE3JCi8s9IiSETHW20"
+},
+"1026": {
+"dur": 4012,
+"guid": "gid://art19-episode-locator/V0/_YIAUOFa1nh_ySQWelX8ipuilL7fvS-WwbNBuXIPTiQ"
+},
+"1027": {
+"dur": 3625,
+"guid": "gid://art19-episode-locator/V0/t95ZavXpw82lG2GSTbyzTrkppwtb_eUoa0wFZBPimkg"
+},
+"1028": {
+"dur": 1979,
+"guid": "gid://art19-episode-locator/V0/YbGVvy93KM_SWyRQKQHSzr4c2qCyuUMOyQm1w22B__M"
+},
+"1029": {
+"dur": 3074,
+"guid": "gid://art19-episode-locator/V0/nLdgx_iVVCkF6obcz_CVoxu-qnBkfBPxYxanXitHyiM"
+},
+"1030": {
+"dur": 4441,
+"guid": "gid://art19-episode-locator/V0/ifmzqeBYaHdYUUTLe6Ofd0yYKmWB-SvDKL4Yh_wH9LQ"
+},
+"1031": {
+"dur": 2594,
+"guid": "gid://art19-episode-locator/V0/7zENu0wUcVXxxft10vcq_63EDz9iKsIeMrIaged2D2A"
+},
+"1032": {
+"dur": 3270,
+"guid": "gid://art19-episode-locator/V0/1IXYitLmwubjhghO84LKKTF_EbmjtECgRDgOfFuuzUY"
+},
+"1033": {
+"dur": 2534,
+"guid": "gid://art19-episode-locator/V0/0PYuwaAANH5C2MXE8wKkKqVhS7I5ml9ciEbLUgBTBfk"
+},
+"1034": {
+"dur": 4194,
+"guid": "gid://art19-episode-locator/V0/EEJXA8EzCp1nxWsjizsrm1cgwq83XjhtvzwHUbIMCvQ"
+},
+"1035": {
+"dur": 3508,
+"guid": "gid://art19-episode-locator/V0/Bd_6enG-Ydvo9PcP4_Rd4ADnOyfS6xR6Ydu9DD9ysjI"
+},
+"1037": {
+"dur": 4193,
+"guid": "gid://art19-episode-locator/V0/Q49IrJGOW1raqiQb43HAzIZoSIziZ5fSQyJQ0nakYps"
+},
+"1038": {
+"dur": 2106,
+"guid": "gid://art19-episode-locator/V0/MGkLqAoirbcH1RoOYT8q6Oy3H3NIeoSRiP2OKueHyG4"
+},
+"1039": {
+"dur": 3641,
+"guid": "gid://art19-episode-locator/V0/OtvHrb-3cBQzI9N9JQWng04ZKPdThxHy0-Jpjv5fe4E"
+},
+"1040": {
+"dur": 3635,
+"guid": "gid://art19-episode-locator/V0/vPQD6yAN1bjQbhNYNZYcTcCua8y8YaEe-SNCcmaZIb0"
+},
+"1041": {
+"dur": 1851,
+"guid": "gid://art19-episode-locator/V0/yETS0ybmy3m1duWiSQSwIGnU1zVHWpYivsIQIual3dA"
+},
+"1042": {
+"dur": 3261,
+"guid": "gid://art19-episode-locator/V0/VUZ2_DtULZJAoDWI7rBg3P6f-kfG6MBDOAxWl-wWdBY"
+},
+"1043": {
+"dur": 3958,
+"guid": "gid://art19-episode-locator/V0/qsXzNOrBjh0r__etKaE5wTKdJfh0VAUuLqJrAF92Wus"
+},
+"1044": {
+"dur": 3832,
+"guid": "gid://art19-episode-locator/V0/HEP-f0_4IDhirnmgQH0j3qJ-iscm8cKsoXv68PjBSKU"
+},
+"1045": {
+"dur": 4018,
+"guid": "gid://art19-episode-locator/V0/ksFNXIURQYtaFeTvDHwmJFg6XN4xCQcOKMD5k9wg1fk"
+},
+"1046": {
+"dur": 2654,
+"guid": "gid://art19-episode-locator/V0/i9fQ1H0BoOUVUeeZ9chzi8pUCJMovmQvORjaq2hCvmg"
+},
+"1047": {
+"dur": 3534,
+"guid": "gid://art19-episode-locator/V0/pkmPTeKtHNQn5YFOgLqJBoyuhVSi49HE7XboW0Wme7A"
+},
+"1048": {
+"dur": 1980,
+"guid": "gid://art19-episode-locator/V0/VAP4-4WQ1iaXPkWIdDwm6hnUZUJJJWVAP06NzyAtbIs"
+},
+"1050": {
+"dur": 2404,
+"guid": "gid://art19-episode-locator/V0/W43_GxVNU9Gqp579vhenqj7f4a1-rk6cy0aczw5LOHw"
+},
+"1051": {
+"dur": 2150,
+"guid": "gid://art19-episode-locator/V0/g8VmNpgWjkd2m51siO-wzSvpvYc6EBo_I94c0pRlmKU"
+},
+"1052": {
+"dur": 2981,
+"guid": "gid://art19-episode-locator/V0/PzruKG81WYMLN98eacqH8f8KgKB8h6cMlE0dWnJoqCA"
+},
+"1054": {
+"dur": 2893,
+"guid": "gid://art19-episode-locator/V0/B2Yqx-P4kCg1Cn1VwIUXxV3VSmURxA-jrbCCMQr04GE"
+},
+"1055": {
+"dur": 3305,
+"guid": "gid://art19-episode-locator/V0/_h19gzTlGFXUjLDBdwm-YMBUtNvPn2OKwYjI5be2OaU"
+},
+"1058": {
+"dur": 4314,
+"guid": "gid://art19-episode-locator/V0/Vi49jgqh7JPoNCEbmnREZLEZc346URe3RIbGPRXiWQU"
+},
+"1063": {
+"dur": 4415,
+"guid": "gid://art19-episode-locator/V0/OA1DyW0ADalGpStikzHGfv6TgTyxJuDQ3tnlojTkl4Q"
+},
+"1066": {
+"dur": 4170,
+"guid": "gid://art19-episode-locator/V0/tpQ1-TOfP66L-OPL3TczHZab4ELCVduxGm9Ps953Jdg"
+},
+"1069": {
+"dur": 2705,
+"guid": "gid://art19-episode-locator/V0/pdwZ5mTML6CgKIHj1rQcSzT5iqnQ0oJGeVJaGN-mqRw"
+},
+"1070": {
+"dur": 3343,
+"guid": "gid://art19-episode-locator/V0/su-uUAJeCl1Sbr0GZCpsp6OhKDPhPVJra6-4lh3OgFc"
+},
+"1071": {
+"dur": 2591,
+"guid": "gid://art19-episode-locator/V0/7-xoccIFcPv0TCQWGJKdx_5VwcXa09dSabJaVsYYofo"
+},
+"1074": {
+"dur": 6432,
+"guid": "gid://art19-episode-locator/V0/E_5CMbKsvQqtI7PY2re2twr77G8h3TX75lfAe4fnjHM"
+},
+"1075": {
+"dur": 3172,
+"guid": "gid://art19-episode-locator/V0/DIWx31Sh1VLj36H_ZILSwkwADwb0Iyc6-e0cyMrIrY8"
+},
+"1076": {
+"dur": 2391,
+"guid": "gid://art19-episode-locator/V0/HKkPshcY4RSbWAqsyzvysRCYmwdrLVZhz71urtQvOLs"
+},
+"1078": {
+"dur": 5256,
+"guid": "gid://art19-episode-locator/V0/ru9HNN5wAgTX0W4AvwL8ZPT7DsPAe4UgWkpYlCXohw0"
+},
+"1080": {
+"dur": 2788,
+"guid": "gid://art19-episode-locator/V0/1vx4wBLAYiUH4uqBjzMC44DIJO_Pk4TVhkn_FJw6MKE"
+},
+"1081": {
+"dur": 3449,
+"guid": "gid://art19-episode-locator/V0/uVQ5YV9071crLTmAC1986GN263grvZ3Z4FJaHzZLQN0"
+},
+"1082": {
+"dur": 4452,
+"guid": "gid://art19-episode-locator/V0/M6LZgRqT2mCP8XBsuzHJGskaqeP-j-zAZrY3eZ5klKE"
+},
+"1083": {
+"dur": 4244,
+"guid": "gid://art19-episode-locator/V0/6GonHwRt_gPAF3YD604yhGIiDcGjnPL4A2G2cRoAeYs"
+},
+"1084": {
+"dur": 3799,
+"guid": "gid://art19-episode-locator/V0/S0pmyvOuOqSNNBTVJwJoqMyW0mLuFaYuE2pZ-PHIpjQ"
+},
+"1085": {
+"dur": 3138,
+"guid": "gid://art19-episode-locator/V0/lNygAoVx5mhvnFRvZ6NxA2bUzKgP4ZoCe3rDem5LMro"
+},
+"1086": {
+"dur": 4197,
+"guid": "gid://art19-episode-locator/V0/dE6kNwa4dG3kQxMyvh-XbbcuXI-JpmQeFoQOXAKBKmc"
+},
+"1087": {
+"dur": 3788,
+"guid": "gid://art19-episode-locator/V0/83JgvqXZXu7Zr6J6M3ses7wykzNsTf8r2prnWvBCe78"
+},
+"1088": {
+"dur": 3024,
+"guid": "gid://art19-episode-locator/V0/71e8QvciriGEzboxuJvH8IqqTJHH_A7tbcA0dH-WEu4"
+},
+"1089": {
+"dur": 4381,
+"guid": "gid://art19-episode-locator/V0/u0H_oCC35GJLEs6F-yoNO7qw4QdooQXzHf6AV1878kE"
+},
+"1090": {
+"dur": 4716,
+"guid": "gid://art19-episode-locator/V0/BUTN2on-Z76Rw2VVTLUuWxQige7WdJLwsWeW1wNVomo"
+},
+"1091": {
+"dur": 5181,
+"guid": "gid://art19-episode-locator/V0/FbO9fPrXHJg_4fuvyrKG5zT1l4om5glr6M_q1uv8X4k"
+},
+"1092": {
+"dur": 3648,
+"guid": "gid://art19-episode-locator/V0/hUJ-ueuMX23OFz1g3wDUFRJGsnuUbSUDLnMrHRE-L5I"
+},
+"1093": {
+"dur": 4421,
+"guid": "gid://art19-episode-locator/V0/nabm1i6b9OTb5X2AzOKp5di2gheKMHYGM7CF4s9erLI"
+},
+"1094": {
+"dur": 4559,
+"guid": "gid://art19-episode-locator/V0/aQHvsZDBiUchgA9G8gDa33Wcwn33VhA_b8qK-sZ4U-E"
+},
+"1095": {
+"dur": 3323,
+"guid": "gid://art19-episode-locator/V0/a-x0lZ6qH0ly9Dzq-EXWy7Utf46uKfPTKBG7yTSfpE8"
+},
+"1097": {
+"dur": 3871,
+"guid": "gid://art19-episode-locator/V0/WZ61Y30n42fZrcN6sXLsy0XMP2Kkb3jlrfJt5vltbZg"
+},
+"1098": {
+"dur": 6645,
+"guid": "gid://art19-episode-locator/V0/a5sy9ab95GSNi2UKUj4vW0H_Bvt9cuYmlwcFOEe0oOE"
+},
+"1099": {
+"dur": 3742,
+"guid": "gid://art19-episode-locator/V0/KbEanuL__6XKpEHAJmmSqWsaZLIO8IT7bu0Y3d4ZXFs"
+},
+"10bb": {
+"dur": 3612,
+"guid": "gid://art19-episode-locator/V0/0AHUCu9yZr7CTEfLp8IBNNMjb-BLSem6sR-mD1rasy4"
+},
+"1100": {
+"dur": 4144,
+"guid": "gid://art19-episode-locator/V0/xjTTP6RiDAdrxR9eOYP1fBVZFyVYPyJuwvGY2cqtt_s"
+},
+"1101": {
+"dur": 4306,
+"guid": "gid://art19-episode-locator/V0/KQ0a3nBsbCiDehPCKS9FLmSmwOUOn9Bdkq9U89pXCCw"
+},
+"1102": {
+"dur": 3831,
+"guid": "gid://art19-episode-locator/V0/KglppO5yUF8yIMb1tvh5-JmZCDyxB-4tz1E9KXHPKC4"
+},
+"1104": {
+"dur": 3438,
+"guid": "gid://art19-episode-locator/V0/tGHiKjX2TqcWdqm-reG4kueldDKmZkWg1YVPIgq3tzY"
+},
+"1105": {
+"dur": 4057,
+"guid": "gid://art19-episode-locator/V0/0AsguG1-Fh6gkmeOCoYFO3BkdwcEISPBkTKsnfL5STg"
+},
+"1106": {
+"dur": 4076,
+"guid": "gid://art19-episode-locator/V0/1QPj0rVsYwREw-HC2_Q8mIwJoagC0O32c0UMn8OT5QI"
+},
+"1107": {
+"dur": 4196,
+"guid": "gid://art19-episode-locator/V0/kh8KH2kCAnHL4vGP3vwBZYvyEuzHAnLqz7GoVw8qQnk"
+},
+"1108": {
+"dur": 5073,
+"guid": "gid://art19-episode-locator/V0/SQ8tYcziz01GZWLK9CmJFTkq4FKmFrqXn8ee-84FJ30"
+},
+"1110": {
+"dur": 4161,
+"guid": "gid://art19-episode-locator/V0/zox9QS4JMj3GBRocdwIe3OIaiUkmtAkUg3s8BA_uKfg"
+},
+"1111": {
+"dur": 4246,
+"guid": "gid://art19-episode-locator/V0/cf0cE32sktRWMqvoN0DljbsOFyzbvX8ZJCt6q65RpPo"
+},
+"1112": {
+"dur": 5058,
+"guid": "gid://art19-episode-locator/V0/7tfW5uOu-E_glWw6bLNWcTUrTA06EqdMbXTC2JFRKAA"
+},
+"1114": {
+"dur": 4335,
+"guid": "gid://art19-episode-locator/V0/c93mmgGTzXHNbNfbuFrVEK1jY-r4VKfFR3JfeGAMeAo"
+},
+"1115": {
+"dur": 5201,
+"guid": "gid://art19-episode-locator/V0/T06H8cZltgIqGwfT-NAn661Kg3EG-D9F0ojGvcWLmcw"
+},
+"1116": {
+"dur": 3846,
+"guid": "gid://art19-episode-locator/V0/qSQmCkol0Cy8JTPXx2hD1BtfEZIXhdBMs1S7Y5uyDTc"
+},
+"1121": {
+"dur": 5134,
+"guid": "gid://art19-episode-locator/V0/LMy5IOK75xP3FW2i3aKrjUkjJS9Ct35RYf6X6aHma_g"
+},
+"1122": {
+"dur": 2485,
+"guid": "gid://art19-episode-locator/V0/YJdcaLJ1O7iJP1YDV2iYyzFOEIdBLhzpkzEHujOwlJw"
+},
+"1123": {
+"dur": 4555,
+"guid": "gid://art19-episode-locator/V0/mHZy5KuconuSOlkD7uXQNpfMAydrbBnqN3QsKFqMD9o"
+},
+"1124": {
+"dur": 3492,
+"guid": "gid://art19-episode-locator/V0/qUAFUSTwd1g27lwJIvEfQuH1noxt0EeUBv7-r85Um6Q"
+},
+"1125": {
+"dur": 4148,
+"guid": "gid://art19-episode-locator/V0/4xvzK09q2xes0RQk_Hsfia90PtsnrnX7eIDvJ0trSis"
+},
+"1126": {
+"dur": 4531,
+"guid": "gid://art19-episode-locator/V0/NNBLRZyazTYquU2I7ejaOIMgWy1Q6X_wd3snD91-yW0"
+},
+"1127": {
+"dur": 4363,
+"guid": "gid://art19-episode-locator/V0/2XoAApV_Lk63Lk7aBdDtYiQDifymuJG2K7vIEWchlgY"
+},
+"1128": {
+"dur": 4558,
+"guid": "gid://art19-episode-locator/V0/4PslKWp1w_aejan-O6CNbS2Wbuss8rKOrT4xTddvNTg"
+},
+"1129": {
+"dur": 4545,
+"guid": "gid://art19-episode-locator/V0/WVE5G0PJmlwOUBdLB8uKx4RcuE0QD7-BWbgLR6s92vY"
+},
+"1130": {
+"dur": 4435,
+"guid": "gid://art19-episode-locator/V0/PnLpBPplq8A977_Gm1hBsp--9iKkQsEThiulbCNG5Fo"
+},
+"1131": {
+"dur": 4316,
+"guid": "gid://art19-episode-locator/V0/4U9QzSOD9MRkrhsmphWU5fxiAk75VNyjS5qWoi5Sdxs"
+},
+"1132": {
+"dur": 3557,
+"guid": "gid://art19-episode-locator/V0/iK1F0ZwSukK-Jw-9yaWO67P8R3jj1qy4UzYwCCojJjg"
+},
+"1133": {
+"dur": 4778,
+"guid": "gid://art19-episode-locator/V0/q_IEmStwco_6UooIYHHYRi291WVpk6F80709p1DXLo0"
+},
+"1134": {
+"dur": 3941,
+"guid": "gid://art19-episode-locator/V0/NMB5HgWInLB-uGZ7iLkSVqytjLZdk-rujEB_3oJ1gi4"
+},
+"1135": {
+"dur": 2606,
+"guid": "gid://art19-episode-locator/V0/2Kt9B1B2g3h0OuvZQFfANfo-iCvMILOVxC9PwyOGL2A"
+},
+"1136": {
+"dur": 3998,
+"guid": "gid://art19-episode-locator/V0/QVHDmyt2aFuYWfXVF2MSqbT0hkfqYi14BXhxux1fixk"
+},
+"1137": {
+"dur": 4565,
+"guid": "gid://art19-episode-locator/V0/HiKNm85Y3RPoNxgE0BbGUPl7c6l92UHWeo-9lg5z0PE"
+},
+"1138": {
+"dur": 4196,
+"guid": "gid://art19-episode-locator/V0/HrDnvfBWkAH8OCSJ1ig8S2snUnc9hhzcrSeoGwJbCDs"
+},
+"1139": {
+"dur": 3741,
+"guid": "gid://art19-episode-locator/V0/CksT6qMAIcdweZYm8RoN8HYOIcsyJTj7cRlC9f7hivY"
+},
+"1140": {
+"dur": 4812,
+"guid": "gid://art19-episode-locator/V0/_fdcgRLFufGyEHVLmpjy2UweNPnUNLSZThsldrFF32U"
+},
+"1141": {
+"dur": 4566,
+"guid": "gid://art19-episode-locator/V0/Y-E9vImAks3skEeE-fFTG1FELg1GspeOF5UFYY6-ja0"
+},
+"1142": {
+"dur": 4637,
+"guid": "gid://art19-episode-locator/V0/PK8xJP7kiUbvf4X9MPrEnc72kDJuk7p0iRvM5nS17Jw"
+},
+"1143": {
+"dur": 3772,
+"guid": "gid://art19-episode-locator/V0/rdVlcUUbjAXjJZsdbEdp1JEEcP3Q_9PdyJKLKeHbO08"
+},
+"1144": {
+"dur": 3891,
+"guid": "gid://art19-episode-locator/V0/khsnRY4xHrq9BH0kv1G0mP8j9RcY9aqOfDTIxS5rq1Y"
+},
+"1145": {
+"dur": 4929,
+"guid": "gid://art19-episode-locator/V0/VHkCpEP00cqmNpJ2zV4aUSNNhF1jeGNFOrazoLxMIuE"
+},
+"1146": {
+"dur": 4352,
+"guid": "gid://art19-episode-locator/V0/41fbz-oofuuQyaCzdfdqtOLnthuJSG5jz3okYJITiVo"
+},
+"1147": {
+"dur": 4355,
+"guid": "gid://art19-episode-locator/V0/n4h3Q--aiG1NQJOr4PXbxG0B3XDmxrSOs6RF8Dar6r8"
+},
+"1148": {
+"dur": 4589,
+"guid": "gid://art19-episode-locator/V0/EbrK38H2W-38-_KpuVXBHCX3xjCjL9y830CDt2m_AT0"
+},
+"1149": {
+"dur": 2872,
+"guid": "gid://art19-episode-locator/V0/L8alhgKyTK93MMl60HYz4SQuJEGuMYymqqhcuIJGapg"
+},
+"1150": {
+"dur": 4755,
+"guid": "gid://art19-episode-locator/V0/KXx8_LM0V-23JW_SDtnvOoaLXtfeMTb3jFtBqIC05AU"
+},
+"1151": {
+"dur": 3938,
+"guid": "gid://art19-episode-locator/V0/lWSHJMTwAVNRxSY_C7hvmHFTTNLi4-O1wJyyozbBjMY"
+},
+"1152": {
+"dur": 4887,
+"guid": "gid://art19-episode-locator/V0/NSmEr8KgYG5wU46oBWKMvyPnORGh65WKad0rSO4gdE0"
+},
+"1153": {
+"dur": 4839,
+"guid": "gid://art19-episode-locator/V0/HQ3Yn1S7-mkXC9tsE_qFe1on9Qb3Ew0Oqbj1cvhp08U"
+},
+"1154": {
+"dur": 6059,
+"guid": "gid://art19-episode-locator/V0/K2hlAZ1N8N6hHnsy5fcSRWgSMleKVbcbcyw1QYpJgHg"
+},
+"1155": {
+"dur": 4078,
+"guid": "gid://art19-episode-locator/V0/L2HEx5T5F8_uJliSaaGnJd1ayZ5Vph-bmNo-m2OzGPg"
+},
+"1156": {
+"dur": 4454,
+"guid": "gid://art19-episode-locator/V0/rs0JLxgfVVQLLm37ce4geWXLuLGHwXSQmLG7AWRCACY"
+},
+"1157": {
+"dur": 5644,
+"guid": "gid://art19-episode-locator/V0/s4xgWeLhVzMsm82MYOUyKjXCfBJkzDEwK9e2bIjJxbI"
+},
+"1158": {
+"dur": 3186,
+"guid": "gid://art19-episode-locator/V0/xySEg5_M6QpGe77gaJLDHSSv1GVbORdyb9KdKYY3eYg"
+},
+"1159": {
+"dur": 4812,
+"guid": "gid://art19-episode-locator/V0/GTr16KAGL8NTbxbL2F-LX-guWjGmZwnBkYBfBkEDY6M"
+},
+"1160": {
+"dur": 4327,
+"guid": "gid://art19-episode-locator/V0/7ML2TZuw1ZHnMdNQJOi8GRZKxwE8bDApbL_QsOev-QM"
+},
+"1161": {
+"dur": 1053,
+"guid": "gid://art19-episode-locator/V0/DYzFl5PJQ4WXBoXZ9CLL9mcTffvw0Hy4t23fmuFrtGo"
+},
+"1162": {
+"dur": 925,
+"guid": "gid://art19-episode-locator/V0/snCq9uuImTYthcnnGhJpfA1dY7ZeR1hgpsOyVgRqweE"
+},
+"1163": {
+"dur": 811,
+"guid": "gid://art19-episode-locator/V0/egnW58H2bfEleohlnPbb8qVpRC4DAuf5KIwatTRgB9o"
+},
+"1164": {
+"dur": 1210,
+"guid": "gid://art19-episode-locator/V0/Wk24-A5ybo0QRAUo3c6FbHCfxsXJn2Cpk2hcJZIhyK8"
+},
+"1165": {
+"dur": 940,
+"guid": "gid://art19-episode-locator/V0/vzwY9LJOsFnsS6QbQJ7rjaFk1feOnHdRwsewwtdUJBk"
+},
+"1166": {
+"dur": 4286,
+"guid": "gid://art19-episode-locator/V0/a0jOJZmJ4NvFUd8XFnurdaSrt5sE0-FVsE0hYG2OPbE"
+},
+"1167": {
+"dur": 4024,
+"guid": "gid://art19-episode-locator/V0/WxbVBnEjA26UcH6qmBL6lbq1V2zvVnD7O0YOKa84-lU"
+},
+"1168": {
+"dur": 6700,
+"guid": "gid://art19-episode-locator/V0/zohNaZApE7Q084jbyg2XgIe6k-bwwIHbnNHqf2OyjQQ"
+},
+"1169": {
+"dur": 3626,
+"guid": "gid://art19-episode-locator/V0/lypP6uaeT8tA5yd5U8j5WjvBFoVV350uX4I3w3RW4Ic"
+},
+"1170": {
+"dur": 2565,
+"guid": "gid://art19-episode-locator/V0/H8gejKFsrPaqd9MMhIsmeDaysT94QUdTxF8-rdfP4zw"
+},
+"1171": {
+"dur": 4366,
+"guid": "gid://art19-episode-locator/V0/f1JHhUD0HsPoQBNtSqbrxxheXXBidIFh-F0kPVx7bAQ"
+},
+"1172": {
+"dur": 3675,
+"guid": "gid://art19-episode-locator/V0/bcvBBT8vCqIOKm4UxKPNDkttsBGQ3kTbx57IlJbI7KQ"
+},
+"1173": {
+"dur": 3916,
+"guid": "gid://art19-episode-locator/V0/hrKXRAWDupFeBsfBcLrf65jX7ABUi107SrQhi7CJi_w"
+},
+"1174": {
+"dur": 4750,
+"guid": "gid://art19-episode-locator/V0/iTo9yasyhyK5TQyivgLapmgxMDN9msgAnad5DM2c6Js"
+},
+"1175": {
+"dur": 3665,
+"guid": "gid://art19-episode-locator/V0/1IEaWvIOutxqcAHDBvI-H4OkuMZrO9tsy7PRAXerDpo"
+},
+"1176": {
+"dur": 5065,
+"guid": "gid://art19-episode-locator/V0/2hvAZGxZPlPYCWkxBtfVXBAvvIj6nMRcWQkoVgtBKWA"
+},
+"1177": {
+"dur": 4581,
+"guid": "gid://art19-episode-locator/V0/_46x5zsBRH2R7IYL8WhzYYuwyAEiCuJPvKlwSq7em4w"
+},
+"1178": {
+"dur": 3664,
+"guid": "gid://art19-episode-locator/V0/2PMH1TQAa9cDb6F-AfIUaMIl9usOiMVROlQ5qGYfSXQ"
+},
+"1179": {
+"dur": 6419,
+"guid": "gid://art19-episode-locator/V0/l7FASQJ1RyhJrd3u3oggYxWK8RQl8f7ivvt8Fj2w3kQ"
+},
+"1180": {
+"dur": 5201,
+"guid": "gid://art19-episode-locator/V0/6rS-cfbF0QEh4kT2IVeJOob14lA_fzayW46Jfh_7mo8"
+},
+"1181": {
+"dur": 4044,
+"guid": "gid://art19-episode-locator/V0/bbXlk7wjcZ8E6zjjbcLNswCWyQTLjdHp30D5-y_G9W4"
+},
+"1182": {
+"dur": 2756,
+"guid": "gid://art19-episode-locator/V0/_zYv8jKEb2mqWEvby41UHkZ2QAQ8n7ChyWUgWVDXvG4"
+},
+"1183": {
+"dur": 3732,
+"guid": "gid://art19-episode-locator/V0/MDeyPZZzShT8KhZQyfon5zX8l6QuDaI5GdTgSmAFA_M"
+},
+"1184": {
+"dur": 6021,
+"guid": "gid://art19-episode-locator/V0/umB8ZjIBinR-4etHeBeGUCCGvKTzG8meadE20rFPyk4"
+},
+"1185": {
+"dur": 3519,
+"guid": "gid://art19-episode-locator/V0/nlq6mf8GyecFunEg9rU8tHMI32k3XA2mSU62K6_nABo"
+},
+"1186": {
+"dur": 4082,
+"guid": "gid://art19-episode-locator/V0/PvbycMOnTmpw3WAa0wwZDPgXiZ3rP1PP0l2R7y225TU"
+},
+"1187": {
+"dur": 5441,
+"guid": "gid://art19-episode-locator/V0/q-etGkRsuYkqvL-DnILf3JDAegxXFXp2-W7OKxXq8qU"
+},
+"1188": {
+"dur": 2631,
+"guid": "gid://art19-episode-locator/V0/ztEowroRE0AsxqHRY5V223zcIn-vd9G_qtNAslAPfzE"
+},
+"1189": {
+"dur": 5618,
+"guid": "gid://art19-episode-locator/V0/z9XqfQAubhA3R4zxPnVbr7hJTI3PyA9054ystuhU8Gc"
+},
+"1190": {
+"dur": 3853,
+"guid": "gid://art19-episode-locator/V0/AVAq36gvmHUJAC7rysAicXEk-rf0qY7_K4pcYZqng_Q"
+},
+"1191": {
+"dur": 4268,
+"guid": "gid://art19-episode-locator/V0/cPvjsmu3WCnJ_x6TbWFYmsB7YJztLvC6W0URbHRro1A"
+},
+"1192": {
+"dur": 4518,
+"guid": "gid://art19-episode-locator/V0/AdjhIiLgQQzaDmNkzNsaIIHvmYuIlDR6HVIfN2bl7ms"
+},
+"1193": {
+"dur": 3401,
+"guid": "gid://art19-episode-locator/V0/gScXtT1_7zRL9Ig0Z7_SMeL7wRGYAckvP4J5HBk6aSM"
+},
+"1194": {
+"dur": 5097,
+"guid": "gid://art19-episode-locator/V0/VYS52f_bJkBDQpEghAv_iZuhNBiz9TNreXYEVcbsujo"
+},
+"1195": {
+"dur": 4569,
+"guid": "gid://art19-episode-locator/V0/Z3F_1nLHLK0BWBJ9PVn9iug24G_3E6lzM85dG_A8Gec"
+},
+"1196": {
+"dur": 4139,
+"guid": "gid://art19-episode-locator/V0/I3ZF04BT3KRCzsCGErAZniM1jSBsJehts66Izrx-7YM"
+},
+"1197": {
+"dur": 3741,
+"guid": "gid://art19-episode-locator/V0/QpoEjIXjyx8oorOASpxvwspdhMgPTbl0_6w0nHQBu9E"
+},
+"1198": {
+"dur": 2467,
+"guid": "gid://art19-episode-locator/V0/koPKttNlaIsCji-XHJ9bxm3WUD-NU_kmosMvrQaSZ3E"
+},
+"1199": {
+"dur": 3737,
+"guid": "gid://art19-episode-locator/V0/kQc905kxkebtoiahnubY_xW5mefz3-CT69KVoXw0Mzc"
+},
+"1200": {
+"dur": 3709,
+"guid": "gid://art19-episode-locator/V0/vnt6tIBPQt2i_RF1WrfA5Gfv2-5uQDF5hb7JHjnhxzA"
+},
+"1201": {
+"dur": 3887,
+"guid": "gid://art19-episode-locator/V0/8jl-OFTthF7acPxIG848CHsYsS9D6KIgkzObdyCMByw"
+},
+"1202": {
+"dur": 3321,
+"guid": "gid://art19-episode-locator/V0/J_U75JM2Exws-VVNfw1R6QzUXsBYxH6IkTSfq1Ir5Xk"
+},
+"1203": {
+"dur": 4003,
+"guid": "gid://art19-episode-locator/V0/u-SwzvEIL5LjbVMGeciZunQQjoGwJaNWRJ8OQhDduDU"
+},
+"1204": {
+"dur": 3713,
+"guid": "gid://art19-episode-locator/V0/V9-wUhRABbkPzf16dwN6QVaXuh4laavyoXZt2tkhDEs"
+},
+"1205": {
+"dur": 2925,
+"guid": "gid://art19-episode-locator/V0/UIPS6lySz2BwIHYObv-_XBtVtZpPALuoN970GI6O9c8"
+},
+"1206": {
+"dur": 3776,
+"guid": "gid://art19-episode-locator/V0/0sbkUimCqkN3keOKgkoL9sMPJFxTYfw1ioD6qylnn88"
+},
+"1207": {
+"dur": 3316,
+"guid": "gid://art19-episode-locator/V0/shJWg_J93PWZE41T7LE0MenZBi4xG0dj9NAkEAok46I"
+},
+"1208": {
+"dur": 3642,
+"guid": "gid://art19-episode-locator/V0/_btqxYjFgieMRNQo9SBgki67Z7NM1Kqs_aNg0XEmzNM"
+},
+"1209": {
+"dur": 3587,
+"guid": "gid://art19-episode-locator/V0/hDAUA9TMKz84RlXDO4vgFWQpYjJ0CBvfx8_2rE3Jc4c"
+},
+"1210": {
+"dur": 2341,
+"guid": "gid://art19-episode-locator/V0/m5l_bwBJJxP4y5owHe5DZkENRpUyUJxh4DTfN3v1Uws"
+},
+"1211": {
+"dur": 4893,
+"guid": "gid://art19-episode-locator/V0/fzUYtiC5Uz7erFibqGHIYcCBe3PszNdxD_6UpdgO51Q"
+},
+"1212": {
+"dur": 4200,
+"guid": "gid://art19-episode-locator/V0/YWvJVPfAkrkCdk9f4SYdKXiLFHEkFapQ1sKpd-hM4UI"
+},
+"1213": {
+"dur": 3534,
+"guid": "gid://art19-episode-locator/V0/HnA7tYInmUeKk3lvspCmTnRyRbJ1-WsRNYfSGGlG3-4"
+},
+"1218": {
+"dur": 3593,
+"guid": "gid://art19-episode-locator/V0/M1dlZBj-YTxv1P_eOdm7p7bf998abQgaE-7zwi2vsSs"
+},
+"1219": {
+"dur": 4707,
+"guid": "gid://art19-episode-locator/V0/EPYam9RNbpVzI2kBS6OwzRBsfRfLWJ4p0YxEpnUcB3s"
+},
+"1220": {
+"dur": 2063,
+"guid": "gid://art19-episode-locator/V0/D6p-eAA1QIXx6mZA1wRegCmP1iHZSR1CR-MRmuPcEYg"
+},
+"1221": {
+"dur": 5042,
+"guid": "gid://art19-episode-locator/V0/G5uN4A5suDl7Z_-RAfSLYbdTJJO2tmV8TP81spa2mJg"
+},
+"1222": {
+"dur": 6353,
+"guid": "gid://art19-episode-locator/V0/lM6s9ZjRx5wf7Q4hfFZqh_Qswo6Q7Bl9R7N0gXwQA18"
+},
+"1223": {
+"dur": 2991,
+"guid": "gid://art19-episode-locator/V0/H_hmDQfx4D410oZsbKL8IL1VbNXneEM__sy9AqaRw2M"
+},
+"1224": {
+"dur": 4261,
+"guid": "gid://art19-episode-locator/V0/mBcjRILPRmw-NXnvl9cWAsXkp7SRM4p_mZ_mOyFMsks"
+},
+"1225": {
+"dur": 3526,
+"guid": "gid://art19-episode-locator/V0/zCTZljETe7-K-iw1W3tj6n0bqrGlAqpigifcFg9boXE"
+},
+"1226": {
+"dur": 4038,
+"guid": "gid://art19-episode-locator/V0/R2p4aqI12ec-zuzvHwVLDu0Uuy1sQwkAjT7d-awT6Ng"
+},
+"1227": {
+"dur": 4326,
+"guid": "gid://art19-episode-locator/V0/XyO-j9VuO53120O3-MmzECIRj-lIfOuXI8hpHC1MTHc"
+},
+"1228": {
+"dur": 4257,
+"guid": "gid://art19-episode-locator/V0/e5iA2IZC4P66uG4M3AuKXGQsDLEjTPyrmusdXv-0A0w"
+},
+"1229": {
+"dur": 6181,
+"guid": "gid://art19-episode-locator/V0/ixsJJrZiSKp6KKLkhUtbqRch87660YJTl4_7GVxw-MA"
+},
+"1230": {
+"dur": 4019,
+"guid": "gid://art19-episode-locator/V0/ijF6MlPQisUF7pJLFtVQ9yM0xvKbycblMrMnNXW30fI"
+},
+"1231": {
+"dur": 1438,
+"guid": "gid://art19-episode-locator/V0/4aZ-CMbrI5KB1z3VjnEATeZybcWJRdpJEv0TDU4n5z8"
+},
+"1232": {
+"dur": 4131,
+"guid": "gid://art19-episode-locator/V0/Q6SXKdRcPFnEnm_1XEECUH57BTJUTrj9wk-_yF8gg2U"
+},
+"1233": {
+"dur": 4885,
+"guid": "gid://art19-episode-locator/V0/_xM_bFN1RjfvS4tVy5h8Efh3zDjwSeeeNgzhQlldm1w"
+},
+"1234": {
+"dur": 5395,
+"guid": "gid://art19-episode-locator/V0/aloJPulV00N8XzSL50uADEem8FOq4UbDR19V1ffCFLU"
+},
+"1235": {
+"dur": 3447,
+"guid": "gid://art19-episode-locator/V0/djVroZbQR60QhEFlN8HcrSzkrZirTHKe-HzLN5WvGdc"
+},
+"1236": {
+"dur": 4530,
+"guid": "gid://art19-episode-locator/V0/fLAlS_WpSDj5-6NQJ69n8p6_BwrkvXb8DD_DT2eHGgo"
+},
+"1237": {
+"dur": 2816,
+"guid": "gid://art19-episode-locator/V0/-fY8YNvf3mSzdc7cc7f92I5LcmVLZodjwO1qm_qGVr4"
+},
+"1238": {
+"dur": 5170,
+"guid": "gid://art19-episode-locator/V0/D1t42_1vwm1yYSQ7u9E-LA39r4HihIbWPDX6W2Iryd0"
+},
+"1239": {
+"dur": 3344,
+"guid": "gid://art19-episode-locator/V0/b_EgUehdIfkmx4nY2oh4IP2xCC0o0xyDJegA32MduHQ"
+},
+"1240": {
+"dur": 3456,
+"guid": "gid://art19-episode-locator/V0/1AD3jEyIgesJFJTE6gwDsmue1ggOZgK6qkMCGjYUZic"
+},
+"1241": {
+"dur": 4787,
+"guid": "gid://art19-episode-locator/V0/Qnt_qM6C_xHuyDwSjyco635c6Lcm6wWJB8HKTiOQ-kk"
+},
+"1242": {
+"dur": 4035,
+"guid": "gid://art19-episode-locator/V0/iXhL2Vur_3-n67GHuaM_ufc_HjCDZQCiA9UpOlG_S9Y"
+},
+"1243": {
+"dur": 5361,
+"guid": "gid://art19-episode-locator/V0/mDGHT2tMUj8R0uSDyIu0R3pYG4T1vjn0jDRnqX5WjG0"
+},
+"1244": {
+"dur": 5680,
+"guid": "gid://art19-episode-locator/V0/MNCkVhL5wtNuxq9UvShvomYw3xqEKCIQ-W0c1deD6uE"
+},
+"1245": {
+"dur": 5277,
+"guid": "gid://art19-episode-locator/V0/KXfdX7o-9-yxI6Z2OkhMfSSVoSv2GAed0m5JyDniHPA"
+},
+"1246": {
+"dur": 6025,
+"guid": "gid://art19-episode-locator/V0/COzko943nzfEBctsBLFNE7NNr3Qw7BdSq4seRgMJpmk"
+},
+"1247": {
+"dur": 2244,
+"guid": "gid://art19-episode-locator/V0/CZF9NkpH5CnCkwCY8wdv7Uep6yjXDTaS2wdY1Pco2Nw"
+},
+"1248": {
+"dur": 3720,
+"guid": "gid://art19-episode-locator/V0/dUerrFcSfizyCM4w5nhK3MLZr5ffg4VA-cfPyySYPkI"
+},
+"1249": {
+"dur": 2401,
+"guid": "gid://art19-episode-locator/V0/HLmp63g_uJJBIC37N6SopYCNnZqfOWOLkgNCcadMr_E"
+},
+"1250": {
+"dur": 3409,
+"guid": "gid://art19-episode-locator/V0/9wDbkkz5EBatz-f2XH9txV0W7svO_hogrWILliWt2mI"
+},
+"1251": {
+"dur": 3291,
+"guid": "gid://art19-episode-locator/V0/5KOkcgl52lf-pudGQKYIJbAP-UCBp0UR5Y_ggKy70EY"
+},
+"1252": {
+"dur": 4808,
+"guid": "gid://art19-episode-locator/V0/kFZeym2j1h-R3akaffE7Vq4wJD0l-mjBmWmtrLDREh8"
+},
+"1253": {
+"dur": 5041,
+"guid": "gid://art19-episode-locator/V0/K7juQAyJZ09F0yS8_6-Vuecc0N-gHbdWQoD5TpaN3F8"
+},
+"1254": {
+"dur": 4015,
+"guid": "gid://art19-episode-locator/V0/jH8oHT6prK9aD7LqgfrWP_eD5c45cL2R7S7Fojq9YoQ"
+},
+"1255": {
+"dur": 3328,
+"guid": "gid://art19-episode-locator/V0/MmSn0JNwc7HLvob5RT9AO4Fd_YpB4jCCkzxuOK-8_FA"
+},
+"1256": {
+"dur": 1659,
+"guid": "gid://art19-episode-locator/V0/LOMIT0nuY4vgvRu3kaJKFMCHd2XD4vmeCyzsHbQsKF0"
+},
+"1257": {
+"dur": 4713,
+"guid": "gid://art19-episode-locator/V0/sG0lFQQ-G-sxxvoMTcz8H5taCr0LPZ2jjSO2kl6I8jU"
+},
+"1258": {
+"dur": 4310,
+"guid": "gid://art19-episode-locator/V0/ToIcWFpN9QPgyXgGmlsSVLcLMRHR-em3mMxMLKZDci0"
+},
+"1259": {
+"dur": 4198,
+"guid": "gid://art19-episode-locator/V0/2g8Ii5phTAeiul25si3F1eHFyIDJEynR_NxLhK0ZoiQ"
+},
+"1260": {
+"dur": 3505,
+"guid": "gid://art19-episode-locator/V0/1UPZEX-QABd5eLjX0PLhXZnBJ3GWYxQprEbb4-AYHYo"
+},
+"1261": {
+"dur": 4486,
+"guid": "gid://art19-episode-locator/V0/p1pOXDfNkxf_nPDE4V7zyhfMzpY6ujeUxwTW7bF-O_Y"
+},
+"1262": {
+"dur": 5272,
+"guid": "gid://art19-episode-locator/V0/yJn1wApEROwIXX1sZgjPIavMS8BV6Xln0cFxoMn7078"
+},
+"1263": {
+"dur": 4267,
+"guid": "gid://art19-episode-locator/V0/61TwOJeVkT2GLrJmPtr4wNFZ570bjzTktW6FHuJk9o0"
+},
+"1264": {
+"dur": 4685,
+"guid": "gid://art19-episode-locator/V0/_zQ-x6nyURBRB5ut4AAl_4KdFnhmqqQs3SKpNYuU_rA"
+},
+"1265": {
+"dur": 4383,
+"guid": "gid://art19-episode-locator/V0/641h2I-o36wmct0elTTnKsXGRvojEJVnXCID7tRQy8Q"
+},
+"1266": {
+"dur": 3084,
+"guid": "gid://art19-episode-locator/V0/DMoEH07ZGJ5VyZjiynmBlTXuZtD6heSKlWruNkW-dk8"
+},
+"1267": {
+"dur": 1747,
+"guid": "gid://art19-episode-locator/V0/hEqRQe0l45_fqr6VK3f1Nkfvfmk5Blj93LRyF4twGeI"
+},
+"1268": {
+"dur": 3973,
+"guid": "gid://art19-episode-locator/V0/93RkkS6tPc2c_83FFvGZdzojZzSJGFJIeJ6maHDsxMA"
+},
+"1270": {
+"dur": 3251,
+"guid": "gid://art19-episode-locator/V0/2bYzvo5s_4hmd4kwvHRC92I2x_JoMV4AW2diUJCIsNM"
+},
+"1271": {
+"dur": 5403,
+"guid": "gid://art19-episode-locator/V0/b0GfrEMHyoaQF3hbygOU0PoekzT8GSS_4SleW27BrJk"
+},
+"1273": {
+"dur": 4727,
+"guid": "gid://art19-episode-locator/V0/T5zYNaKNkfw2i8YKPwWWt7TNxI4nJDiZF7Zj_G1cQjs"
+},
+"1275": {
+"dur": 6167,
+"guid": "gid://art19-episode-locator/V0/3CDmt1DODdbAMz9oKGg5WP3x9m7kpCOAbjx3aUuImzg"
+},
+"1276": {
+"dur": 2448,
+"guid": "gid://art19-episode-locator/V0/8GS7uWNsNIH4HEcURjiTC1cicsluEPNBGod8yNdOseU"
+},
+"1277": {
+"dur": 3858,
+"guid": "gid://art19-episode-locator/V0/vSS9CqFgZ7eEmIWzXi84q3GOJK6hYlAh7lwN1mal7fQ"
+},
+"1278": {
+"dur": 4365,
+"guid": "gid://art19-episode-locator/V0/2NykM9Jmp5KIFYUoySwClUhm0EDcKI72XK3l2FQHSwU"
+},
+"1280": {
+"dur": 4263,
+"guid": "gid://art19-episode-locator/V0/RGg7rudS7sAdd7sSXTobRp6f7xgRE1AwgkM2eMY-HrQ"
+},
+"1281": {
+"dur": 2945,
+"guid": "gid://art19-episode-locator/V0/2Kw8tNQSJwZAPtL86PPxwGG68nCMrrESJ2mPHbZe4RY"
+},
+"1282": {
+"dur": 5192,
+"guid": "gid://art19-episode-locator/V0/aZ4feDaeZukaUblTq6VRApNXVaAm_CKKnuwC5ZwBMxA"
+},
+"1283": {
+"dur": 3824,
+"guid": "gid://art19-episode-locator/V0/ICESGU4CcEn0auDtkxe78JB4Kjm3j2dQZ71b-zml_mY"
+},
+"1288": {
+"dur": 3174,
+"guid": "gid://art19-episode-locator/V0/OvSYb3wpnkjpx3SvtsErtX1YWuGQlbp0_uHzmBUiKUE"
+},
+"1289": {
+"dur": 3958,
+"guid": "gid://art19-episode-locator/V0/xWRb0nZUQuZ82egiVTpcuEisxjwsvqGT-zoP29qYY1o"
+},
+"1290": {
+"dur": 3208,
+"guid": "gid://art19-episode-locator/V0/jQn0RwIGqrhFpZTX_iIX6TLSXtGZNfgk98vUHGIXn9Q"
+},
+"1292": {
+"dur": 4114,
+"guid": "gid://art19-episode-locator/V0/ZskpNG48KI1pAy6pyilAqZjWbsvkGboft7KSzGaT8_o"
+},
+"1293": {
+"dur": 3901,
+"guid": "gid://art19-episode-locator/V0/lmNPkzg0Xqq_GpA9KzbQO54zcyXh3ePvDbuWhQYWjQY"
+},
+"1294": {
+"dur": 2963,
+"guid": "gid://art19-episode-locator/V0/jE7IqUsSCKQMSsHh4sTScmxi9faNmdyBHdFgoMbbNmk"
+},
+"1295": {
+"dur": 3975,
+"guid": "gid://art19-episode-locator/V0/Y7jTPpmT8VZSuQYqj012VOuk8UIDpyrLSs56F_rm3Oc"
+},
+"1296": {
+"dur": 2739,
+"guid": "gid://art19-episode-locator/V0/1kcYvdxSGqoCjUKy8QFLWiHEykZ3pv3rGpl3fQjY4bg"
+},
+"1297": {
+"dur": 3429,
+"guid": "gid://art19-episode-locator/V0/bH9ulMGgG3cYpA9IAmw3TwvCi7iy-nRV4TwoUOimfQY"
+},
+"1299": {
+"dur": 4672,
+"guid": "gid://art19-episode-locator/V0/kRSLh8o-YwVQ11vZVhqJ9hqNaqssbTF9BD-NzaZ_aLk"
+},
+"1300": {
+"dur": 3445,
+"guid": "gid://art19-episode-locator/V0/axBbrYZy1V5WPlIKATFMK9UyebXnkxrToUsYqmpdUDQ"
+},
+"1301": {
+"dur": 2991,
+"guid": "gid://art19-episode-locator/V0/kxZzUWjuthDQ88l0EMMXcvoH-sStvCMBItXy3He8VJc"
+},
+"1302": {
+"dur": 3237,
+"guid": "gid://art19-episode-locator/V0/_WB_hSCPZDrHdyg_gTi4Jmp2ltBtFTF3V1f_FwHDe88"
+},
+"1303": {
+"dur": 2760,
+"guid": "gid://art19-episode-locator/V0/hjD2EAhaA-c_SfgZ19YREyQkkX63zwh0xdjSsKCS8Ck"
+},
+"1304": {
+"dur": 3264,
+"guid": "gid://art19-episode-locator/V0/KpYk3WBLnKZzY5QAsvOTem7t4CNaBbjHd1c0iVBXG9E"
+},
+"1305": {
+"dur": 4255,
+"guid": "gid://art19-episode-locator/V0/TRSOz2edm4N0V9EK-ZNnMCItmlaSj1h6oB2yFxd4EcY"
+},
+"1307": {
+"dur": 3555,
+"guid": "gid://art19-episode-locator/V0/eZUFQ1H6aVb3S52ibqTCVAh7MR6iHIg5Ip3y2di_DkY"
+},
+"1308": {
+"dur": 3245,
+"guid": "gid://art19-episode-locator/V0/JFBCU8g2wCP3LgZ-Jlibf5oaoyJeXdSmwrp_pQx33nk"
+},
+"1311": {
+"dur": 5933,
+"guid": "gid://art19-episode-locator/V0/8lntF7EIWoyrHifT6vKKQ5WY26TzoiWAo6DImTamMgs"
+},
+"1313": {
+"dur": 3538,
+"guid": "gid://art19-episode-locator/V0/gOiOOCAQ5ecK9iw6Daw1YEG5EpjqCEvDxBKdl7nd7ws"
+},
+"1314": {
+"dur": 3129,
+"guid": "gid://art19-episode-locator/V0/C9b5dSUjOprxAHWGejbbf4YezIF4CgDHMQOVH0fIZOg"
+},
+"1315": {
+"dur": 3590,
+"guid": "gid://art19-episode-locator/V0/WeMgQ9Ve2Jvl6rvPuVYM3EosBq3EmWG3GY8M-Tz1oxM"
+},
+"1316": {
+"dur": 4084,
+"guid": "gid://art19-episode-locator/V0/qFGSHusJwaqpHjeOCRuaZeHqi-I-N7p0tkkMviYdz0c"
+},
+"1317": {
+"dur": 4026,
+"guid": "gid://art19-episode-locator/V0/Qd89eGhQc2D26wan7pXc8UUsh1Ow9WylD_yXjHI38V0"
+},
+"1319": {
+"dur": 6401,
+"guid": "gid://art19-episode-locator/V0/JKER4BoJZ9-F6t2hSYBtLwPFb6424Q_vdfziTJinr2I"
+},
+"1320": {
+"dur": 4510,
+"guid": "gid://art19-episode-locator/V0/MtFp3LZMb2pwt0SRPKgzYntjFhqlxalnq0ug2Z42dtI"
+},
+"1322": {
+"dur": 5369,
+"guid": "gid://art19-episode-locator/V0/86CnHrZP8ecOMiVpc473w3DFtP7akoS-8BrIyAe3x1Y"
+},
+"1323": {
+"dur": 3761,
+"guid": "gid://art19-episode-locator/V0/ra42-TXzYF8gGhfu5WWEVECCftGEjUI7TNnwTkBP8fI"
+},
+"1325": {
+"dur": 3407,
+"guid": "gid://art19-episode-locator/V0/vELLrjSu6SicQifuQOseMv7JTkBwYIGoib42G_Qfo3o"
+},
+"1326": {
+"dur": 3838,
+"guid": "gid://art19-episode-locator/V0/J3dJ5L3vou73L-IhjLKFxFImbTFAjfMbaae2pHYab_Q"
+},
+"1327": {
+"dur": 3449,
+"guid": "gid://art19-episode-locator/V0/LLGB9sjrc_x5VzHkTTIzdmEkOyrGosEO4e63bpoX7MI"
+},
+"1328": {
+"dur": 4228,
+"guid": "gid://art19-episode-locator/V0/d_RLJmO_v1TurXpCT_XFW4abts62v0j_on8XUm3M4FI"
+},
+"1330": {
+"dur": 3707,
+"guid": "gid://art19-episode-locator/V0/gDFjq0bRsXUcYCFQyL4dkv7HcVinon207eTBlNffwRI"
+},
+"1332": {
+"dur": 3624,
+"guid": "gid://art19-episode-locator/V0/LR781d52-xVjmBS0BIsDLcLgLVVYgCevQhmRXgPgfSM"
+},
+"1333": {
+"dur": 3759,
+"guid": "gid://art19-episode-locator/V0/oN6vzOGybLFX5xy_coiCa9x9u7h8IDHi0xEJYyjy7Fs"
+},
+"1334": {
+"dur": 3025,
+"guid": "gid://art19-episode-locator/V0/-AhnmJgudjs-3s11yE91M9cZk3nWg6xhjn2M9Pb4TZI"
+},
+"1335": {
+"dur": 3593,
+"guid": "gid://art19-episode-locator/V0/6Rc6eQlmnaTWutUGl_Y0btkXRqBg7gibcMircojRAMU"
+},
+"1337": {
+"dur": 3412,
+"guid": "gid://art19-episode-locator/V0/kL1GWFZj1h8x5kojl_GCMQCauSjcqa3-sf8NwKTh9KM"
+},
+"1338": {
+"dur": 3436,
+"guid": "gid://art19-episode-locator/V0/BKkd_kXbnvfdkqSOCAiZ_H31nokFMw271Zwu9KMGYiI"
+},
+"1340": {
+"dur": 2593,
+"guid": "gid://art19-episode-locator/V0/M_Zvc_sIVAPoapPl-ALetQrfINLtJQQJF_7MigAuMSI"
+},
+"1341": {
+"dur": 4218,
+"guid": "gid://art19-episode-locator/V0/Std3Mv-tAsndTMdaCFRgmhp6ourmQKz8rqqaZ-R3Mng"
+},
+"1342": {
+"dur": 2724,
+"guid": "gid://art19-episode-locator/V0/A66JHZh6TCokQ51_x0qnkkq8Ewt2Fl8N7LVI-iPF8rE"
+},
+"1343": {
+"dur": 2236,
+"guid": "gid://art19-episode-locator/V0/E6CegRja8XU00KT5JcrTDQTCU6MRQd0Nvlys4J8h4X4"
+},
+"1345": {
+"dur": 2368,
+"guid": "gid://art19-episode-locator/V0/1bTOcAmRf-holBKz87ajzFxp1yU6ivujikEy62h-I78"
+},
+"1346": {
+"dur": 3829,
+"guid": "gid://art19-episode-locator/V0/aFm0vB6guP9qQIhGpXGp3liWkcq3Jb483L95iGOyl1g"
+},
+"1347": {
+"dur": 3364,
+"guid": "gid://art19-episode-locator/V0/VvqqFtlj_9E4bPOkknnGFEu-ouRZldd2PTb9PodNpnQ"
+},
+"1348": {
+"dur": 2137,
+"guid": "gid://art19-episode-locator/V0/--bQKE6exl1hleRe-Xx-MUdAYvSKyzDh88ygyLT30s8"
+},
+"1349": {
+"dur": 3070,
+"guid": "gid://art19-episode-locator/V0/C2lMmW9D4XCaq5WuiE_3dKiudsVoiKUuNJfzWvTC0lQ"
+},
+"1350": {
+"dur": 1356,
+"guid": "gid://art19-episode-locator/V0/lQC1YxwvWGLRjI4XhuDFniKbXg5QE10hcActwopIOds"
+},
+"1351": {
+"dur": 2705,
+"guid": "gid://art19-episode-locator/V0/YY5KkmDUhamNn-LhbSiPSJSSdIkcalUCpEngrE-zmhM"
+},
+"1352": {
+"dur": 3357,
+"guid": "gid://art19-episode-locator/V0/PPRbtvK4lR85Ysidb1L_VxV5x3r6VpHaJBaeyzYxObY"
+},
+"1353": {
+"dur": 3676,
+"guid": "gid://art19-episode-locator/V0/Dc4lWxB9__AbxCbCDLKGDoUo5a2a7US-78bTzEBJhqM"
+},
+"1354": {
+"dur": 3438,
+"guid": "gid://art19-episode-locator/V0/GmuE07klppBGMIy8DUhmwMY0LQW4Mh-NiYTKtEDMzy0"
+},
+"1355": {
+"dur": 3127,
+"guid": "gid://art19-episode-locator/V0/5OhKHcMYxFt93ww2eU6BmdQtPpHk1AwslMXh96veZHs"
+},
+"1356": {
+"dur": 2854,
+"guid": "gid://art19-episode-locator/V0/KID_Pd_rdY8B7xpJJdk1ZP2wGjQ-wp_REL748mJETa8"
+},
+"1357": {
+"dur": 3140,
+"guid": "gid://art19-episode-locator/V0/3sldamHweOa63tfMktNzm1bxa_edeKbt8FjvSWzkgiw"
+},
+"1358": {
+"dur": 3817,
+"guid": "gid://art19-episode-locator/V0/X0H-smd-mrrqIwyrJxEeDuhTX2HoyhWRIvmI3DTvf5w"
+},
+"1359": {
+"dur": 3464,
+"guid": "gid://art19-episode-locator/V0/yVcIcoPQNb3t1SVP2XuzaU01HWypvbfTqidGk0fG5uo"
+},
+"1361": {
+"dur": 1971,
+"guid": "gid://art19-episode-locator/V0/fF8Hoy3O9VpTF2NejfSO97p-NIUQAy1z2lZartfHQYg"
+},
+"1362": {
+"dur": 3165,
+"guid": "gid://art19-episode-locator/V0/8_mMCYnc-G2rBvNtfLFJ2MEgeI2Rgz3gj-MFuCXtAas"
+},
+"1363": {
+"dur": 3264,
+"guid": "gid://art19-episode-locator/V0/r2uj4yMm_5V6tS3RqItVCrSugc2KbfFw384Uj9CX0P0"
+},
+"1364": {
+"dur": 4853,
+"guid": "gid://art19-episode-locator/V0/knBt22khJrx836S5dWGvCabEK94ZYeJ31_IAGthK3xo"
+},
+"1368": {
+"dur": 2550,
+"guid": "gid://art19-episode-locator/V0/nJyw7-_Rx-X3rNc06iNpTh7y3DNODuL2nTqW33-WZ10"
+},
+"1369": {
+"dur": 4401,
+"guid": "gid://art19-episode-locator/V0/U4M95qdRaDkANTVHcw4Z_gx3Qb3OIrqlMDRR2N8-sg0"
+},
+"1370": {
+"dur": 3740,
+"guid": "gid://art19-episode-locator/V0/mEVATI76L00L23nYFxuV36VPnSmgKSW7Pm_HPN0o8-s"
+},
+"1371": {
+"dur": 4031,
+"guid": "gid://art19-episode-locator/V0/dbMJ0nZfPjP6FVcj03EXTCml-ITReyOaEPJBzBi7ASE"
+},
+"1372": {
+"dur": 3867,
+"guid": "gid://art19-episode-locator/V0/oxC9FPP_lwGVGWk-HZrbZUiYDv_ospXLDeEYZoVbyWI"
+},
+"1373": {
+"dur": 4638,
+"guid": "gid://art19-episode-locator/V0/X2Y3paIwlUUtcIzsm7dxZ99bjkFCvt2ZNF4KUqMmtw8"
+},
+"1374": {
+"dur": 3530,
+"guid": "gid://art19-episode-locator/V0/Te_7mTepPzWXYhFnl_BRj8RlgisklAWT8WzovhdijfM"
+},
+"1375": {
+"dur": 3566,
+"guid": "gid://art19-episode-locator/V0/SnSONaWTP_p91sqm3Ic5uICtiL6se82rCLgDCad2jFI"
+},
+"1376": {
+"dur": 2829,
+"guid": "gid://art19-episode-locator/V0/3Vq8mm702nb-nMqDGuSWrqwXNdu0TYf1m_VSHJ1aYo0"
+},
+"1380": {
+"dur": 3634,
+"guid": "gid://art19-episode-locator/V0/VU55_3K9b2-yxCijkL0Wfb6qFQWk9Vzkwo2D0CETiEo"
+},
+"1381": {
+"dur": 3196,
+"guid": "gid://art19-episode-locator/V0/8Bj6O0qyszVc5JaiL9q-yqWIBzzzWKSSTTC15bfVJf8"
+},
+"1383": {
+"dur": 3477,
+"guid": "gid://art19-episode-locator/V0/KQBA49hDKHMoc5OH3GKgx7-BLMXbNlpXd8Y1guhpqXQ"
+},
+"1384": {
+"dur": 3799,
+"guid": "gid://art19-episode-locator/V0/akcZ9uOb17ecD1jzvCwZ9-hjekYrkdHJJsmaI85Y0I8"
+},
+"1385": {
+"dur": 3536,
+"guid": "gid://art19-episode-locator/V0/E4Vc_cQHGV-pJvrNWSkvoQlt_bHW32AFS0R4jMrCf6g"
+},
+"1387": {
+"dur": 3336,
+"guid": "gid://art19-episode-locator/V0/01d-xKLYUpb-Og8-4vdEEKxl79FSnstjUnTEwRwp-4c"
+},
+"1388": {
+"dur": 3451,
+"guid": "gid://art19-episode-locator/V0/2yf_c7PrTHankqJvM8_MF1QolKBFxS1W0DnI8zea9xE"
+},
+"1390": {
+"dur": 3315,
+"guid": "gid://art19-episode-locator/V0/VvZa6uuhSBuM66YNa2Ml84dabIDzVB4UxPeWma_OEjk"
+},
+"1392": {
+"dur": 4346,
+"guid": "gid://art19-episode-locator/V0/rf_TkjwK5kSFymwEasHxMiME_aVlIyP-VI_4mOT0z-E"
+},
+"1393": {
+"dur": 2195,
+"guid": "gid://art19-episode-locator/V0/-SP3aOmQQy4k1m2NVpU92CgUuBhYhe3Hn5qK_toxRWQ"
+},
+"1394": {
+"dur": 2217,
+"guid": "gid://art19-episode-locator/V0/WP5vvrYkMWYS0XuNsCI348odt8GtvftYf5GECf_3uO0"
+},
+"1395": {
+"dur": 3639,
+"guid": "gid://art19-episode-locator/V0/BDJOmQRbWqpkvyxO6anDyeTrdmGCMFsqvA_U6rpYYuk"
+},
+"1396": {
+"dur": 3482,
+"guid": "gid://art19-episode-locator/V0/-mNzKypLFhqcZerT8_0GjO_0wwpoOrgEdMF7GfbpD4c"
+},
+"1397": {
+"dur": 3899,
+"guid": "gid://art19-episode-locator/V0/9YTAn_zgV77N2lKIYo6_lIW2_f-gRh4SBlQszEjgZpM"
+},
+"1398": {
+"dur": 2931,
+"guid": "gid://art19-episode-locator/V0/kPUd-thQSXIqWwSPiZEvXWO5jC0EDjQZmXjzMtS2TVM"
+},
+"1399": {
+"dur": 3267,
+"guid": "gid://art19-episode-locator/V0/JnhliNipD-benyAkm9ACVgm7SHSuOi1mQLSXdNGsSYI"
+},
+"1400": {
+"dur": 2203,
+"guid": "gid://art19-episode-locator/V0/JTSLz_QPEuewm5Zu6vkpCRO1MomLfdofmQq0NJK3088"
+},
+"1401": {
+"dur": 4498,
+"guid": "gid://art19-episode-locator/V0/Xy9mwlAnvvqXF4_vqGn-1b4wNJUrJav-pksHGSoGvmU"
+},
+"1402": {
+"dur": 3873,
+"guid": "gid://art19-episode-locator/V0/7e35Dxv-srHzrvnhX086Y4RGHeerOCpCwQgq50nztNk"
+},
+"1403": {
+"dur": 3039,
+"guid": "gid://art19-episode-locator/V0/F6kyWy-fiircFuDFhzhyb3jlu44ZGz54AVO6826Lm-I"
+},
+"1404": {
+"dur": 3186,
+"guid": "gid://art19-episode-locator/V0/1nPrA19yUvtRXY7YpqkeBnE0PZsR14BQefUUJTjt2gw"
+},
+"1405": {
+"dur": 900,
+"guid": "gid://art19-episode-locator/V0/uZkausxgtQ3FPb9Jc9YeHwQ3CPTiGE4Qxtdt6U_7OsE"
+},
+"1406": {
+"dur": 4611,
+"guid": "gid://art19-episode-locator/V0/nZNrLUoR7-5A9PiGgd2hDR2yu3S5fpFmOWkKxR-ZdAA"
+},
+"1407": {
+"dur": 5013,
+"guid": "gid://art19-episode-locator/V0/b5V3ztE6n-sioCkFt77KuTTLDLPjgPQ7F9YIP-OjjW4"
+},
+"1408": {
+"dur": 3284,
+"guid": "gid://art19-episode-locator/V0/DVJBm7XiAWepvSlEuIH9Kml9cdBapm-Oq-66cPLuepc"
+},
+"1409": {
+"dur": 3681,
+"guid": "gid://art19-episode-locator/V0/qa_afdVzb45YPk_hDVYENW4YSm56kd5YQ_Etxt6NqEQ"
+},
+"1410": {
+"dur": 3789,
+"guid": "gid://art19-episode-locator/V0/svyKLO0F4aJbs_QOZxyqP6Cwih7iLsvBQxMK_vLqUgQ"
+},
+"1411": {
+"dur": 4793,
+"guid": "gid://art19-episode-locator/V0/NMyIa4GPQ_igXVNwhaGgj9ChwBrxs9Y5fQyidQhUvUU"
+},
+"1412": {
+"dur": 2680,
+"guid": "gid://art19-episode-locator/V0/PEpCsNORumP792Y98fmZ7ZE7cvvnMXtaNodP8e7Un7o"
+},
+"1413": {
+"dur": 3662,
+"guid": "gid://art19-episode-locator/V0/2qbs-I9nTREmNRN_hU6znUTyelFMwx2dwM4azUvxIx0"
+},
+"1414": {
+"dur": 1519,
+"guid": "gid://art19-episode-locator/V0/oeUQNY8NP1RMl_v_DK-yTgQfQYAj0TObt8FZ5wTE9iw"
+},
+"1415": {
+"dur": 2285,
+"guid": "gid://art19-episode-locator/V0/9-_N-HKhtT9F24cVGvJiM3Mo24-_yTCY5FeojUvD8UU"
+},
+"1416": {
+"dur": 3294,
+"guid": "gid://art19-episode-locator/V0/esNaPTFoQGu1lKWlrZf6xE5Gpnmjyn-ExM2DLtdouqU"
+},
+"1417": {
+"dur": 3735,
+"guid": "gid://art19-episode-locator/V0/Lx9rVZukaA3Hil88yFoUcOK4US3151EZc_EQRxndaZY"
+},
+"1418": {
+"dur": 3611,
+"guid": "gid://art19-episode-locator/V0/E4v-wyqxHlmV0nznJD49hqorJ5mZ2VBSqFBrH-mlJcQ"
+},
+"1419": {
+"dur": 3184,
+"guid": "gid://art19-episode-locator/V0/y2MdlSl-pKWkudiJPUFGOho1mBRXrfyUa3Z3_8SyJr0"
+},
+"1420": {
+"dur": 5252,
+"guid": "gid://art19-episode-locator/V0/QQIuwMP_tXvt6Y2Xlfi_vyxjNwFLGG4YrOAuQgmz3kQ"
+},
+"1421": {
+"dur": 3513,
+"guid": "gid://art19-episode-locator/V0/Hl8TT_QzXH_mNj-WbLbQCO8r7IntR0P0tVYjF6NQ3Jw"
+},
+"1423": {
+"dur": 4050,
+"guid": "gid://art19-episode-locator/V0/EHHFzF2vj5ujwmIoR5HerXLgYS5reLVwn2qv5v8-Ab8"
+},
+"1424": {
+"dur": 3499,
+"guid": "gid://art19-episode-locator/V0/RfzOAbjegPNUg-NVl2gIO6n12Dh0ZS8e3hjDBb5xvoY"
+},
+"1425": {
+"dur": 3324,
+"guid": "gid://art19-episode-locator/V0/MSeSmAo2s4_8awrxDVQGKKHA54XTH7njKzaYs3ftz1o"
+},
+"1426": {
+"dur": 4364,
+"guid": "gid://art19-episode-locator/V0/GT8O59T76X0Or0ESuaQmalteBm5NS1y-eF7aUlXiPVM"
+},
+"1427": {
+"dur": 3643,
+"guid": "gid://art19-episode-locator/V0/5B62znvf90oj8WpBjJOMVzdfqdHG4zwv5kT7RiGgEOk"
+},
+"1428": {
+"dur": 4273,
+"guid": "gid://art19-episode-locator/V0/4vHeSbbp6pix0uwsHNOsgM8qobBXdTgjioaH-OzEii8"
+},
+"1429": {
+"dur": 2489,
+"guid": "gid://art19-episode-locator/V0/BgfX77RqdyVKzfhLCoW0ifTIuEh_w6dxCRy6Fm8QZj4"
+},
+"1430": {
+"dur": 10000,
+"guid": "gid://art19-episode-locator/V0/pOWnlqf-nJXH6QTJ2DSpihOrENDRniRQG5fhZgeIxIo"
+},
+"1431": {
+"dur": 3787,
+"guid": "gid://art19-episode-locator/V0/M689W6Vx-6pMaErzG1jjYOM1pE3yb-EBjp5WrEP4N1k"
+},
+"1432": {
+"dur": 3719,
+"guid": "gid://art19-episode-locator/V0/AkZwNvlsb5scADJ_Gf-AjCrTtpTyNa-OIkcRFfLCFvE"
+},
+"1433": {
+"dur": 3706,
+"guid": "gid://art19-episode-locator/V0/zHCbzZzpYSKsX892i_7O8EKmsndOAkWsxLloDi62A3Y"
+},
+"1434": {
+"dur": 2154,
+"guid": "gid://art19-episode-locator/V0/YYEM2nRA719dPGp6Ovzw8rGht8ecO7X3sYkMDHwBpQI"
+},
+"1435": {
+"dur": 7096,
+"guid": "gid://art19-episode-locator/V0/wr4OFN7qMrJWzh3E4h_5xTFFvSPREvi9xscN33NBGJo"
+},
+"1436": {
+"dur": 4140,
+"guid": "gid://art19-episode-locator/V0/uEejVk6ny177Hr6aOKBsSO9FGoU1pA_hqVUcfma0TFU"
+},
+"1437": {
+"dur": 3339,
+"guid": "gid://art19-episode-locator/V0/B4S1IugT_NKusBVSLJnpo4z1cPtzaVkDgLr5rFn1gok"
+},
+"1439": {
+"dur": 3256,
+"guid": "gid://art19-episode-locator/V0/Y1GfClNeFy5makmCmxW_mYZea2jqN-3QrTIZ9IKlCoc"
+},
+"1440": {
+"dur": 3522,
+"guid": "gid://art19-episode-locator/V0/VHpWViY0Xt-H47_Ot5ajIEkl-V6y4X1OcMJogtk96-k"
+},
+"1441": {
+"dur": 3418,
+"guid": "gid://art19-episode-locator/V0/kTKEyQxl6rX8motMmz6CyYQk_4Afda5CWRc-owVkzbA"
+},
+"1442": {
+"dur": 2823,
+"guid": "gid://art19-episode-locator/V0/IxaeORMzXVW1gTJHMirtnSeKxcqk8W3rsoD0XnpqISI"
+},
+"1444": {
+"dur": 3867,
+"guid": "gid://art19-episode-locator/V0/6eLYf-ZYD7KKhbsiU2azmk798ZzChyeQ4YBXCpKCYLg"
+},
+"1445": {
+"dur": 2969,
+"guid": "gid://art19-episode-locator/V0/RTp5yQVEwKvq-OqhYJ7OeFxoINpdTvEwmB4v15RgUig"
+},
+"1446": {
+"dur": 2418,
+"guid": "gid://art19-episode-locator/V0/s2_Fz_zlbBLN54PcmeDnMS7W0Y4Ws4ms3d04o2Gy0qw"
+},
+"1448": {
+"dur": 3361,
+"guid": "gid://art19-episode-locator/V0/oOlD9QyCgRbEzh_umltSHQlJUSHopU1DtHKTvu7y6_Y"
+},
+"1450": {
+"dur": 3092,
+"guid": "gid://art19-episode-locator/V0/ILQ6CHXwTDR77AsGTz4Ym3reKdamRYKczfPEm5JFlv8"
+},
+"1451": {
+"dur": 4073,
+"guid": "gid://art19-episode-locator/V0/KyGqrViGhORyQmX60ouGmjYUdaSdPXdXHPgSoN8FgEo"
+},
+"1452": {
+"dur": 3522,
+"guid": "gid://art19-episode-locator/V0/4_C8aDEf9oIB43xO_r-3Z8CFA0mZjKvoKcdtTeD0JIg"
+},
+"1453": {
+"dur": 4017,
+"guid": "gid://art19-episode-locator/V0/D18uGPtpykTL3yEQoyPOxfUgIcUNWP-93lFhtwNKNw8"
+},
+"1455": {
+"dur": 4057,
+"guid": "gid://art19-episode-locator/V0/4V_Jdk6OCiOJhV2DU1AeVqGRKhH-BaRAkMP1mXa4F1k"
+},
+"1455b": {
+"dur": 4500,
+"guid": "gid://art19-episode-locator/V0/3BZjyXekyNX9lvfb1tPYC47M7M5L1yPq2ER2vUDaPCY"
+},
+"1456": {
+"dur": 3732,
+"guid": "gid://art19-episode-locator/V0/qbxjVAzIKYTBgBY9KXSau7eIuf1JbwmRKBHWqLitcbM"
+},
+"1457": {
+"dur": 3161,
+"guid": "gid://art19-episode-locator/V0/V2mQZWjvR1cKKxIZvLSExnr-FH6s69zVPKpblcjiCyY"
+},
+"1458": {
+"dur": 1776,
+"guid": "gid://art19-episode-locator/V0/BtTjCBXA2T48sJtcNZ08skGFXXzFiyq2ihWuaw0CMwQ"
+},
+"1461": {
+"dur": 3093,
+"guid": "gid://art19-episode-locator/V0/k1o9WhDRHswcy7wBQ9WyEeTmosRdjTyoAgeG8i3an7c"
+},
+"1462": {
+"dur": 2368,
+"guid": "gid://art19-episode-locator/V0/k8-V83xEvBMIUWGzR5_Ux2lAuI9nyHexZVxz0EV3W8o"
+},
+"1463": {
+"dur": 3341,
+"guid": "gid://art19-episode-locator/V0/Bqs-AgZX4qnTZyj69FRTLfnVbPG8BY0v7hItdoSw1-4"
+},
+"1464": {
+"dur": 3060,
+"guid": "gid://art19-episode-locator/V0/BHFjYzjxbTNL_2i-BaQNjdpj1XqVxhsLNpLEbjJGCKA"
+},
+"17b": {
+"dur": 696,
+"guid": "gid://art19-episode-locator/V0/Qd6dmGGxSKXelq9xpjo18Y_4qzlRsKvrlqiDajIb9rc"
+},
+"18b": {
+"dur": 605,
+"guid": "gid://art19-episode-locator/V0/dqxZXo2uwdY_9-hspev2m4SXjyQmEBL9UH94aG6JSgU"
+},
+"19bbb": {
+"dur": 1003,
+"guid": "gid://art19-episode-locator/V0/HVrDqgcprByTOQD49aMUxyFgnrZH89COh69g6GWuVBc"
+},
+"20b": {
+"dur": 527,
+"guid": "gid://art19-episode-locator/V0/MxefK0KZcKf7kG-PHxL4Bb4ecHsSlApnyAowKsBJC7A"
+},
+"21b": {
+"dur": 652,
+"guid": "gid://art19-episode-locator/V0/5KfGbw2qsTeqIX2AU2aQBWjQhstB1Ha-N3sdNHMGRt8"
+},
+"22b": {
+"dur": 943,
+"guid": "gid://art19-episode-locator/V0/_4ZpNoFAmxwtaiFC0MnuD05MA71JSiyaGXeuI_foGDE"
+},
+"23b": {
+"dur": 1037,
+"guid": "gid://art19-episode-locator/V0/S0D2omM2DBugrQBtqw52bmeszW53OJHdwdPpAe0Mkuk"
+},
+"25b": {
+"dur": 736,
+"guid": "gid://art19-episode-locator/V0/1G0izjgC7LvlP-yoE-k7qg9_CtRVW0rgw-oOJTBjGOY"
+},
+"26b": {
+"dur": 641,
+"guid": "gid://art19-episode-locator/V0/Wjs2e28ahpYg57fq0jKS9ss-ypI9_0Uh5rsTzfdiou4"
+},
+"27": {
+"dur": 631,
+"guid": "gid://art19-episode-locator/V0/pv3ZbQ1AbMOLcYKYq29tBMXwyIQSbQmuENxSyXcPFkg"
+},
+"29bb": {
+"dur": 494,
+"guid": "gid://art19-episode-locator/V0/y0a7HM32e-VWNLimUMVQrzV6dnHPjIAcGFhIN_s2IFg"
+},
+"367": {
+"dur": 4606,
+"guid": "1692320"
+},
+"372": {
+"dur": 3637,
+"guid": "cda94b80d827c90862af36a811d76fb6"
+},
+"388b": {
+"dur": 3615,
+"guid": "e682424f76f13086fed4f1be3eb12c0c"
+},
+"429": {
+"dur": 4029,
+"guid": "gid://art19-episode-locator/V0/gScIglK7uABiGSuWs6ukmjWo6R529tGoGY5eAJbTApg"
+},
+"435": {
+"dur": 3199,
+"guid": "gid://art19-episode-locator/V0/lTMb7kct2egLMmVJNUEbcGl7AhjXaAAQYv48lyuvDwg"
+},
+"458": {
+"dur": 4543,
+"guid": "gid://art19-episode-locator/V0/EfwjANFXUmjPW3FgFa9z92yF9wMGrTjbzUO5ooRoaAo"
+},
+"484": {
+"dur": 4284,
+"guid": "gid://art19-episode-locator/V0/XHSkanHOZc1nPhcYD4qBAMyWhwjgaq-5CbPU99aXFmw"
+},
+"493": {
+"dur": 4954,
+"guid": "gid://art19-episode-locator/V0/9NauLsuQB-xaJj-_jAXfmBzD9Fj847Msnkhh_jmnRWc"
+},
+"520": {
+"dur": 3525,
+"guid": "gid://art19-episode-locator/V0/rM7c5fIUUpDLVMF2F1pwMTx0XGCjbmA5qPmqN7ya5r0"
+},
+"522": {
+"dur": 3668,
+"guid": "gid://art19-episode-locator/V0/h4Mg90ZrUWyy8aRAt5Dfjhv47WVazfaHgNxzMGLTZOg"
+},
+"523": {
+"dur": 3565,
+"guid": "gid://art19-episode-locator/V0/BMXZZC9qjL0cjkRPH_VDYlGFK1guxUAMiqOgAYZ4EbQ"
+},
+"524": {
+"dur": 3630,
+"guid": "gid://art19-episode-locator/V0/lH-YusaYt55eQEGP0GuYC14EahtyotS349fyb_r2iK4"
+},
+"525": {
+"dur": 3478,
+"guid": "gid://art19-episode-locator/V0/SeKEKcDhQhKvBRLRk9xiIPOzcCgnD3EZfT7OvfqN3oY"
+},
+"526": {
+"dur": 3480,
+"guid": "gid://art19-episode-locator/V0/-IdVnmqP3LYX5uUVYFZSTCRvd-rXkXZw6oUb7vTlfs8"
+},
+"527": {
+"dur": 3682,
+"guid": "gid://art19-episode-locator/V0/X-icsoHG85iEgBnCtjw5Kqd1jsRknG_BCy-2fGDkQAg"
+},
+"528": {
+"dur": 4347,
+"guid": "gid://art19-episode-locator/V0/4c_eWidz8nNC_qAphE724CWc502zGoFwBiKix5ptM7c"
+},
+"529": {
+"dur": 3242,
+"guid": "gid://art19-episode-locator/V0/3vp7lOKA-EnNs-qvwp1sM3E6THHHco7wiKrOiH_FipE"
+},
+"530": {
+"dur": 3191,
+"guid": "gid://art19-episode-locator/V0/0EtfMZG0NgfcFBJ2CbwzhW6VokW9U9c8PL-cumEkJak"
+},
+"531": {
+"dur": 3534,
+"guid": "gid://art19-episode-locator/V0/buDPc61ml6hvO6LV6LiLGJR2l8PMNxPmqhe3NUNwfag"
+},
+"532": {
+"dur": 3352,
+"guid": "gid://art19-episode-locator/V0/yaPzL4J0jx9vyf0L824DlMB01h0v5V3kWLnbcZSD38o"
+},
+"533": {
+"dur": 2884,
+"guid": "gid://art19-episode-locator/V0/qOcyuBbqBfO2GTVN0NOT3PA-Dyqhfvl7QIZr5NdHVqk"
+},
+"534": {
+"dur": 3418,
+"guid": "gid://art19-episode-locator/V0/J_OFfWoYf7_AEHFRCA70GN-wYvEHZ-FlyoXFr9Blruo"
+},
+"535": {
+"dur": 4355,
+"guid": "gid://art19-episode-locator/V0/LHCxYKNboU60Ae_01hXph8jziW4HUsKfQxvwPYvChwY"
+},
+"536": {
+"dur": 3972,
+"guid": "gid://art19-episode-locator/V0/yI_jEquG_i6OQdXrFV4KtVsoSXakpT49hDPXGVKSly0"
+},
+"537": {
+"dur": 3866,
+"guid": "gid://art19-episode-locator/V0/UL8ckjJwsM53BhZYx5N6-kGByADvCeK3Mu_UUQa7_uY"
+},
+"538": {
+"dur": 3455,
+"guid": "gid://art19-episode-locator/V0/le4dKnz3TiLPHKub9gfEkIk8TF7v6iMdMKsx8yOxnVQ"
+},
+"539": {
+"dur": 3088,
+"guid": "gid://art19-episode-locator/V0/N4N8C6m1-VmK2UzgzzOtyKbEvzpbp6nL_oCcefTr1os"
+},
+"540": {
+"dur": 3308,
+"guid": "gid://art19-episode-locator/V0/gkuagbsVr8qkzG_Dubk5-zhmyNsCQYI-xOP28PR_YiQ"
+},
+"541": {
+"dur": 3220,
+"guid": "gid://art19-episode-locator/V0/vFIXDVS4gIdcHlumYXrwzKk2yLlbDvYXSNmnE9K_joI"
+},
+"542": {
+"dur": 3141,
+"guid": "gid://art19-episode-locator/V0/kUr2ylLZJLnBrogG3sJx_a7DLBNX_dGU_jPb3Spkm7E"
+},
+"543": {
+"dur": 3825,
+"guid": "gid://art19-episode-locator/V0/wm6lGm1j0MkkJqYQ-m6UQGLBGekXgmKz5_cVtKtylcc"
+},
+"545": {
+"dur": 3101,
+"guid": "gid://art19-episode-locator/V0/syzv45EK6kSlRgYfqt_2YMU7v3iAJrfpbPsSTt36pqo"
+},
+"546": {
+"dur": 3254,
+"guid": "gid://art19-episode-locator/V0/1uCT5m1_YeIAkkXGIVcL9sl3jOu0pCXIDtE-PS2qRzU"
+},
+"547": {
+"dur": 3766,
+"guid": "gid://art19-episode-locator/V0/3pzdriAVyeyn3AN1aeYEVVF04l7zHf_prSqbi19fsFc"
+},
+"548": {
+"dur": 2917,
+"guid": "gid://art19-episode-locator/V0/u2g1-6Jy-iGcfXWs9EyEqf7IbwLZciwc5xlM6zAAPAU"
+},
+"549": {
+"dur": 2307,
+"guid": "gid://art19-episode-locator/V0/Lop14wdv3QwdtRXz6TZbJnS4VMYkOMlSX0XXLcwTAaM"
+},
+"550": {
+"dur": 2848,
+"guid": "gid://art19-episode-locator/V0/u-1R5ytfBS7o8gPNxlwFfayeY2P0z_MpanNw-MGpX1M"
+},
+"551": {
+"dur": 2993,
+"guid": "gid://art19-episode-locator/V0/uHu-p4oct2EakEleytCUX6FzhqB91XW0Q_gJHlnP188"
+},
+"552": {
+"dur": 3705,
+"guid": "gid://art19-episode-locator/V0/tlXmlYGWGYP4Dm7knCIMgjDkQ44l4ZHekzbvUQfMvd4"
+},
+"553": {
+"dur": 4308,
+"guid": "gid://art19-episode-locator/V0/wWVUcu_GPYXyn_cDtVvATQIcY_dM2p8eJMtvZTj7IH0"
+},
+"554": {
+"dur": 3083,
+"guid": "gid://art19-episode-locator/V0/DUtSnFRSDO30aywn9RzIXc1TfunlpLm0OmkBr0mF_Ds"
+},
+"555": {
+"dur": 3231,
+"guid": "gid://art19-episode-locator/V0/DzlgC0YXhqZVH1OxbZD3mZjC0nNOartKKazW-PFPERA"
+},
+"556": {
+"dur": 3242,
+"guid": "gid://art19-episode-locator/V0/u-wBc99tOQZJrfFi_OLMg52x3BwcEHMwgb0f_-jkbPU"
+},
+"557": {
+"dur": 2809,
+"guid": "gid://art19-episode-locator/V0/ztCLFA95G7vw6lRZlrti-_SRntMZAKpQTv4N75Evuhc"
+},
+"558": {
+"dur": 2143,
+"guid": "gid://art19-episode-locator/V0/y08fgG3VBNUenndrBdkrbxd2WVfNE7k5IKSPXCuOey0"
+},
+"559": {
+"dur": 4130,
+"guid": "gid://art19-episode-locator/V0/xHfPhIqq4okRnY3nfiVbCvzMpdrvp_BDqEdDEwb2tTI"
+},
+"560": {
+"dur": 5163,
+"guid": "gid://art19-episode-locator/V0/eTigQXuPLZqywObEM1dRWnLAgCxXJP4_pgBeZxHJVpM"
+},
+"561": {
+"dur": 4175,
+"guid": "gid://art19-episode-locator/V0/YFGoNGH5Iuk3YrnzTCqmVaW-i70o0NdQX8jjxkvJQFw"
+},
+"562": {
+"dur": 3647,
+"guid": "gid://art19-episode-locator/V0/kMREfB7IAl8kteBDFa2LZ8OPjqkIRJpuNKHB7-fDxBg"
+},
+"563": {
+"dur": 3464,
+"guid": "gid://art19-episode-locator/V0/541SbI5hl1NA_EgtkOCht6fI8K6DMawidc0LdBbQ8IU"
+},
+"564": {
+"dur": 3309,
+"guid": "gid://art19-episode-locator/V0/Uk6Gb42gkJk8nEazecuuA_F_DcR6MkvWxRpqZyNiPVI"
+},
+"566": {
+"dur": 3657,
+"guid": "gid://art19-episode-locator/V0/ZZLOXvslk1GgbuzAaBZzPJoUEbq4CppJ8ofF_cf1fkM"
+},
+"567": {
+"dur": 4306,
+"guid": "gid://art19-episode-locator/V0/WDx6-0hYazaTcW3jyX40zpHFRKGZUCGNkMcMccT-KQ8"
+},
+"568": {
+"dur": 3487,
+"guid": "gid://art19-episode-locator/V0/3k_CpmuL0TreJghinhEBlTWkyEUdDFnanvjh9UbMe6w"
+},
+"569": {
+"dur": 4239,
+"guid": "gid://art19-episode-locator/V0/w0l3rasyA2FaPfJb-ioPRVsCDJvBCBkrk8E4tPFMmEE"
+},
+"570": {
+"dur": 3256,
+"guid": "gid://art19-episode-locator/V0/GMjX2bKP21hDU2ckRmR7dnVmM0VluSMbLM589E98gBI"
+},
+"571": {
+"dur": 3169,
+"guid": "gid://art19-episode-locator/V0/CkPlzuRDV8kR4pd4NYIWmEA6-Q9Q-7bGHn_TEUAxILk"
+},
+"572": {
+"dur": 3824,
+"guid": "gid://art19-episode-locator/V0/8Kf_BxAwUv3BTjM0tlsN0f157hfat-tjlPvTSrBwkmU"
+},
+"573": {
+"dur": 3611,
+"guid": "gid://art19-episode-locator/V0/JHfnG1wxYF7HRMszxuHSRks1B-Y3IM_LTh02cuVhQuk"
+},
+"574": {
+"dur": 4290,
+"guid": "gid://art19-episode-locator/V0/5Sh2mQvrz8MlBPamvASAbWZkC7hbQ5MMqmrA_oIvKGY"
+},
+"575": {
+"dur": 3264,
+"guid": "gid://art19-episode-locator/V0/BvNx7XfnioB1QlXPliM3wDw6BMXg1_mKTuw-X-n0Pm8"
+},
+"576": {
+"dur": 4146,
+"guid": "gid://art19-episode-locator/V0/VB1vCLqKyOubOWP__CKMCcrjAdjZaCAcv6mSaSplGAo"
+},
+"577": {
+"dur": 3860,
+"guid": "gid://art19-episode-locator/V0/E5Mh6fjcYU2pUANiVsgO1JgUt-fb8oyfVHbvRSSYi3M"
+},
+"579": {
+"dur": 2875,
+"guid": "gid://art19-episode-locator/V0/n6YxmxABZJyWZ94j1nzzsLT96Tk3c4ri_GmNKk-0ZeM"
+},
+"580": {
+"dur": 3919,
+"guid": "gid://art19-episode-locator/V0/mzHX3yqeTphlFj9wN5YFhixQZWH6-YapdO2_0aUMsiw"
+},
+"581": {
+"dur": 4161,
+"guid": "gid://art19-episode-locator/V0/0b10rb3znAlAgk_0J6bXv5jM8dsaXaQMO6rn0ZOcjGg"
+},
+"582": {
+"dur": 2892,
+"guid": "gid://art19-episode-locator/V0/2aDXlI68V4I77m4OrzXxXhHKTG6zYizSFYJ74sBBi5s"
+},
+"583": {
+"dur": 3416,
+"guid": "gid://art19-episode-locator/V0/vzcdh44usZMLQspF68Qzy_qyScxIW-YcqxVlpgZECQk"
+},
+"584": {
+"dur": 3647,
+"guid": "gid://art19-episode-locator/V0/Q2jkzg6twg_OjKQObvftjVqE7Pw0aLGTTOqXo9ojCGk"
+},
+"585": {
+"dur": 3474,
+"guid": "gid://art19-episode-locator/V0/Ip3uziZ7kNuU6ZpDMSkAPpy-GEFeQw6XvvrEMw39jNs"
+},
+"587": {
+"dur": 4427,
+"guid": "gid://art19-episode-locator/V0/XXZvJgPWNTO9RJy2nsxWVV5VezhquApEuWinkrnUWZs"
+},
+"588b": {
+"dur": 3043,
+"guid": "gid://art19-episode-locator/V0/T95OWhm_AK6p-xchcAoaIr85qZgSizdE0SjRabYz3zE"
+},
+"592": {
+"dur": 3634,
+"guid": "gid://art19-episode-locator/V0/C8d7Xy-lI9MG8ZViXBAk1qU8OM2APVu6JbhBSVGODX4"
+},
+"596": {
+"dur": 3570,
+"guid": "gid://art19-episode-locator/V0/Mihi9zhdyaV1mMg-ZSXcnBAHNDIk0TfjOYBLuq8Pk_A"
+},
+"597": {
+"dur": 3601,
+"guid": "gid://art19-episode-locator/V0/6FIHDhHcEtCQqvSuwAMbX0wXLkVpK7uofhL2IYVqbsw"
+},
+"598": {
+"dur": 3688,
+"guid": "gid://art19-episode-locator/V0/CZms_ZKjI9qRvouKUvWLZdVra1VyYh0koiU4VTFuaE8"
+},
+"599": {
+"dur": 4450,
+"guid": "gid://art19-episode-locator/V0/_OQrTeeMPd9plNFfTXFj0GA_uCvBps3GGcLlDhldUEo"
+},
+"600": {
+"dur": 2229,
+"guid": "gid://art19-episode-locator/V0/N4iegwU7RE3DOBM1CFjtpBJyMcEQnQ4pTPzJuuQpf5U"
+},
+"601": {
+"dur": 3090,
+"guid": "gid://art19-episode-locator/V0/GDztGfQYCBW0F9T61tHnIfhWJvc-cjFUp4ElFZinUlw"
+},
+"602": {
+"dur": 2978,
+"guid": "gid://art19-episode-locator/V0/nG4H32W1ieWKgNuRDQ7TCEyicHZfDgw0YoeZ6m0wIkw"
+},
+"603": {
+"dur": 2859,
+"guid": "gid://art19-episode-locator/V0/xh1L1NY0dhM1FbpAPLO7O0ZtsEftkaIuccP96fdlXBI"
+},
+"604": {
+"dur": 3617,
+"guid": "gid://art19-episode-locator/V0/JvBsCPJDpH2ASNrXbk9MbIp8muKfBub0CKskW6podoM"
+},
+"605": {
+"dur": 3293,
+"guid": "gid://art19-episode-locator/V0/T4MatTuXTmZu0tmZvmIUEkEMZcaMKbTZI5zcJfBasOI"
+},
+"606": {
+"dur": 3700,
+"guid": "gid://art19-episode-locator/V0/ry4kzM_onYgqs4KANOdCnxMv_49554lKpM6hPMIrNes"
+},
+"607": {
+"dur": 3307,
+"guid": "gid://art19-episode-locator/V0/BrSNc5bUezbyqHJ8INXpy3v3YQFxC2MGeBiEyk0m7iE"
+},
+"608": {
+"dur": 3748,
+"guid": "gid://art19-episode-locator/V0/Sk7VeBX9DXWaHNfy5n510k9JqivH61HLV0Lc83yPtRA"
+},
+"609": {
+"dur": 2984,
+"guid": "gid://art19-episode-locator/V0/FJ8MGvfk8jMge6n0B51qh_03IxIpU-lFuFEaAi14GPM"
+},
+"61": {
+"dur": 3155,
+"guid": "209177dc7f9f326f3b4b7eeaad5cb72c"
+},
+"610": {
+"dur": 4280,
+"guid": "gid://art19-episode-locator/V0/ILN9WiiQ1b3oDC9Ng9_VRylR5z-ZoETU0TNwBtcLPUU"
+},
+"611": {
+"dur": 4355,
+"guid": "gid://art19-episode-locator/V0/kz5Z1qh7cpn7p8e7s5FxjbwdQ3hDlgiQTN0LQoUCYnw"
+},
+"612": {
+"dur": 3516,
+"guid": "gid://art19-episode-locator/V0/ZqgAldtf7P_XXknO2QAp90Kl7Z-gcXWL7kXnBr8jiUI"
+},
+"613": {
+"dur": 3413,
+"guid": "gid://art19-episode-locator/V0/2owbDW0YCODi8Ywnnp1IENY4eMB0tHQB6PW2jiVIMuE"
+},
+"614": {
+"dur": 3295,
+"guid": "gid://art19-episode-locator/V0/vjznx9QJQEuAgAM4iaBQ4ReNeT_qF-8hpGte43hXWg0"
+},
+"615": {
+"dur": 3651,
+"guid": "gid://art19-episode-locator/V0/NEVYq4rCjzi6VLA6OyI0rKPX499xPUrvJ-MlpyzARZE"
+},
+"616": {
+"dur": 4247,
+"guid": "gid://art19-episode-locator/V0/J1NXB8ZMKSjq1WLu7mT-ifoUF8i9hEh-njMduhBXeXA"
+},
+"617": {
+"dur": 3497,
+"guid": "gid://art19-episode-locator/V0/29PL0rGSLF06jq6yA2-2Fk-NEg5UhZL-HD4BEHYSvsY"
+},
+"618": {
+"dur": 3672,
+"guid": "gid://art19-episode-locator/V0/0BRr5pgkM8slWHScJRlEHqfUnFxcuMhlFKeedL19ma8"
+},
+"619": {
+"dur": 3678,
+"guid": "gid://art19-episode-locator/V0/mE3X7RDZucMJlXB5KZsnB5BcCGwcpDa2zo9DFRB7t0o"
+},
+"620": {
+"dur": 4901,
+"guid": "gid://art19-episode-locator/V0/SjkMbnc43OUfWPNAJJRz0QyNibrKAvIeje_7AhIi348"
+},
+"621": {
+"dur": 4923,
+"guid": "gid://art19-episode-locator/V0/EClUhhah-RIDEu-c_tkJhL5B4iODOWVQbEJRdocqves"
+},
+"622": {
+"dur": 4018,
+"guid": "gid://art19-episode-locator/V0/ys9-e9rAMSNA3f4IYbnHFT2puHTHfbtTzD0QYDwgSVc"
+},
+"623": {
+"dur": 4363,
+"guid": "gid://art19-episode-locator/V0/YjHJFsc2Pm5AftOYB1nPR1c_2dIot9dtbLowl5JTT6c"
+},
+"624": {
+"dur": 4548,
+"guid": "gid://art19-episode-locator/V0/uL-lrugCHYjehvMw2MuSCMTzxNOf5xYGhwk9_jm9VW0"
+},
+"625": {
+"dur": 3061,
+"guid": "gid://art19-episode-locator/V0/oxkAWvj9jSjIHHsvhaGqyuqYTC610slErEzmRgZTkC0"
+},
+"626": {
+"dur": 4309,
+"guid": "gid://art19-episode-locator/V0/Yei3s44kPI0O0ckxukUsULaZoN1A7S3Klia9oNKq4Gs"
+},
+"627": {
+"dur": 3965,
+"guid": "gid://art19-episode-locator/V0/KECUinNWBf4OxyPvXXTSzZj4R37Xor1iL575lKr4YtQ"
+},
+"628": {
+"dur": 4282,
+"guid": "gid://art19-episode-locator/V0/xg2Y2bSDsMrdp87D3xEgB8P3woTguEHIClhOh5Hksm0"
+},
+"629": {
+"dur": 4396,
+"guid": "gid://art19-episode-locator/V0/P0BZR_66m_K8c_iL8YBBu5lPWb4tVuGYZIxn1VrH3u4"
+},
+"630": {
+"dur": 3193,
+"guid": "gid://art19-episode-locator/V0/p6t4eOSzyerYuCxVODV3phGI8xJ1QnJDZF6DFSpHViY"
+},
+"631": {
+"dur": 4120,
+"guid": "gid://art19-episode-locator/V0/oIuM5B5HLbKC8mRkR8U4B25d2MaFpVcYyW4aob0LC9I"
+},
+"632": {
+"dur": 3730,
+"guid": "gid://art19-episode-locator/V0/AOTYMi94lCOC-PV4hK9l8PBomKlBFb-3Oqu6sgn3mbc"
+},
+"633": {
+"dur": 3795,
+"guid": "gid://art19-episode-locator/V0/hiEvk8ZDi7TBSuzHQJqYjnSY389qkSKtMv9Sr__ePlY"
+},
+"634": {
+"dur": 4845,
+"guid": "gid://art19-episode-locator/V0/MhI6b0q7XuRTp6Wa7wACpoo2PbjTK2_ImN-zuTRu0lk"
+},
+"635": {
+"dur": 4722,
+"guid": "gid://art19-episode-locator/V0/VVL59Cw-33cb4ztTWzX2fna1YnGPIzlr2Jaq11BLKso"
+},
+"636": {
+"dur": 3238,
+"guid": "gid://art19-episode-locator/V0/vLn8ON0ddmU3tKU_lZ4hDzPDffeh7qskzwUF7rKygB8"
+},
+"637": {
+"dur": 3245,
+"guid": "gid://art19-episode-locator/V0/ywf521BFoUv4oTZqh952UliL_7lfX03343SIiOb39mQ"
+},
+"638": {
+"dur": 3925,
+"guid": "gid://art19-episode-locator/V0/gbeV2AI30BY3rZOMA6lLXPHnJzjkX_FCWh-Ag8wjues"
+},
+"639": {
+"dur": 4010,
+"guid": "gid://art19-episode-locator/V0/n-wtqVZ2JS9iRqpe8GQcgNOgMGmVwVus48J0KFO0Z08"
+},
+"640": {
+"dur": 3900,
+"guid": "gid://art19-episode-locator/V0/Fl8JZMK7D-NceVut3PnrFm8cjYpxE3y5L-cEXMVmXaY"
+},
+"641": {
+"dur": 3055,
+"guid": "gid://art19-episode-locator/V0/KeugL5QdEMEFWD-6xKTfsxRees_kPMMUkLK0BC6yYwA"
+},
+"642": {
+"dur": 3658,
+"guid": "gid://art19-episode-locator/V0/hdN6_xtsiHNfMMJLlDlRSH0CwXwRnJtWVx11QFmfuOs"
+},
+"643": {
+"dur": 4050,
+"guid": "gid://art19-episode-locator/V0/ee25b_rWKlF8iRBsJKA_hGJDpIMi0AjQFDT-5a_II_k"
+},
+"644": {
+"dur": 4168,
+"guid": "gid://art19-episode-locator/V0/BwpcGMvRf4zHQNZQoABGH01G0KjOj-VgX2PUOBXALjg"
+},
+"645": {
+"dur": 4245,
+"guid": "gid://art19-episode-locator/V0/yrWpviAjnUN9Ai5nU8swMJQQlhCjP4C2KrjIEEyEFTI"
+},
+"646": {
+"dur": 3328,
+"guid": "gid://art19-episode-locator/V0/Zw7szzz4_1ji6ZCv0cdiY76RDv7be521LZK0YRfbdZc"
+},
+"647": {
+"dur": 3397,
+"guid": "gid://art19-episode-locator/V0/lglFXmRWj0wrmLNCbBXV4j-BwYouETVIOXSWm_4qWEw"
+},
+"648": {
+"dur": 3896,
+"guid": "gid://art19-episode-locator/V0/MJTzlBWdph8H5WIyiY4HDpvQcWWMZZrA_9q4bPLZqPk"
+},
+"649": {
+"dur": 3442,
+"guid": "gid://art19-episode-locator/V0/L8gix-UxZjVmo6uRBf3jOsksoSD8avDfWmglgYTT8ls"
+},
+"650": {
+"dur": 3635,
+"guid": "gid://art19-episode-locator/V0/6IBmEE0xfcGSj2sPP1ZuBMTHkmuQocNy9A9TZ0_aPvY"
+},
+"651": {
+"dur": 3830,
+"guid": "gid://art19-episode-locator/V0/YfpBYNaJrd6zSItoerFxiLrzE_BvTFRhioNY8ZcEya8"
+},
+"652": {
+"dur": 3937,
+"guid": "gid://art19-episode-locator/V0/QfWMTafySikSnZ6nAUWAshVXNfeVsrgokZ5JeqO5maQ"
+},
+"653": {
+"dur": 4193,
+"guid": "gid://art19-episode-locator/V0/9yweFa-HtIuqPgD7ubyeJbBD9SxUJ8IUsHRbxZCCU4E"
+},
+"654": {
+"dur": 3747,
+"guid": "gid://art19-episode-locator/V0/oAe7ppP9DtKIhXmmr4MBM241ls3Nb_Lohu30BvE0r0Y"
+},
+"656": {
+"dur": 3838,
+"guid": "gid://art19-episode-locator/V0/yZL31Og88gxsElmig5EzJpFkdC3gCGVQzIo-5eiIzAQ"
+},
+"657": {
+"dur": 3710,
+"guid": "gid://art19-episode-locator/V0/S-MU7y4kT3Pfny7KoYIyTVpidHEISFBAqawzkFhf2uo"
+},
+"658": {
+"dur": 4134,
+"guid": "gid://art19-episode-locator/V0/a_Y2czVJZHNoJGxf7I-4IMA4FT6HeopzaGVBX_N_gpQ"
+},
+"659": {
+"dur": 3129,
+"guid": "gid://art19-episode-locator/V0/ZAeKTnxVCnQde0u22aS1L9A8YD8y7omD65LsABeLBmo"
+},
+"660": {
+"dur": 4179,
+"guid": "gid://art19-episode-locator/V0/pEkRaqdONRftImZkjT_OcbG8B7JIv8IJkg9aOfUnCQg"
+},
+"661": {
+"dur": 4357,
+"guid": "gid://art19-episode-locator/V0/nlRB6l_RwieYOMajQ4qyS-CgKe7VCh-eC__l6bw79dY"
+},
+"662": {
+"dur": 3385,
+"guid": "gid://art19-episode-locator/V0/_drlGbsgFphoK1ZURWf-ZggcWN1pTFNPbbUDmPMsRE4"
+},
+"663": {
+"dur": 3968,
+"guid": "gid://art19-episode-locator/V0/_NolDeGLOGlYGvkFX867mQAfNIWLKKBnFSI82AGD9kU"
+},
+"664": {
+"dur": 3698,
+"guid": "gid://art19-episode-locator/V0/bEuvYrZp5zy1JyOqqdQUlZyO1JJmZucmSZpSoJDEPlE"
+},
+"665": {
+"dur": 4708,
+"guid": "gid://art19-episode-locator/V0/XnCrhQCfq4Rlop0MGwXlyt5_dY46Lhs5qlymo1OEAzo"
+},
+"666": {
+"dur": 3091,
+"guid": "gid://art19-episode-locator/V0/hXtNQw7o19BVMb8VZ_OZRXCd_dhVZvppy6SWqm-eCaY"
+},
+"667": {
+"dur": 2562,
+"guid": "gid://art19-episode-locator/V0/72rw1P_4OgMhK5qOlk7AupDKjNvpziLxcILVgxWpulo"
+},
+"668": {
+"dur": 4663,
+"guid": "gid://art19-episode-locator/V0/MGN21D6g98v7IohpZGd4HgjKBFH6k69o8fRYD3WkyaI"
+},
+"669": {
+"dur": 3432,
+"guid": "gid://art19-episode-locator/V0/w15uZ8BYGc_W-fuEQoRiuTM9O3FZd47MK21iVAd_QRM"
+},
+"671": {
+"dur": 3560,
+"guid": "gid://art19-episode-locator/V0/Xb8qLz8on_dA7_EUWpoDmp6aKNA1VVxuTuQnVkevVhg"
+},
+"672": {
+"dur": 3267,
+"guid": "gid://art19-episode-locator/V0/Mdkh7y_KTDrXIV9zLMj-qpQHWvpZRJ_Xll4uuK8RJU4"
+},
+"673": {
+"dur": 3749,
+"guid": "gid://art19-episode-locator/V0/N4zBRN4lGztW9vm57D0ipujFqhHcpGcKa3Yu1DEx0eQ"
+},
+"674": {
+"dur": 3377,
+"guid": "gid://art19-episode-locator/V0/VP5hGzjWfWnRJ5bwvN352ujgRSnEXi7QxUYaxKGIO9I"
+},
+"675": {
+"dur": 3549,
+"guid": "gid://art19-episode-locator/V0/QOZ8s2dZtiT3_z0nfYeyBYc7I_rc-wTW0Y-I7QLjT5A"
+},
+"676": {
+"dur": 3511,
+"guid": "gid://art19-episode-locator/V0/JUEVowNN3sEdTv7vrlhHADMtWa8rTiv9oBzhAw9A4qY"
+},
+"677": {
+"dur": 5210,
+"guid": "gid://art19-episode-locator/V0/pH5LFgdUFgIqDhdVUQtBSvyiHXatQoaHFbmDTB54qIc"
+},
+"678": {
+"dur": 3545,
+"guid": "gid://art19-episode-locator/V0/3I9vYEJg94g1ZwZtSA3SYGCbGYXSor0S_zs3PjqgFMQ"
+},
+"679": {
+"dur": 3517,
+"guid": "gid://art19-episode-locator/V0/8Miqkcq8AYARK6Jl46_mTrdfZ-lexPvf5o8hS8F1GOk"
+},
+"680": {
+"dur": 3413,
+"guid": "gid://art19-episode-locator/V0/c_Hbor6RZwrPr55IRMUY5TtRQEnJLOF_C_wzRhsN1IE"
+},
+"681": {
+"dur": 3692,
+"guid": "gid://art19-episode-locator/V0/kUA5-FNSNFhGqrHdkQnCi_ZWSWp_iYolrBdICvJZDlM"
+},
+"682": {
+"dur": 3572,
+"guid": "gid://art19-episode-locator/V0/l_V2cCmJecuXvrfoo95LtXTdBs1iWQ527Y6XIXT5Wss"
+},
+"684": {
+"dur": 2601,
+"guid": "gid://art19-episode-locator/V0/soNopsbbJTaJC6tgYSJhneL6TFjM1PhRuQFbWC9akuE"
+},
+"685": {
+"dur": 3123,
+"guid": "gid://art19-episode-locator/V0/2g4zFXyOnmm4o4WqoqTEDf0LY6jIyzLKeDUbwGf96gA"
+},
+"686": {
+"dur": 4565,
+"guid": "gid://art19-episode-locator/V0/EnSpeQUKLJi9dcWLcz_iOQoQDrxfrE1mpbQgDyyJvrw"
+},
+"687": {
+"dur": 2871,
+"guid": "gid://art19-episode-locator/V0/550qPQSjDfZiZ_YZ9sxC3SHCGODtVeN1tTMbRndM7Gs"
+},
+"689": {
+"dur": 3372,
+"guid": "gid://art19-episode-locator/V0/aQCDo9e1XcEAUpMXsP3tKyuHJQo_kLqMqWEefP7Unz0"
+},
+"691": {
+"dur": 3228,
+"guid": "gid://art19-episode-locator/V0/lJoAyBAJVUZYSxt4bBmuGFg-QMvi3p9CIKuuV_5Ykqw"
+},
+"692": {
+"dur": 3952,
+"guid": "gid://art19-episode-locator/V0/JtaSEGOTxrCS7yei2_VHXVxTiQ2ajGbQKcWEbYChIys"
+},
+"693": {
+"dur": 3355,
+"guid": "gid://art19-episode-locator/V0/Vawckp_4wtCScJyjlgYZyPKR0tNLImAhQ9Y1UuFSLFs"
+},
+"695": {
+"dur": 3293,
+"guid": "gid://art19-episode-locator/V0/M7DtMyPEL2ugl0ZFPxlWfJPxJrQ9WkApXNQLmyiyORA"
+},
+"696": {
+"dur": 4118,
+"guid": "gid://art19-episode-locator/V0/Phetm76br8QOg8H23I6Wkr1q2RA0szEPX7zQ17y7B84"
+},
+"697": {
+"dur": 4533,
+"guid": "gid://art19-episode-locator/V0/SMp0fvZ2mHEzbr3pl4LoBpVmeHmGubzYhIyvsBeTnwk"
+},
+"698": {
+"dur": 3179,
+"guid": "gid://art19-episode-locator/V0/fBclqUJXz-ZCV550-yO_fQRC2fwqnslB1-7e1iaXtaw"
+},
+"699": {
+"dur": 3884,
+"guid": "gid://art19-episode-locator/V0/c6JtJzde12OlpSP8jCNuykpnCFIPcHkTyp1kq-z_nUk"
+},
+"700": {
+"dur": 2833,
+"guid": "gid://art19-episode-locator/V0/5yQZ6lAaXx8G2mISM_dDADvtx_WPMH14BhY9e5R0rWs"
+},
+"701": {
+"dur": 3572,
+"guid": "gid://art19-episode-locator/V0/bKVhW6CiboNZ4dPLPln4pt7ytfNoAt-BRva6N13jif4"
+},
+"702": {
+"dur": 3812,
+"guid": "gid://art19-episode-locator/V0/znRFYJfiDzyA1QRSKnogSjpsfyGs5MvVk3yNcuPJbIQ"
+},
+"703": {
+"dur": 3881,
+"guid": "gid://art19-episode-locator/V0/F_ViQrlV3eZ8qbDoSyb1Mo4XMMKw0KA2P120xefPm34"
+},
+"704": {
+"dur": 3872,
+"guid": "gid://art19-episode-locator/V0/-EFHtKFPtUqmvOO245OSn1G55x1UU73_p-7z1awVT0o"
+},
+"705": {
+"dur": 3718,
+"guid": "gid://art19-episode-locator/V0/vV_EK6CACqLQVYtJ2Fk6IRViOGN2Z5qC3oU4hIbB2as"
+},
+"706": {
+"dur": 3467,
+"guid": "gid://art19-episode-locator/V0/O9EZGoGR22295FBdF44gjSnLYK9aUPqjnTkEs2tll1o"
+},
+"707": {
+"dur": 3016,
+"guid": "gid://art19-episode-locator/V0/VHVy2kPKiIsaV7b-xrXjFviO2lifWJN0IQUGdXht5lo"
+},
+"708": {
+"dur": 4032,
+"guid": "gid://art19-episode-locator/V0/viM0u4kpqrHqTmoK6hW-rp2iTcKLa4TZA1n0dZT8d8M"
+},
+"709": {
+"dur": 3971,
+"guid": "gid://art19-episode-locator/V0/ZfLcp17CJwXOq3Q8dzuqdsOpzbA8DDNbNbCr_txcDKk"
+},
+"710": {
+"dur": 3258,
+"guid": "gid://art19-episode-locator/V0/5Py_-0WKbwYEVrKYlWFPPeKG3Yn5xpU-anyGRbnQPbY"
+},
+"711": {
+"dur": 3750,
+"guid": "gid://art19-episode-locator/V0/W_e6VK3OnY-k3KoXM6nF5xtz93GeOqD8qLowc0V34nU"
+},
+"712": {
+"dur": 3530,
+"guid": "gid://art19-episode-locator/V0/Eh6quhikuwNoUP6EiJfkGRFNISrIuQxwG_TnOqWni0w"
+},
+"713": {
+"dur": 3215,
+"guid": "gid://art19-episode-locator/V0/uDYHiZwsxJkuodaLkYNsMErcHk_jpJ1NKze-JoHNZfo"
+},
+"714": {
+"dur": 3534,
+"guid": "gid://art19-episode-locator/V0/4W0uzzGfa-1dia8ocZaQvU20HRyQETlm9RoHngpQ0MU"
+},
+"715": {
+"dur": 2498,
+"guid": "gid://art19-episode-locator/V0/ColpU8sxMkMh2wt22eDc18nb6CkawWqOF92Ot7BBMl4"
+},
+"716": {
+"dur": 3779,
+"guid": "gid://art19-episode-locator/V0/rSVhRsbdxhsE5Zr8sxWyD7G-JATVdQOhQQIq4DMJFbU"
+},
+"717": {
+"dur": 2532,
+"guid": "gid://art19-episode-locator/V0/DhBWwYPlRqBy4rpH_NILDPOz1W8wuGs00xAKG97fQx8"
+},
+"718": {
+"dur": 2390,
+"guid": "gid://art19-episode-locator/V0/euLyz6B-EbYeqGN7aoUMyPtzKjCTCwAbD4hIQqcZF_M"
+},
+"719": {
+"dur": 2784,
+"guid": "gid://art19-episode-locator/V0/9xadj7Q1GeQhZr-uFL8ELganMNawaxT9myIu9smwa4Q"
+},
+"720": {
+"dur": 2696,
+"guid": "gid://art19-episode-locator/V0/0gDH27xLFCACu7ZEOPfIS2WYyyQxB3NaWP3j2b1g6CM"
+},
+"721": {
+"dur": 3509,
+"guid": "gid://art19-episode-locator/V0/nTQVV-Hhl9nH2_zcXzx7XkQnc9ekNsjP0RvjoGKXCdc"
+},
+"722": {
+"dur": 3107,
+"guid": "gid://art19-episode-locator/V0/z3vh1AxyiX68GUYn_dXi-9Ntw0eoilc2-yWtSWLEXiY"
+},
+"723": {
+"dur": 3338,
+"guid": "gid://art19-episode-locator/V0/QlnefAbNwyIbGjvPbuVT_2GK8I8O_F298ppGjfIXZ-0"
+},
+"724": {
+"dur": 3778,
+"guid": "gid://art19-episode-locator/V0/gEBXhJ2-xzfz3WXBRW6crraNPo9IENF_REVe1zzLYd4"
+},
+"725": {
+"dur": 3141,
+"guid": "gid://art19-episode-locator/V0/Cl1X_dBs4GJevn9YQ55b3ve2UMYswTWJMllUnq_6C2Q"
+},
+"726": {
+"dur": 3806,
+"guid": "gid://art19-episode-locator/V0/63cGrGnoRZB7kd0jv5kVaPSafu-qA8Iclb_eWArP3PM"
+},
+"727": {
+"dur": 4056,
+"guid": "gid://art19-episode-locator/V0/T-KGMRbo8FB8tK5vc27NWyYRRcZaF7I5wTTJfDKueT0"
+},
+"728": {
+"dur": 3265,
+"guid": "gid://art19-episode-locator/V0/QJ7YZexAJX1q2ZFkOUhcNokZAhXM0HF6yKKzcrGQt4I"
+},
+"729": {
+"dur": 2973,
+"guid": "gid://art19-episode-locator/V0/Av69bixeCEY13qqUOAIvmfh3ASBRokOqJXI4qqT7kog"
+},
+"730": {
+"dur": 2899,
+"guid": "gid://art19-episode-locator/V0/Nwkc15sM3YaG3MgrEnQa8CmQC8iz66acQCXL3ItRVnw"
+},
+"731": {
+"dur": 3403,
+"guid": "gid://art19-episode-locator/V0/mtDuVMW5sJAG1OChQ8NNV0gaVuIJI8R0GmbKEYgiwZA"
+},
+"732": {
+"dur": 3229,
+"guid": "gid://art19-episode-locator/V0/xa0X0CC11X5-fQSdaAQtks_mgyZHpH298rc25nBxXWM"
+},
+"733": {
+"dur": 4216,
+"guid": "gid://art19-episode-locator/V0/VA_SMCxECh-f3mjJ3wN2z8QU36zDCBWFgjJqxRpoGl8"
+},
+"734": {
+"dur": 3175,
+"guid": "gid://art19-episode-locator/V0/_eV1nhV5WB-9GB1lM2nDt_XsfX3An4zug3O2Lr0Ewos"
+},
+"735": {
+"dur": 4220,
+"guid": "gid://art19-episode-locator/V0/5PKd19z1teZYNUCGMbybU9cH5ooTZhdx7YGxNYJJyyc"
+},
+"736": {
+"dur": 3989,
+"guid": "gid://art19-episode-locator/V0/0dUTFUx3YX1TRwpp_43NgEe_taWbji3t-LKECqKnjUw"
+},
+"737": {
+"dur": 3336,
+"guid": "gid://art19-episode-locator/V0/PhETXoB6UnIeqFTsPI_vBAXq1Qd52Y19Kkdpg32orVg"
+},
+"738": {
+"dur": 3369,
+"guid": "gid://art19-episode-locator/V0/2Rv5OtMEFWLVTrhT01he-5tpw8FV_rY0RNoQ9A-wUaM"
+},
+"739": {
+"dur": 5133,
+"guid": "gid://art19-episode-locator/V0/sjsuouGNUmwCaPNto8LDBu1xQgQzNW1L2FE2tDETzXc"
+},
+"740": {
+"dur": 2921,
+"guid": "gid://art19-episode-locator/V0/ejFX8p21XxaJBuWxKGiZhCL81g2rmFd9bQaUvoEujvk"
+},
+"741": {
+"dur": 3840,
+"guid": "gid://art19-episode-locator/V0/LdCtJgPCFywggDogYdFei4zsdi4j7lHSWWsFbysTtnE"
+},
+"742": {
+"dur": 5094,
+"guid": "gid://art19-episode-locator/V0/xsffWEeiU3gMfL_eD8zAp46r-JW6sNaCzGNIVgr4I-E"
+},
+"743": {
+"dur": 3676,
+"guid": "gid://art19-episode-locator/V0/hVd36gErHQIy7sqwME1XQtOgJX04Vxde32OB7-dVl_I"
+},
+"744": {
+"dur": 3297,
+"guid": "gid://art19-episode-locator/V0/jq38aKh1RcuQOgFr9cLTySs-EbsXavdK1CZ1308jvnI"
+},
+"745": {
+"dur": 2797,
+"guid": "gid://art19-episode-locator/V0/28IJ-sP4kw0zXaeDcrvyGqy40ds4pHSu8UKZ0aEJLxg"
+},
+"746": {
+"dur": 3395,
+"guid": "gid://art19-episode-locator/V0/wC2K9XapbDufNwAUpui3DRaGWjSd9Yq5vn_q-dwZ370"
+},
+"749": {
+"dur": 4373,
+"guid": "gid://art19-episode-locator/V0/gCllRonUDWM1KUgfxQHfyqFMHFl3QjA7BWjoDcAH1X4"
+},
+"750": {
+"dur": 3431,
+"guid": "gid://art19-episode-locator/V0/UUPRF9rRcWW-3p9ffa1B1pIaPgZ-d6LBhsy1zdnC-zk"
+},
+"751": {
+"dur": 3456,
+"guid": "gid://art19-episode-locator/V0/N4wKJIRl23cHp7pyPy7Fk0m_M_S6aD3vtLcxci3FtHM"
+},
+"752": {
+"dur": 3637,
+"guid": "gid://art19-episode-locator/V0/WbZFqb_9uLx71msR13Rm0i6oDMndV8Cl1qWqYqKlZq4"
+},
+"753": {
+"dur": 3130,
+"guid": "gid://art19-episode-locator/V0/jOysnFJRl9IMFHiILuZk1c9UOBehgJiCxpoHjOBLUYs"
+},
+"754": {
+"dur": 3412,
+"guid": "gid://art19-episode-locator/V0/DCGYzxdxF8JPgGEh2-H8iJ2-Syug_GMqF93oM75eg_I"
+},
+"755": {
+"dur": 3232,
+"guid": "gid://art19-episode-locator/V0/7TzQCLTJrnwUZ_545THfDz7s0BvnJLUpU-gcB3slUxg"
+},
+"756": {
+"dur": 3591,
+"guid": "gid://art19-episode-locator/V0/T9WcfcfUz9qyU8DbmKpJLxEsrflGEIyY7R-fttrEcUw"
+},
+"757": {
+"dur": 3523,
+"guid": "gid://art19-episode-locator/V0/JKOsvRJ9JGOyAa9IeytzLb9hwnxJBAowEvHcD41oHI8"
+},
+"758": {
+"dur": 3712,
+"guid": "gid://art19-episode-locator/V0/97SVs6BRSKGYHN-1GNp3QOcMU6vm52vN42VqGU8867M"
+},
+"759": {
+"dur": 2760,
+"guid": "gid://art19-episode-locator/V0/XEV4OldsCIvwooO14IcNTLOjG_wvVg5J3M9qdJ_inuA"
+},
+"761": {
+"dur": 3452,
+"guid": "gid://art19-episode-locator/V0/l6Jbl8qbd0q6Q1ViCzQ4rLY3e0nlnd-3seexZu24RDA"
+},
+"762": {
+"dur": 2831,
+"guid": "gid://art19-episode-locator/V0/nuWw7NZqRvO6MbPSMp1LOTenX0ES7jkEP99EPnQgKiw"
+},
+"763": {
+"dur": 3359,
+"guid": "gid://art19-episode-locator/V0/c6ah-kpyp3xfhKxEj3ihEGKavOxvLTge93UaZrv5610"
+},
+"764": {
+"dur": 3544,
+"guid": "gid://art19-episode-locator/V0/mjlqUoykhkA1o4o7S2eqae-kmNMiO2M5WcnUiReuWBc"
+},
+"765": {
+"dur": 3407,
+"guid": "gid://art19-episode-locator/V0/sw7-sx71bzDxOx1aXskFqoYBeSoIMeLLVryBF0HBr78"
+},
+"766": {
+"dur": 3949,
+"guid": "gid://art19-episode-locator/V0/wcWoANFof4i68wwu7-ssqcjuyBDnAqNuZE76y0a3pNM"
+},
+"767": {
+"dur": 3406,
+"guid": "gid://art19-episode-locator/V0/Y2jsaEZ8XJSu_yfF6QJEosf3dPs18y93Lp4rDooa_8s"
+},
+"768": {
+"dur": 3924,
+"guid": "gid://art19-episode-locator/V0/z7j-7k7xpsgsRvU0uXokLC4uYTXRCz1b_uPY2Z7515U"
+},
+"769": {
+"dur": 3752,
+"guid": "gid://art19-episode-locator/V0/oDKMXlG6tkYFk4T1lG5rzij-hBGZugr6z53ka1N2mis"
+},
+"770": {
+"dur": 3510,
+"guid": "gid://art19-episode-locator/V0/FYt0ZtB1Mp_AzIY0KdtzsnIUGa-f6RFt0pP1d-BwjvI"
+},
+"771": {
+"dur": 3567,
+"guid": "gid://art19-episode-locator/V0/U6XZDji0Ww_lCS_sVozEml9i0TjkNvFTjaQSpFNKepg"
+},
+"772": {
+"dur": 3133,
+"guid": "gid://art19-episode-locator/V0/daGlayytHdZXv7YEFeifASv0lWKbumtAzVFDvZu7eLI"
+},
+"773": {
+"dur": 3554,
+"guid": "gid://art19-episode-locator/V0/UT0QUJkWVoGyyonXdcZtHaqup7mBM0bFJYsGlsbaXmg"
+},
+"774": {
+"dur": 2437,
+"guid": "gid://art19-episode-locator/V0/lQqIjW38XINaIEL0LSuzEBVLbqBKLzcOM8K-PegTjIA"
+},
+"775": {
+"dur": 3679,
+"guid": "gid://art19-episode-locator/V0/xHl9uM4eTH8uoFWaLMd2b_rvbWMl24swZ8w9xazAr8o"
+},
+"776": {
+"dur": 3048,
+"guid": "gid://art19-episode-locator/V0/fb6iJe8pQuCqO1iGKjVW16TenkCGVb98IWHS91LZq5o"
+},
+"777": {
+"dur": 3593,
+"guid": "gid://art19-episode-locator/V0/r2r5Aq_Ga-up4X2lsg_-M6gGqYQQNmUjUF1KjelkuNM"
+},
+"778": {
+"dur": 2832,
+"guid": "gid://art19-episode-locator/V0/x9ARHZCEQdnw4eMXG8f8XADbdmwyUdRE2FmfQlhduYs"
+},
+"779": {
+"dur": 3353,
+"guid": "gid://art19-episode-locator/V0/HDnm0YCVV9wMdJhNUVcQTdGVPltNz9x0_f9AqB6c0EE"
+},
+"780": {
+"dur": 3401,
+"guid": "gid://art19-episode-locator/V0/1WpmwyZ69eiMYM4sR92-dqtBSSzcaqIFFI5yModmzug"
+},
+"781": {
+"dur": 3424,
+"guid": "gid://art19-episode-locator/V0/twe4Rs6lkbjoxIM07lWKbLO8Mc-lRS3-0gRyFt-gPdA"
+},
+"782": {
+"dur": 9494,
+"guid": "gid://art19-episode-locator/V0/usXMl13COsXO1ZrhD8ok1MacMQThVLSDf9JiEWP5eR0"
+},
+"783": {
+"dur": 3457,
+"guid": "gid://art19-episode-locator/V0/dCsGl2opATfaSeeW-_dTaN1-jwsqVAcYECTcLe7y06M"
+},
+"784": {
+"dur": 4506,
+"guid": "gid://art19-episode-locator/V0/Gnt5_hqHZegDTcNBSJRrs7IWmYOCZVfISIWgPhQivuY"
+},
+"785": {
+"dur": 2706,
+"guid": "gid://art19-episode-locator/V0/RH3rSNzo__vwM8ZtUJ4GC-4Gm6YX1q4wcXgSASQhy7Y"
+},
+"786": {
+"dur": 3641,
+"guid": "gid://art19-episode-locator/V0/yFiUrKvvaH2PS3WbCN5v8ZejIPccOjkKSq4oHRA2bTQ"
+},
+"787": {
+"dur": 3986,
+"guid": "gid://art19-episode-locator/V0/IdT3vqMabW9LbqXV_rH9qdKL1VQEcZbTEI2GOaVSKC4"
+},
+"788": {
+"dur": 3055,
+"guid": "gid://art19-episode-locator/V0/EOjxb1AM7T0IZfVTN0keL5lR09hUUVL8yDi77rSAURM"
+},
+"789": {
+"dur": 2764,
+"guid": "gid://art19-episode-locator/V0/_Oai74eWtf-Mvy6IP51tH2vTiVqlTdANAxwkAKp3dHk"
+},
+"790": {
+"dur": 3808,
+"guid": "gid://art19-episode-locator/V0/WgQ_OJihToQDutsI3e2hsE0AYkGePNJorTLMNULRHCQ"
+},
+"791": {
+"dur": 3527,
+"guid": "gid://art19-episode-locator/V0/xVsRYCzxr2ou68JHjuvlvLdnhMIzB1Np_ysr8Ud9yLQ"
+},
+"792": {
+"dur": 3414,
+"guid": "gid://art19-episode-locator/V0/D5V-kD-GmmOENvLv5y5VMpJTSIGQoCGDudVJR7u2Jec"
+},
+"793": {
+"dur": 3902,
+"guid": "gid://art19-episode-locator/V0/am5RD5jeHxoSP23uy7U4hvR03moSSxAdF8dpzOBxQS8"
+},
+"794": {
+"dur": 3472,
+"guid": "gid://art19-episode-locator/V0/9bhIsYnd1ll7QeuWUXwg2fTH68y5MGkshI6ZMcqCaaU"
+},
+"795": {
+"dur": 3272,
+"guid": "gid://art19-episode-locator/V0/7pYXLp34gChuD_tJJ30yQfSARBG1pGxRjsuYpX8BmN0"
+},
+"796": {
+"dur": 3411,
+"guid": "gid://art19-episode-locator/V0/FK4cPBj3K7rmm1LPzKwMNjUNh2vOoQz_bgnp-WoBzH8"
+},
+"797": {
+"dur": 4314,
+"guid": "gid://art19-episode-locator/V0/RntRtt4mc2lD1KfvrEQ27Dfbo1uoXiwuvsvpUkJG09I"
+},
+"798": {
+"dur": 4051,
+"guid": "gid://art19-episode-locator/V0/DPd-MASbOAr_UMarIjxLR6-txtuKIniAup5KUAsgA1U"
+},
+"799": {
+"dur": 4438,
+"guid": "gid://art19-episode-locator/V0/fKpKEYfVNU0_Xm9331dzzI5bYsT9osTAAE-7ki9mPoQ"
+},
+"800": {
+"dur": 3085,
+"guid": "gid://art19-episode-locator/V0/w2dzQkhrgrT62IjPgNhE912lIPFEElmN30L-TsMwUo0"
+},
+"801": {
+"dur": 3516,
+"guid": "gid://art19-episode-locator/V0/H0l_wZVKZZ6tReDTznjSk5fwlCZDbqnXBNXO4Rxx_os"
+},
+"802": {
+"dur": 2660,
+"guid": "gid://art19-episode-locator/V0/NTJoLE9AzEYmqDVG_28OX09w5ItStupf5NAhFNqqQlE"
+},
+"803": {
+"dur": 4057,
+"guid": "gid://art19-episode-locator/V0/bhZH2Lqd6nIS8VBUbuFKVLWHb_XZvZMfN5LUP6GAGa4"
+},
+"804": {
+"dur": 5763,
+"guid": "gid://art19-episode-locator/V0/3Pp-_ZUXLOKuRL-SNBnUWYr6i_YZ1zxFHBiGMUDkMbQ"
+},
+"805": {
+"dur": 3256,
+"guid": "gid://art19-episode-locator/V0/1iz8x_AiSiMlvtJczPrrbCUo4l2giwu9PE2bWaTk9uQ"
+},
+"806": {
+"dur": 3448,
+"guid": "gid://art19-episode-locator/V0/N4K69NTeG2CBuY5oeuvDAxyC-235R4e1o8N7qEZNuf0"
+},
+"807": {
+"dur": 4417,
+"guid": "gid://art19-episode-locator/V0/QQWLLe2dZfE0Mny8kPoJ1hpBvOAyjmNVkIna2K0hydQ"
+},
+"808": {
+"dur": 4264,
+"guid": "gid://art19-episode-locator/V0/0_8BE4z6gGWEunnApAYczS7ZJKOHDk7Kw3S5OGHIFCM"
+},
+"809": {
+"dur": 4076,
+"guid": "gid://art19-episode-locator/V0/KcgtubS_3_0_-q3jiUUGcwq4ZwuFi1bJ8wKDPeNzrJQ"
+},
+"810": {
+"dur": 3983,
+"guid": "gid://art19-episode-locator/V0/yt66Dp0jU_gpdA3LHy5YDmHZ-I5NT9lwOzcqT0KVzeE"
+},
+"811": {
+"dur": 3611,
+"guid": "gid://art19-episode-locator/V0/4nXvQaIqdlxOkR1j4ydCrtlaeq3vF3-4uy2F-iNafoc"
+},
+"812": {
+"dur": 4156,
+"guid": "gid://art19-episode-locator/V0/okfOgCbiTTmY9a6stOST2D7dtNy2RvbV83eHyAOMssU"
+},
+"813": {
+"dur": 4048,
+"guid": "gid://art19-episode-locator/V0/UB2Jyhi1EEWiPYPWlQsLx93cQaI8sNvxh3MI2LMLejc"
+},
+"814": {
+"dur": 3616,
+"guid": "gid://art19-episode-locator/V0/B3dqtBNMj79fJo6XgdulZP0O5L4I73Z3_DC7kfh4sQY"
+},
+"815": {
+"dur": 3908,
+"guid": "gid://art19-episode-locator/V0/MqYRD5dH89FVzNGhljCW1PDSKIbaL3Yc4_rOdfpJYbY"
+},
+"816": {
+"dur": 4805,
+"guid": "gid://art19-episode-locator/V0/b1hnw7LXHPfp9SHs3TykErsnmOEdBEceqFaw7HDWRLQ"
+},
+"817": {
+"dur": 3342,
+"guid": "gid://art19-episode-locator/V0/tOfK2gBSGMSCnMJEUKCUqiGfToYrMdmFZHYnxxsRZHk"
+},
+"818": {
+"dur": 3511,
+"guid": "gid://art19-episode-locator/V0/TXD60ZreiqHVK5cW6L9jOfy3QHRlxe9VMvkchhPyqZo"
+},
+"819": {
+"dur": 3851,
+"guid": "gid://art19-episode-locator/V0/5ckDLGoVcuWmGa898KtU4Pc653TQKAKbAA8grjZmss8"
+},
+"820": {
+"dur": 4216,
+"guid": "gid://art19-episode-locator/V0/S1-gn6k3o54kEjXBJQc8J9iRwr0Cr5jxrvFKZSarkLU"
+},
+"821": {
+"dur": 3810,
+"guid": "gid://art19-episode-locator/V0/EIdnXaOOZn63DpQYz-iJfJu-rn2RC8qhxpvMVTiPUNM"
+},
+"822": {
+"dur": 4631,
+"guid": "gid://art19-episode-locator/V0/vIa9Jl-IJWf913UgpCesffHC5cACB3ti4mZbpEoO0nw"
+},
+"823": {
+"dur": 3428,
+"guid": "gid://art19-episode-locator/V0/IEasV7OG7auGPF2dWLFoderDQZ-VuApESCCE-xISiDc"
+},
+"824": {
+"dur": 4160,
+"guid": "gid://art19-episode-locator/V0/7KOTYCuxzLt9A-X-O-6OjGhkp2QTyldDwW0EzkBB9Uw"
+},
+"825": {
+"dur": 4354,
+"guid": "gid://art19-episode-locator/V0/OCclw22SHFhC1-h7kzgMvYZfOyM5td367omy7yFvlV0"
+},
+"826": {
+"dur": 4075,
+"guid": "gid://art19-episode-locator/V0/teztYUDh6Zt3GN01-SgQQhyn6NGME3U6b-JdzrS1nb4"
+},
+"827": {
+"dur": 2002,
+"guid": "gid://art19-episode-locator/V0/s5-Vqd32VYc77BHw-5lEJJxFWG5SOIycAzYjap_xAtQ"
+},
+"828": {
+"dur": 5528,
+"guid": "gid://art19-episode-locator/V0/j_7NeV0F2bT39rgCZRT5khF_bTAM79L1Vv5GNtvDks4"
+},
+"829": {
+"dur": 2690,
+"guid": "gid://art19-episode-locator/V0/RtHSYJgl7LWy_sDmAIxmQvi3WqlBLLujfy6afl8onW8"
+},
+"830": {
+"dur": 3228,
+"guid": "gid://art19-episode-locator/V0/1LdPneeku6GQHo05dfsi5Vx8kaeLQGf2DbkErLzDBWE"
+},
+"831": {
+"dur": 1963,
+"guid": "gid://art19-episode-locator/V0/G2WwmQTdUQz1ycK1l3RC66NN1V5DJdsuzHluu0l1Vpk"
+},
+"832": {
+"dur": 4726,
+"guid": "gid://art19-episode-locator/V0/wtD4FjBAoqzp-FsTKapht3KgkwWypWonFa8PdFpAY6U"
+},
+"833": {
+"dur": 3536,
+"guid": "gid://art19-episode-locator/V0/3BpRDRGxbXjDFC2kwIAByugmZNQeKiq9J0J5Vj4lYiw"
+},
+"834": {
+"dur": 3389,
+"guid": "gid://art19-episode-locator/V0/HSstZQraDYpbHnMxBrjrSYvR_Erpf0qXK7XpySv_Jy4"
+},
+"835": {
+"dur": 4566,
+"guid": "gid://art19-episode-locator/V0/fEZmf6sCS4ZHsMDe7WvOXdDtoX5S7wyp47K3D1cBRc8"
+},
+"837": {
+"dur": 2428,
+"guid": "gid://art19-episode-locator/V0/3KUKz8xBHSbBfwtQ2hR-qxUBiy7ziybQUOdpW0RaMSY"
+},
+"838": {
+"dur": 3301,
+"guid": "gid://art19-episode-locator/V0/bRWjSwfn7sQkdhVbTv1s2mWQEwRYZ0nvW4brV-5Ke0s"
+},
+"839": {
+"dur": 2584,
+"guid": "gid://art19-episode-locator/V0/A57yoP54XM5iRCMZ3wcAyPReZV0PHn05VIPk7l7M-Yg"
+},
+"840": {
+"dur": 2775,
+"guid": "gid://art19-episode-locator/V0/y4TbEh9fqSmSrFxNKbJxSsoRQTNmaA2doPhVpCKEuIk"
+},
+"841": {
+"dur": 2832,
+"guid": "gid://art19-episode-locator/V0/JMgdeRtGFPPX7zgVgA42rcfAO8toh2yn304l3YCSgAo"
+},
+"842": {
+"dur": 2959,
+"guid": "gid://art19-episode-locator/V0/jOnSIUhT5HdzZqoRzM1udDHV-qnq8JxYub_qx4ugFaw"
+},
+"843": {
+"dur": 3195,
+"guid": "gid://art19-episode-locator/V0/di2TAvIq1KLZe5LtlsAkDzoUHyvcc5ir3ihviBHQ04s"
+},
+"845": {
+"dur": 2344,
+"guid": "gid://art19-episode-locator/V0/6EmyrCrqN5OMmrWNHNBdghgvH8Yy1_nDrTvo1u7IyKg"
+},
+"846": {
+"dur": 2598,
+"guid": "gid://art19-episode-locator/V0/4k98Uhe5I23ouSRbvEgOAUCwiJOtEL_xhVLMakmBhxc"
+},
+"847": {
+"dur": 3025,
+"guid": "gid://art19-episode-locator/V0/oKyztJwWkIC2rUB4ZDEBrHsvHp4ePOXoWY0x7ywSXlM"
+},
+"849": {
+"dur": 3214,
+"guid": "gid://art19-episode-locator/V0/KD2yDrVQj6dNDh_icDjycc3vJ4hvp9pcmcAqIIBSjyc"
+},
+"850": {
+"dur": 1793,
+"guid": "gid://art19-episode-locator/V0/A66GVu9y_yDEPb0CTRx7fahoydSBaQmfpi5vJ54kYF4"
+},
+"851": {
+"dur": 1821,
+"guid": "gid://art19-episode-locator/V0/khFwRzxJQ8XkLWV1pwINeuhnGDBYBFIUmgNmDTDv5NE"
+},
+"852": {
+"dur": 4205,
+"guid": "gid://art19-episode-locator/V0/-Es9auMH0ejAXW98cRrDW62LmcjYMwBEiNLElwZQgNM"
+},
+"853": {
+"dur": 3683,
+"guid": "gid://art19-episode-locator/V0/71VRStdr2qv4FS1PbeSN0EVW9ApJPVn73TgGpIHq34A"
+},
+"854": {
+"dur": 1898,
+"guid": "gid://art19-episode-locator/V0/XDMaFs1JopJ1p6TVy7dD2KCPwlPVpUk7rEthylNo32I"
+},
+"855": {
+"dur": 2611,
+"guid": "gid://art19-episode-locator/V0/HJnbaj6iziInONmUwR69gfO35ylF63UyiSwJ0kyS5bI"
+},
+"858": {
+"dur": 3032,
+"guid": "gid://art19-episode-locator/V0/4A1O_yaeDpABQIS8FXhZ2IcAY9DO8jp62XhP82hryCE"
+},
+"859": {
+"dur": 4285,
+"guid": "gid://art19-episode-locator/V0/d8yy3ydL2FnvQDFZ01z9ZSYZvxgea-cHZ3bPIoSphvY"
+},
+"860": {
+"dur": 1593,
+"guid": "gid://art19-episode-locator/V0/s2wXYvPtQYnnnrWwsoZFBUA0JgKTTEfkfi7S8bIcwyk"
+},
+"861": {
+"dur": 4968,
+"guid": "gid://art19-episode-locator/V0/fRPTHj9dF-AGYxwu9hO_7u6i4pCknbWzXQrpheJkzlE"
+},
+"862": {
+"dur": 2385,
+"guid": "gid://art19-episode-locator/V0/sLsE2BGPGQirAIHbfMVpvEdjTCyTgl8EhGJiV6J9c2g"
+},
+"863": {
+"dur": 2647,
+"guid": "gid://art19-episode-locator/V0/ua9XZR3e0BmDKmb4AkWqziYR1q3XegKnRRmnR4SC6mk"
+},
+"864": {
+"dur": 5527,
+"guid": "gid://art19-episode-locator/V0/NgKOKqpuv787PXqqI-utvHXtRWtmjTHPDAK4V1QIq9c"
+},
+"865": {
+"dur": 5265,
+"guid": "gid://art19-episode-locator/V0/DJbJjTKsiKgKBuBMB-UHrrWilIPBm3HGSOGhH5lgFvg"
+},
+"866": {
+"dur": 4292,
+"guid": "gid://art19-episode-locator/V0/ex9wfeCfQpI-GBxzYbVgYFQsH767Zme78Zpc1zt6YbI"
+},
+"867": {
+"dur": 4474,
+"guid": "gid://art19-episode-locator/V0/nFtI1w4HLyuMLRtX6_AsZ_7-EYN2i9q-l91w4BHBF9o"
+},
+"868": {
+"dur": 4713,
+"guid": "gid://art19-episode-locator/V0/D-KEAJrDPEIFb16KWWIwvHqPYV-muQTrsMZPQfI8Z78"
+},
+"869": {
+"dur": 4079,
+"guid": "gid://art19-episode-locator/V0/JrlpS4u30t9sJ4pflQtPIGbCe26yUovtVvXFkQIRlMg"
+},
+"870": {
+"dur": 1323,
+"guid": "gid://art19-episode-locator/V0/YJX3MWiyMk7d6GIuxa1hGwmT97-hLb7OcHh5bVwb_J0"
+},
+"871": {
+"dur": 4477,
+"guid": "gid://art19-episode-locator/V0/L9CMI5Xfso-TuqfTqOSQxqyT8SaRuyHlvMIf8vzxaYI"
+},
+"872": {
+"dur": 3889,
+"guid": "gid://art19-episode-locator/V0/W5G9KLa3hVWtC9MiX2dPkNHDcCHb4fv3_4wD5ta1gqA"
+},
+"873": {
+"dur": 2561,
+"guid": "gid://art19-episode-locator/V0/1COsJfB8excJXUIX2slin9vPLegxJWKuwQxKduhAJTg"
+},
+"874": {
+"dur": 4377,
+"guid": "gid://art19-episode-locator/V0/OorDvIuqDP9F11sqDhllpj_HFSpBQcVcRys6vDljuWQ"
+},
+"875": {
+"dur": 4221,
+"guid": "gid://art19-episode-locator/V0/Dr0HchyckdGxesFL_slvY8eB703nQ8sEzUl9B7_WDhA"
+},
+"876": {
+"dur": 4743,
+"guid": "gid://art19-episode-locator/V0/1fZ6YXhtmuVWMRrhkZ9xxph0gZILH1C8HzEA2B-oyIw"
+},
+"877": {
+"dur": 3790,
+"guid": "gid://art19-episode-locator/V0/UgS8_CSBgRxDINd1cvld3xz1VbFTNy8-sMl5_ZjOT9Y"
+},
+"878": {
+"dur": 5066,
+"guid": "gid://art19-episode-locator/V0/iKidhMRhK5PHR2P3FBnB-yLHTCLsefo5ZgLWs4WICsQ"
+},
+"879": {
+"dur": 3930,
+"guid": "gid://art19-episode-locator/V0/IynPcrg28UAhDoHLFw7-iAh825ms_30drCTtXlrPaXE"
+},
+"880": {
+"dur": 2117,
+"guid": "gid://art19-episode-locator/V0/Ld_iPBEHLyZvvLJn-huAmy1EWyGVzaDhgt3JONdqJ9c"
+},
+"881": {
+"dur": 3223,
+"guid": "gid://art19-episode-locator/V0/ravAxX75Q7r5RC25gYFGZ3osDwwo7c7i-FCLuEd2Ci8"
+},
+"883": {
+"dur": 4593,
+"guid": "gid://art19-episode-locator/V0/lBKt7EMMbT90ZY0AyzaFS1iJ4B-zvyBJVUySdrZz3fU"
+},
+"884": {
+"dur": 4665,
+"guid": "gid://art19-episode-locator/V0/du437IctVbFxISdHq8ro8os-lKY5KBewo02JRaTU090"
+},
+"885": {
+"dur": 4218,
+"guid": "gid://art19-episode-locator/V0/LBFktsWVMLlkwhCuCXR8mYc98Oik40OeYr1FGdJ5474"
+},
+"886": {
+"dur": 5152,
+"guid": "gid://art19-episode-locator/V0/06Xi-r7u37kyB-OIRAcbVHbpLnX8YD9ClMbp7KYIivg"
+},
+"887": {
+"dur": 2303,
+"guid": "gid://art19-episode-locator/V0/2MqC8lFeMKpbWNI6NtosmCd0aOZJxP3lP5PILfu5MW0"
+},
+"888": {
+"dur": 2060,
+"guid": "gid://art19-episode-locator/V0/lTGY3y76oGB9ESDwXHvn68Jn9bMHtp-4JA6g8yWvsz8"
+},
+"889": {
+"dur": 4047,
+"guid": "gid://art19-episode-locator/V0/lj0DFNnH3QRj4IhpdxBFJtxvzFhqicFypU2Kn148n7k"
+},
+"891": {
+"dur": 3880,
+"guid": "gid://art19-episode-locator/V0/N-wXdEHG1edkt8EuPUQIB9MgLQwPU8jDm2ZQpZnQBPY"
+},
+"892": {
+"dur": 3698,
+"guid": "gid://art19-episode-locator/V0/yTnq9JX3veyivKPcpEonQgXCptPU7cKYBYb1yEckkCM"
+},
+"893": {
+"dur": 3528,
+"guid": "gid://art19-episode-locator/V0/JWAd73pQ8jXIjqK2VxiQDKFkM5lr06sJomQ1ojUgzJs"
+},
+"894": {
+"dur": 2817,
+"guid": "gid://art19-episode-locator/V0/s7b-zTeUlPIb5m7Ni3DpTBUoXOZC1s5zudWsc8t6yjQ"
+},
+"895": {
+"dur": 2885,
+"guid": "gid://art19-episode-locator/V0/knXf9HsDZ3-e-fGu903nbOZwjTFGTjgrtrvo6oET7g8"
+},
+"896": {
+"dur": 3703,
+"guid": "gid://art19-episode-locator/V0/xLpMQ5rYdjkfz5e_22mdblxBUzJtE-a9keoe0LtkUqA"
+},
+"897": {
+"dur": 4982,
+"guid": "gid://art19-episode-locator/V0/KBAvPeZ6KRVDnOjbZUr2ObsvPUOSmpbtRlHzg2Uw-dQ"
+},
+"898": {
+"dur": 1356,
+"guid": "gid://art19-episode-locator/V0/Ie0Umq4B14jOZOQZ4Iexr4RmS9e9bfZKOU0jnPBxYno"
+},
+"899": {
+"dur": 4253,
+"guid": "gid://art19-episode-locator/V0/m_P8hlZGPwMCVuS-NvkeZ9cNk_n7QhDdb1K649D_JNE"
+},
+"8bbb": {
+"dur": 3320,
+"guid": "gid://art19-episode-locator/V0/PV9r0WpQLS9jdCrG85BdyMtchAQOz25axgn9_N76s8k"
+},
+"90": {
+"dur": 3468,
+"guid": "bddf5a2b7cb116109bd72b590073d316"
+},
+"900": {
+"dur": 2203,
+"guid": "gid://art19-episode-locator/V0/i-UlrC9GjD3MpMUtQdMOgAjkQsqnn0qvk64sFVKFDZk"
+},
+"901": {
+"dur": 4848,
+"guid": "gid://art19-episode-locator/V0/ZTnX55g9hl0FFXrFtXdj6kdEpE8GSzNE3_7V21aEdHc"
+},
+"902": {
+"dur": 4119,
+"guid": "gid://art19-episode-locator/V0/xr4UcpkanDl2_yAXu-QJ2nI-i2QskN91uHdKAy6OhSA"
+},
+"904": {
+"dur": 2817,
+"guid": "gid://art19-episode-locator/V0/i80E7Ez_zk6ERgPfMohBvkufOyt7zELKUCTHwE0-doY"
+},
+"905": {
+"dur": 4073,
+"guid": "gid://art19-episode-locator/V0/1cDvcrvvxln-c8AfArm5ezXo9pk3dkZzH814Hiehbr8"
+},
+"906": {
+"dur": 4680,
+"guid": "gid://art19-episode-locator/V0/VtgZjL7vLcFzc0whccRiF80vWcbUoDMemRHqNz50EUI"
+},
+"907": {
+"dur": 3447,
+"guid": "gid://art19-episode-locator/V0/1DXMtv3T1MWMxkX0-ITRyCKPuWlQl0EsPZtBa9BUWuk"
+},
+"908": {
+"dur": 2911,
+"guid": "gid://art19-episode-locator/V0/4cM9MVBv0rMbuR_jdPvMrdMV3p8tYfn10OOaQZUCB8c"
+},
+"909": {
+"dur": 3349,
+"guid": "gid://art19-episode-locator/V0/3nKzgeGUXirATdr2FDeC1BOhnyJm7WfPAKVG_Lxf8Jo"
+},
+"910": {
+"dur": 4866,
+"guid": "gid://art19-episode-locator/V0/IuO_OqmaoEr_efg5BUZUM0v9wj5vUVwtgBfDgfk2Eeg"
+},
+"911": {
+"dur": 3176,
+"guid": "gid://art19-episode-locator/V0/u7wAGqpg-pwhs_Rgq49vwNyRoMrmqpkq_gSRA43PqKs"
+},
+"912": {
+"dur": 5397,
+"guid": "gid://art19-episode-locator/V0/p7LyBwP-MT8urFccq1_7HQy9jUl6cVmpwaOvhu8In8g"
+},
+"913": {
+"dur": 4959,
+"guid": "gid://art19-episode-locator/V0/KzjtMJm24I-7j9_-_oUNvI3_uDPDpc4BiFIsPWQH4-0"
+},
+"914": {
+"dur": 4530,
+"guid": "gid://art19-episode-locator/V0/jHaOUtXNnjWOJ_a1aE__jZAt0tqO--ZQGI5MzUnyos0"
+},
+"915": {
+"dur": 2875,
+"guid": "gid://art19-episode-locator/V0/ZvyLMdkNt4o-bW5F0O7UZkiob2GjI0qgnyvkksPex9c"
+},
+"916": {
+"dur": 2983,
+"guid": "gid://art19-episode-locator/V0/GeQxQG1HAjHsfPirTIBFLW6bjeAc3RgRGs7gFtt0I9o"
+},
+"917": {
+"dur": 3671,
+"guid": "gid://art19-episode-locator/V0/ldSxUP_xlckZQG_C7LFpT1eglPs5QMSVKR94EB9FVxg"
+},
+"918": {
+"dur": 2662,
+"guid": "gid://art19-episode-locator/V0/5etcm7HEJtSzdVQTwiSqbZv_PYGXnFxxT_tfAiz35fk"
+},
+"919": {
+"dur": 4002,
+"guid": "gid://art19-episode-locator/V0/sLR_yvIRQLYJ3WrJnV91nSfYc0X6Sg0cSNAk5rywQY8"
+},
+"920": {
+"dur": 3198,
+"guid": "gid://art19-episode-locator/V0/kiHvbR7a5ciDPMnTjvzskoD8RtKYCtrGv4n80tmFuI0"
+},
+"921": {
+"dur": 3593,
+"guid": "gid://art19-episode-locator/V0/kwY4MaLjAh_b7M_zn03OtXx2MXnQs2sOZTb0GzL0LCw"
+},
+"922": {
+"dur": 2936,
+"guid": "gid://art19-episode-locator/V0/UDOrJtWi07dO_VFmH51YxKcHWv4H5OM9wna0n6kmJ5Q"
+},
+"923": {
+"dur": 1777,
+"guid": "gid://art19-episode-locator/V0/Cz8U7Ri64wsawOpvDlqFOXe4pX60J2pbiDfp95994cQ"
+},
+"924": {
+"dur": 5071,
+"guid": "gid://art19-episode-locator/V0/1s8mdnvD8g33W-2fU-woFyJB5yvSJBcGserlxMxgfuE"
+},
+"925": {
+"dur": 3515,
+"guid": "gid://art19-episode-locator/V0/tFG_PNwDjFwwb8I5K2k98_5UUJyEbp2z3lucXElZZNY"
+},
+"927": {
+"dur": 3676,
+"guid": "gid://art19-episode-locator/V0/uhMqxCESvQ6hu4Yo0C8AMOTD74XWCvCen8dZVUd_2tY"
+},
+"929": {
+"dur": 2886,
+"guid": "gid://art19-episode-locator/V0/P4jGJJydLU8DIYuSGFTu3xYePFSnEhRoFzxFq_wdRTA"
+},
+"930": {
+"dur": 2638,
+"guid": "gid://art19-episode-locator/V0/BnNn8EqpeYfQ0scV81DRdiTPCmD_la92AaHpsecKuUk"
+},
+"931": {
+"dur": 4183,
+"guid": "gid://art19-episode-locator/V0/bJCISdeoQMr1fOhEoeJ5qz0-sQ8Va9TgjTlrqc1am7Q"
+},
+"932": {
+"dur": 3980,
+"guid": "gid://art19-episode-locator/V0/twlRnZe_0VNsHuktI1aa-tJE7bet55Y97itZ4Yi8aPY"
+},
+"933": {
+"dur": 3976,
+"guid": "gid://art19-episode-locator/V0/PZtwan68cgmEb3cz4N_bHvcZPp_Pl-mXXqW4fuDNzU4"
+},
+"934": {
+"dur": 3693,
+"guid": "gid://art19-episode-locator/V0/99WSzCJMP8PfhGlSj6h7TFulJntwEdV6-cy9q10pA6k"
+},
+"935": {
+"dur": 2767,
+"guid": "gid://art19-episode-locator/V0/M_lih2sj21IqSPR98uQRU3iPFzClEPvkFuNAez_93cE"
+},
+"936": {
+"dur": 4292,
+"guid": "gid://art19-episode-locator/V0/xV-QTipXYSm-GODIVbdxB9ikLSaL_FQrsbKaXnfr3Mg"
+},
+"937": {
+"dur": 4693,
+"guid": "gid://art19-episode-locator/V0/Bda1AuiDpWq_klbAw_LeVRFVX7G3NEbKINQNvqKwox8"
+},
+"938": {
+"dur": 3516,
+"guid": "gid://art19-episode-locator/V0/RDDzd3Amsl2RptcII1bblB5fE0iHfm7lityefxJVHuU"
+},
+"939": {
+"dur": 2889,
+"guid": "gid://art19-episode-locator/V0/lTiq7akC1qI6V2d64-Ef08TQcpOh2LZq3zIvQtuFQME"
+},
+"940": {
+"dur": 4547,
+"guid": "gid://art19-episode-locator/V0/70yU9d9S7SJDaJRD0UadotP9IzHD-OL5dm68ABHH4qo"
+},
+"941": {
+"dur": 3961,
+"guid": "gid://art19-episode-locator/V0/NaVhhSsgdTaBoHI6eQ3avLZO3XNKI-wgI31AHumC5yg"
+},
+"942": {
+"dur": 3994,
+"guid": "gid://art19-episode-locator/V0/cMr73Lynck9P1t1M73aX1_2yGoZX8LePMLRTCEVkCYo"
+},
+"943": {
+"dur": 3476,
+"guid": "gid://art19-episode-locator/V0/3L-6iOhupRkm4ejzbnTkEKrWF8_-AGW6AgKGmFA5pYw"
+},
+"944": {
+"dur": 1784,
+"guid": "gid://art19-episode-locator/V0/6I6Q2Aw3fuRtA4FLos7PhF5HSeBUgaOK2ltiNu6AngY"
+},
+"945": {
+"dur": 1767,
+"guid": "gid://art19-episode-locator/V0/2M3-D-xLW9Hkwb_jCrog4dKR9RPXc2hgJK1D8YKcQek"
+},
+"946": {
+"dur": 1891,
+"guid": "gid://art19-episode-locator/V0/eVrghRhz5a_ZxNDMkQW1FVuEWbIeIZKk7H43fveM_5I"
+},
+"947": {
+"dur": 3927,
+"guid": "gid://art19-episode-locator/V0/7G79TN80OQ277RatwZdqAsGlY5FFJsbK98mx2nIjxis"
+},
+"949": {
+"dur": 3570,
+"guid": "gid://art19-episode-locator/V0/3o8M5GF1jAD5_G77nDBPy22ftYUzFZZSztinO5laq4A"
+},
+"950": {
+"dur": 3689,
+"guid": "gid://art19-episode-locator/V0/sX2IX4qGjIe-YemMrNMMkfYANGmEYes2jUWlUNMDbV8"
+},
+"951": {
+"dur": 1664,
+"guid": "gid://art19-episode-locator/V0/JhviwPuRTkdFMVm5tMdSuYjK_StqO3WpuR1xHEgQdNw"
+},
+"952": {
+"dur": 3476,
+"guid": "gid://art19-episode-locator/V0/ULS9Wi3ahHlQA6678bmjquh9uw18vncIkGSkoygvLlg"
+},
+"953": {
+"dur": 1880,
+"guid": "gid://art19-episode-locator/V0/dNkVIy3UnVfcRoMmyLvsl1RiWJmVEJUdkOatW95S6_k"
+},
+"954": {
+"dur": 6829,
+"guid": "gid://art19-episode-locator/V0/gFZqBJIPgbZvwtLRV0oBAD6MsBEBf63Ay6g4i3pjMCM"
+},
+"955": {
+"dur": 1669,
+"guid": "gid://art19-episode-locator/V0/O7L9S0V1R9n_AieU8J0AaBfdZT7awo03wHWJlEc1kTM"
+},
+"956": {
+"dur": 3044,
+"guid": "gid://art19-episode-locator/V0/c8nihPhRKroTZrAcT-vuZ5aO2PV-eV7bzPhiqpRTUlc"
+},
+"958": {
+"dur": 2574,
+"guid": "gid://art19-episode-locator/V0/6hXc97PBxhvRhAHOqxhNYTHE3_KV0vXNxQX-MB6Dpmc"
+},
+"959": {
+"dur": 3897,
+"guid": "gid://art19-episode-locator/V0/kTJRJMN0OWJYM_GA3iYuStNnnZS6UMw4NPmjjGNEzr0"
+},
+"960": {
+"dur": 2028,
+"guid": "gid://art19-episode-locator/V0/p12dJ_f5EWTGim7FzTGxkJowFQ0WYqTTTAjB9PC2UkY"
+},
+"961": {
+"dur": 3501,
+"guid": "gid://art19-episode-locator/V0/mlQcmdDLjiGWv8ILV9GwJZy46mG53LS9MHXv4a5XEgQ"
+},
+"962": {
+"dur": 4008,
+"guid": "gid://art19-episode-locator/V0/Ts_FwugTzE7WDkHfticOzuPYWucP8sLmVGo7UMbyw1U"
+},
+"963": {
+"dur": 3260,
+"guid": "gid://art19-episode-locator/V0/JUOCT8TvNnm0w2xmkW6lxpOALvTBjJ5udHuirLCVd4Q"
+},
+"964": {
+"dur": 2144,
+"guid": "gid://art19-episode-locator/V0/_dJWh-AotKcvpo0flvsaNIwo48A6JxY1XDGiUndxxpo"
+},
+"965": {
+"dur": 3201,
+"guid": "gid://art19-episode-locator/V0/ryboVAuWKYeH7k9O_pq3GHHKzDtUbcHn1AE8-FFEMno"
+},
+"966": {
+"dur": 4050,
+"guid": "gid://art19-episode-locator/V0/WGb5Tqqq7_hp8cV5X_--Bt0UTA_8jKmOjTMv9xHbZMU"
+},
+"967": {
+"dur": 3962,
+"guid": "gid://art19-episode-locator/V0/x9jruxxxrrewBjGiDUVlDYFaeEkU2H3P7jNVgBsWJ4Q"
+},
+"968": {
+"dur": 4308,
+"guid": "gid://art19-episode-locator/V0/qVnI0B3y9LnDM2M7Z3yeNKzHVfwRQnrVyhXEHfT1Lp8"
+},
+"969": {
+"dur": 2884,
+"guid": "gid://art19-episode-locator/V0/RO-MZNz83GGy8r9POvEECK2yQIqLpbj_ETk9w75Uh4w"
+},
+"970": {
+"dur": 3508,
+"guid": "gid://art19-episode-locator/V0/zlbqkijbrBVq4jMpkjOPn9GbBqh-vvvIspGfR68gRzE"
+},
+"971": {
+"dur": 2862,
+"guid": "gid://art19-episode-locator/V0/ETFod6NQkq78sUMa1FcExTFjDzPlPb2mOZUBAWLmWz4"
+},
+"972": {
+"dur": 1777,
+"guid": "gid://art19-episode-locator/V0/7KRXHIFKZBPuGGiQAeJvCF4fg4KrRHcGYfMrHBZCHrQ"
+},
+"973": {
+"dur": 2664,
+"guid": "gid://art19-episode-locator/V0/9e8aEsiRNf8ZM70VWd5LjurY9W3HBjBeDTOYJfzMOns"
+},
+"974": {
+"dur": 2156,
+"guid": "gid://art19-episode-locator/V0/WydcshXOD6Iel-46deZQASzRvTncDANyNRYGABWFxMU"
+},
+"975": {
+"dur": 3398,
+"guid": "gid://art19-episode-locator/V0/eH2KXwldp3ods9WbZADwqUo15FeaFb1hijNPJ1018N8"
+},
+"976": {
+"dur": 3136,
+"guid": "gid://art19-episode-locator/V0/yNMHQU8PVHLIsTLs33EJP_sa0phyAhtvw5lTv43Tfp0"
+},
+"977": {
+"dur": 2884,
+"guid": "gid://art19-episode-locator/V0/jV5aT8313n2Bgu9Jn88rnU3kTkNBnCz_3bianbBlW6c"
+},
+"978": {
+"dur": 2648,
+"guid": "gid://art19-episode-locator/V0/NhugNFa6yFPdXc9TlcWOuyk0-TXVPk0HAeVRYpHq_7k"
+},
+"979": {
+"dur": 3424,
+"guid": "gid://art19-episode-locator/V0/xYF-OVnO_Oz1t5G-l0BKE636cD0yFg-t2-9uBs-ywLI"
+},
+"980": {
+"dur": 3596,
+"guid": "gid://art19-episode-locator/V0/chB5OZK9vWzdryhD7aXiyQ7hcS_sPlqD5XGW1gYFXsY"
+},
+"981": {
+"dur": 1184,
+"guid": "gid://art19-episode-locator/V0/GGHKG_Lgkf7ULY6W4D8knswrPCur0_5AIYLQmDANDkw"
+},
+"983": {
+"dur": 3293,
+"guid": "gid://art19-episode-locator/V0/58y4KUSF9MBnn1UImyau-W1jihD7YOk84C2GT2i6HDM"
+},
+"984": {
+"dur": 3223,
+"guid": "gid://art19-episode-locator/V0/ev1AlB1EqZcZXiPlBvI0-LhcfGW_Kt5HEZ8E6LyMsUE"
+},
+"985": {
+"dur": 1763,
+"guid": "gid://art19-episode-locator/V0/llaME5P8T7Bo4-oYMPjX4mzdOmK_sd1thUfvf7cJODQ"
+},
+"986": {
+"dur": 2923,
+"guid": "gid://art19-episode-locator/V0/-kRwTe3nY28Jbvp_BkB9Cqzd059OSlnu9RnQHKwYOqQ"
+},
+"987": {
+"dur": 2883,
+"guid": "gid://art19-episode-locator/V0/KG0E1B3oPs0x3r8BPlfgAh9As_ajDNpHA6dj9uuCCyw"
+},
+"988": {
+"dur": 3934,
+"guid": "gid://art19-episode-locator/V0/vepTERij6MK7GKQh-9pb3lQA3yKEjZL8ySaO8Ttj8zE"
+},
+"989": {
+"dur": 3724,
+"guid": "gid://art19-episode-locator/V0/YWiVTNE_4Y9FYDUcQkgitl2SMpK07oR-Dn67x7QxxY4"
+},
+"990": {
+"dur": 4148,
+"guid": "gid://art19-episode-locator/V0/wnVxVw7sJEXCeOEJDbYXAwf9I_50ruvqT60onlbDEZs"
+},
+"991": {
+"dur": 3966,
+"guid": "gid://art19-episode-locator/V0/XwKa_hzRJX77i1ItFKDrqFAJHp80y4qxCuXT4_mkvhI"
+},
+"992": {
+"dur": 3454,
+"guid": "gid://art19-episode-locator/V0/17VoGOVOT9WajlMKdGozXTwrYtad8gtPLC6WLHNwOnQ"
+},
+"993": {
+"dur": 3300,
+"guid": "gid://art19-episode-locator/V0/axijvrepghPOCWGhtmERTurBSY6I0ss3mO3EbZCG67A"
+},
+"994": {
+"dur": 2565,
+"guid": "gid://art19-episode-locator/V0/Fb4TzH5dZq9AZZ9XSDgLBU0wOWU8HYK8T4ejpuI6640"
+},
+"995": {
+"dur": 2989,
+"guid": "gid://art19-episode-locator/V0/KxT5E7ar1X5oGLfVUIcaHK2lBRwqIDRi6WIDC3wK-zo"
+},
+"996": {
+"dur": 4130,
+"guid": "gid://art19-episode-locator/V0/LjkrHtyxsJGGqWyXm6wBkXmiO0WrSC0SsxseTnyJK8s"
+},
+"997": {
+"dur": 2965,
+"guid": "gid://art19-episode-locator/V0/hp0oJBMFS77Xu6WUmIVj5o3guKAJxOGjQMkV4UV4si8"
+},
+"998": {
+"dur": 4662,
+"guid": "gid://art19-episode-locator/V0/LjzxOx3XxVL4-3OfK53KnraLkFkeLHQt6iy3Lv_alV0"
+},
+"999": {
+"dur": 3001,
+"guid": "gid://art19-episode-locator/V0/bLLrbeglqUocO5Y7tRGu0e9211lN-_NNEUfMsJ_pP30"
 }
 }
 }

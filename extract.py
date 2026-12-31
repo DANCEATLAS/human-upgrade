@@ -63,8 +63,9 @@ MAX_CALLS = int(os.environ.get("HU_MAX_CALLS") or 800)
 MAX_MINUTES = int(os.environ.get("HU_MAX_MINUTES") or 125)  # the job itself is cut at 150
 ONLY = [s.strip() for s in (os.environ.get("HU_ONLY") or "").split(",") if re.fullmatch(r"[0-9a-z-]{1,12}", s.strip())]
 # after an upload of this file: one episode I read myself, one whose host was once mistaken, one with no speaker names
+AUDIO_ALT = {}                # episode -> its entry in the feed, for a written transcript that does not say who speaks (audio.json "fallback")
 AGAIN = {"1259": 6}           # 31 Dec 2026: its page writes the transcript's address twice; read_episode now repairs that. Up to 6 failures.
-PUSH_TEST = ["t1463", "26", "f1519"]   # audio: one episode I also read by hand, a long one (two pieces), a short one
+PUSH_TEST = ["1127", "1211"]           # two episodes whose written transcript has ONE label for every line: they are heard instead
 # episodes whose host I checked by hand: the start of the title -> the label that is Dave Asprey
 SPEAKER_FIX = {"1413.": "Speaker 2"}      # the guest there is also called Dave
 REDO = {"1413": 1}                        # read these again once, although they are marked done
@@ -351,6 +352,11 @@ def all_episodes(errors):
         e = eps.setdefault(str(k), {})
         e.update({"url": v.get("url") or e.get("url") or "", "title": v.get("title") or e.get("title") or "", "date": v.get("date") or "",
                   "src": "audio", "link": v["guid"], "dur": v.get("dur") or 0})
+    for k, v in (read_json(AUDIO_FILE, {}).get("fallback") or {}).items():
+        if isinstance(v, dict) and v.get("guid"):
+            AUDIO_ALT[str(k)] = v
+    for k in read_json(AUDIO_FILE, {}).get("again") or []:
+        REDO[str(k)] = max(REDO.get(str(k), 0), 1)      # read from a transcript that does not say who speaks: once more, from the audio
     return eps
 
 
@@ -667,7 +673,11 @@ def name_speakers(llm, title, paras):
     if not labels:
         return {}, "no speaker names"
     if len(labels) < 2:
-        return {labels[0]: "DAVE"}, "one speaker"
+        if re.search(r"\bdave\b|asprey", labels[0], re.I) or re.fullmatch(r"(?:p\d+/)?spk:\d+", labels[0]):
+            return {labels[0]: "DAVE"}, "one speaker"
+        # every line of a written transcript under one label that is not Dave's name ("The Human Upgrade", "Speaker", "Bryan"):
+        # host and guest are not told apart. (Until 31 Dec 2026 this counted as "one speaker", and a guest's words became Dave's.)
+        return {}, "no speaker names: one label for every line (%s)" % short(labels[0], 30)
     named = [x for x in labels if re.fullmatch(r"(?:dave(?: asprey)?|host)", x.strip().lower())]
     if named:
         size = {}
@@ -1328,6 +1338,30 @@ def main():
             title = ep.get("title") or ep["url"]
             try:
                 who, how = name_speakers(llm, title, paras)
+                alt = AUDIO_ALT.get(sn) if not who and ep.get("src") != "audio" else None
+                if alt and state["failed"].get(sn, 0) < 2:
+                    # the written transcript does not say who speaks: the episode is heard, and the voices tell host and guest apart
+                    if deaf:
+                        continue              # no audio in this run: it waits for a run that can hear it
+                    if scribe is None:
+                        scribe = Scribe(key, errors)
+                    try:
+                        told = dict(ep, src="audio", link=alt["guid"], dur=alt.get("dur") or 0)
+                        spoken = listen(told, scribe)
+                    except ScribeOver:
+                        deaf = True
+                        llm.note("audio waits: the free transcription model is over its quota for today")
+                        continue
+                    except Exception as e:  # noqa: BLE001
+                        state["failed"][sn] = state["failed"].get(sn, 0) + 1     # after two such failures the written text is read as it is
+                        llm.note(sn, "its audio was not heard:", type(e).__name__, str(e)[:80])
+                        continue
+                    if same_talk(paras, spoken):
+                        ep.update(src="audio", heard=told["heard"], written="no speaker names")
+                        paras = spoken
+                        who, how = name_speakers(llm, title, paras)
+                    else:
+                        llm.note(sn, "the audio paired with this page is another talk: the written transcript is read as it is")
                 heard = ep.get("heard") or {}
                 host = next((lab for lab, role in who.items() if role == "DAVE"), "")
                 if heard.get("gaps") or re.match(r"p\d+/", host) or host == NO_VOICE:
@@ -1353,7 +1387,7 @@ def main():
                 llm.note(sn, "left for another run:", bad, "of", nparts, "parts gave nothing")
                 continue
             seal("ep_" + sn, {"schema": SCHEMA, "episode": sn, "source": ep.get("src", ""), "date": ep.get("date", ""), "title": title,
-                              "url": ep["url"], "read_at": run["at"], "chars": len(text), "parts": nparts, "heard": ep.get("heard"),
+                              "url": ep["url"], "read_at": run["at"], "chars": len(text), "parts": nparts, "heard": ep.get("heard"), "written": ep.get("written"),
                               "speakers": who, "speakers_how": how, "models": sorted(used),
                               "items": items, "principles": principles})
             state["done"][sn] = {"schema": SCHEMA, "date": ep.get("date", ""), "items": len(items), "parts": nparts,
@@ -1622,6 +1656,18 @@ def stitch(prev, cur, tag):
         if text:
             out.append((same.get(lab, "%s/%s" % (tag, lab)), text))
     return out, len(loose), (0 if blocks else 1)
+
+
+def same_talk(written, spoken):
+    """Is the audio the same talk as the written transcript? Eighty runs of five words of the written one are looked for in the
+    heard one. The same talk shares most of them, even between two machine transcripts; another talk shares none."""
+    a = WORD.findall(" ".join(x[2] for x in written).lower())
+    b = " " + " ".join(WORD.findall(" ".join(x[2] for x in spoken).lower())) + " "
+    if len(a) < 300:
+        return False
+    step = max(1, (len(a) - 5) // 80)
+    runs = [" ".join(a[i:i + 5]) for i in range(0, len(a) - 5, step)][:80]
+    return sum(1 for r in runs if " " + r + " " in b) >= 0.25 * len(runs)
 
 
 def bits(text, n):
