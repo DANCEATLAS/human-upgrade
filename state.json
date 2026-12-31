@@ -872,18 +872,18 @@
   },
   "1190": {
    "date": "2024-08-15",
-   "dave": 22,
-   "items": 41,
-   "parts": 7,
-   "principles": 11,
-   "proven": 40,
-   "read_at": "2026-12-30T01:28Z",
-   "redo": 0,
+   "dave": 11,
+   "items": 26,
+   "parts": 8,
+   "principles": 4,
+   "proven": 25,
+   "read_at": "2026-12-31T20:59Z",
+   "redo": 1,
    "schema": 4,
-   "second_look": 12,
-   "source": "pdf",
-   "speakers_how": "no speaker names",
-   "who_fixed": 0
+   "second_look": 3,
+   "source": "audio",
+   "speakers_how": "a later piece of the audio has a voice of its own; model and counting agree",
+   "who_fixed": 2
   },
   "1191": {
    "date": "2024-08-16",
@@ -963,17 +963,17 @@
   "1196": {
    "date": "2024-08-29",
    "dave": 49,
-   "items": 74,
+   "items": 82,
    "parts": 8,
-   "principles": 13,
-   "proven": 73,
-   "read_at": "2026-12-30T01:28Z",
-   "redo": 0,
+   "principles": 6,
+   "proven": 68,
+   "read_at": "2026-12-31T20:59Z",
+   "redo": 1,
    "schema": 4,
-   "second_look": 22,
-   "source": "pdf",
-   "speakers_how": "no speaker names",
-   "who_fixed": 0
+   "second_look": 1,
+   "source": "audio",
+   "speakers_how": "a later piece of the audio has a voice of its own; model and counting agree",
+   "who_fixed": 2
   },
   "1197": {
    "date": "2024-09-05",
@@ -1113,17 +1113,17 @@
   "1206": {
    "date": "2024-10-01",
    "dave": 32,
-   "items": 49,
-   "parts": 7,
-   "principles": 4,
-   "proven": 48,
-   "read_at": "2026-12-29T16:43Z",
-   "redo": 0,
+   "items": 44,
+   "parts": 8,
+   "principles": 2,
+   "proven": 43,
+   "read_at": "2026-12-31T20:59Z",
+   "redo": 1,
    "schema": 4,
-   "second_look": 4,
-   "source": "pdf",
-   "speakers_how": "no speaker names",
-   "who_fixed": 0
+   "second_look": 1,
+   "source": "audio",
+   "speakers_how": "a later piece of the audio has a voice of its own; model and counting agree",
+   "who_fixed": 1
   },
   "1207": {
    "date": "2024-10-03",
@@ -6682,9 +6682,6 @@
  "failed": {
   "1181": 1,
   "1183": 1,
-  "1190": 1,
-  "1196": 1,
-  "1206": 1,
   "1448": 1
  },
  "links": {
