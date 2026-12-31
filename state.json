@@ -1230,6 +1230,36 @@
    "speakers_how": "a later piece of the audio has a voice of its own; model and counting agree",
    "who_fixed": 4
   },
+  "1215": {
+   "date": "2024-10-24",
+   "dave": 19,
+   "items": 34,
+   "parts": 8,
+   "principles": 4,
+   "proven": 33,
+   "read_at": "2026-12-31T20:59Z",
+   "redo": 0,
+   "schema": 4,
+   "second_look": 8,
+   "source": "audio",
+   "speakers_how": "a later piece of the audio has a voice of its own; model and counting agree",
+   "who_fixed": 1
+  },
+  "1216": {
+   "date": "2024-10-25",
+   "dave": 43,
+   "items": 58,
+   "parts": 8,
+   "principles": 4,
+   "proven": 57,
+   "read_at": "2026-12-31T20:59Z",
+   "redo": 0,
+   "schema": 4,
+   "second_look": 3,
+   "source": "audio",
+   "speakers_how": "a later piece of the audio has a voice of its own; model and counting agree",
+   "who_fixed": 4
+  },
   "1218": {
    "date": "2024-10-31",
    "dave": 15,
@@ -1396,18 +1426,18 @@
   },
   "1229": {
    "date": "2024-12-05",
-   "dave": 48,
-   "items": 84,
-   "parts": 12,
-   "principles": 15,
+   "dave": 62,
+   "items": 85,
+   "parts": 14,
+   "principles": 6,
    "proven": 82,
-   "read_at": "2026-12-29T16:43Z",
-   "redo": 0,
+   "read_at": "2026-12-31T20:59Z",
+   "redo": 1,
    "schema": 4,
-   "second_look": 8,
-   "source": "docx",
-   "speakers_how": "no speaker names",
-   "who_fixed": 0
+   "second_look": 10,
+   "source": "audio",
+   "speakers_how": "a later piece of the audio has a voice of its own; model and counting agree",
+   "who_fixed": 7
   },
   "1230": {
    "date": "2024-12-10",
@@ -6775,8 +6805,8 @@
   "1211": "https://daveasprey.com/wp-content/uploads/2024/10/EP_1211_BRYAN_JOHNSON_transcript.docx",
   "1212": "https://daveasprey.com/wp-content/uploads/2024/10/EP_1212_DR_JOHN_DeMARTINI_transcript.docx",
   "1213": "https://daveasprey.com/wp-content/uploads/2024/10/EP_1213_ENERGY_BITs_transcript.docx",
-  "1215": "https://daveasprey.com/wp-content/uploads/2024/10/EP_1214_LEVELS_FINAL_Transcript.docx",
-  "1216": "https://daveasprey.com/wp-content/uploads/2024/10/EP_1214_LEVELS_FINAL_Transcript.docx",
+  "1215": "gid://art19-episode-locator/V0/Leidae9J3tFAdE7peFC9mDy_E785pm-mrBaeV63wawc",
+  "1216": "gid://art19-episode-locator/V0/Wy683I9lhUr7PtZnKVq18-xViSwN3qnCnQlsgHDYg_U",
   "1218": "https://daveasprey.com/wp-content/uploads/2024/10/EP_1218_DR_DAVID_SPIEGEL_Transcript.docx",
   "1219": "https://daveasprey.com/wp-content/uploads/2024/11/1219-Brooks-transcript.docx",
   "1220": "https://daveasprey.com/wp-content/uploads/2024/11/1220-Tim-Ferriss-transcript.docx",
@@ -7163,10 +7193,7 @@
   "f240903": "gid://art19-episode-locator/V0/8hdtjVgpaC6zjLi1LOMXi-GUpcg0-SBPX7L3vX5Bfq0",
   "t1463": "gid://art19-episode-locator/V0/Bqs-AgZX4qnTZyj69FRTLfnVbPG8BY0v7hItdoSw1-4"
  },
- "no_transcript": {
-  "1215": "the page links the transcript file of another episode",
-  "1216": "the page links the transcript file of another episode"
- },
+ "no_transcript": {},
  "runs": [
   {
    "at": "2026-12-22T02:32Z",
