@@ -15,6 +15,36 @@
    "speakers_how": "one speaker",
    "who_fixed": 21
   },
+  "1148": {
+   "date": "2024-03-28",
+   "dave": 30,
+   "items": 43,
+   "parts": 9,
+   "principles": 16,
+   "proven": 43,
+   "read_at": "2026-12-31T01:15Z",
+   "redo": 0,
+   "schema": 4,
+   "second_look": 13,
+   "source": "pdf",
+   "speakers_how": "no speaker names",
+   "who_fixed": 0
+  },
+  "1149": {
+   "date": "2024-04-02",
+   "dave": 12,
+   "items": 19,
+   "parts": 5,
+   "principles": 7,
+   "proven": 19,
+   "read_at": "2026-12-31T01:15Z",
+   "redo": 0,
+   "schema": 4,
+   "second_look": 6,
+   "source": "pdf",
+   "speakers_how": "no speaker names",
+   "who_fixed": 0
+  },
   "1150": {
    "date": "2024-04-09",
    "dave": 14,
@@ -6331,6 +6361,21 @@
    "speakers_how": "model and counting agree",
    "who_fixed": 1
   },
+  "f240404": {
+   "date": "2024-04-04",
+   "dave": 15,
+   "items": 68,
+   "parts": 7,
+   "principles": 13,
+   "proven": 67,
+   "read_at": "2026-12-31T01:15Z",
+   "redo": 0,
+   "schema": 4,
+   "second_look": 13,
+   "source": "audio",
+   "speakers_how": "model and counting agree",
+   "who_fixed": 3
+  },
   "f240418": {
    "date": "2024-04-18",
    "dave": 17,
@@ -6398,6 +6443,8 @@
  },
  "links": {
   "1127": "https://daveasprey.com/wp-content/uploads/2024/01/Knees-Over-Toes-Fix-Knees-Calves-Shins-Shoulders-Ben-Patrick-1127.pdf",
+  "1148": "https://daveasprey.com/wp-content/uploads/2024/03/Molding-the-Future-of-Wellness-Synthesizing-Spirit-and-Science-Dr.-Christina-Rahm-1148.pdf",
+  "1149": "https://daveasprey.com/wp-content/uploads/2024/04/The-Dawn-of-a-New-Era-in-Cancer-Screening-1149-Dr.-Josh-Ofman.pdf",
   "1150": "https://daveasprey.com/wp-content/uploads/2024/04/Prioritize-Performance-Not-Fame-1150-Ramon-Hervey-II.pdf",
   "1151": "https://daveasprey.com/wp-content/uploads/2024/04/Hack-Your-Hunger-The-Power-of-GLP-1-Probiotics-Explained-1151-Colleen-Cutcliffe.pdf",
   "1152": "https://daveasprey.com/wp-content/uploads/2024/04/The-Science-Behind-Memory-Dr.-Charan-Ranganath-1152.pdf",
@@ -6842,6 +6889,7 @@
   "f1588": "gid://art19-episode-locator/V0/kHCU_xijpZz1dfdtIgSRrwO5EeVv48THjOjqHvFYa30",
   "f1591": "gid://art19-episode-locator/V0/QDlTgwBSq5Z6J6vjYwRX1hJlqdp8fH2V6263bKjZExQ",
   "f1592": "gid://art19-episode-locator/V0/QRUd9za_gizrK1510HyyQeCAYVA-X6QhA5n_DT0mvno",
+  "f240404": "gid://art19-episode-locator/V0/oKaXf3Vk0UCOob_QpUDbXWOiRZgpwrY2kwCbzhu6Czk",
   "f240418": "gid://art19-episode-locator/V0/y2b0qW2MZXMKPJ3P8r3mIbEZsSCNn-RUVtqRBvzrw_s",
   "f240509": "gid://art19-episode-locator/V0/K3qijP4ptJpzKJqzz4s-BL2PV3ehKaiKkJvp8mj3qaQ",
   "f240704": "gid://art19-episode-locator/V0/1gUkSgaeGC3g33lzy68e-68JuG5XB-Z8j-WOU9QoOLY",
