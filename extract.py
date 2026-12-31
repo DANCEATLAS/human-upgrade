@@ -63,9 +63,11 @@ MAX_CALLS = int(os.environ.get("HU_MAX_CALLS") or 800)
 MAX_MINUTES = int(os.environ.get("HU_MAX_MINUTES") or 125)  # the job itself is cut at 150
 ONLY = [s.strip() for s in (os.environ.get("HU_ONLY") or "").split(",") if re.fullmatch(r"[0-9a-z-]{1,12}", s.strip())]
 # after an upload of this file: one episode I read myself, one whose host was once mistaken, one with no speaker names
+BUSY_WAITS = (45, 90, 180, 300, 300)   # seconds to wait, in turn, while every helper model answers "high demand"
+HARD_MINUTES = 132            # no question to a model after this many minutes of a run (the schedule file cuts a run at 150)
 AUDIO_ALT = {}                # episode -> its entry in the feed, for a written transcript that does not say who speaks (audio.json "fallback")
 AGAIN = {"1259": 6}           # 31 Dec 2026: its page writes the transcript's address twice; read_episode now repairs that. Up to 6 failures.
-PUSH_TEST = ["1213"]                   # an episode whose written transcript has ONE label for every line: it is heard instead
+PUSH_TEST = ["1361"]                   # an episode whose written transcript has ONE label for every line: it is heard instead
 # episodes whose host I checked by hand: the start of the title -> the label that is Dave Asprey
 SPEAKER_FIX = {"1413.": "Speaker 2"}      # the guest there is also called Dave
 REDO = {"1413": 1}                        # read these again once, although they are marked done
@@ -262,6 +264,10 @@ class Busy(QuotaOver):
 
 class Budget(RuntimeError):
     """The run's own ceiling on calls was reached."""
+
+
+class Late(Budget):
+    """The run is close to the time at which the service would cut it off: it stops here, so that what it read is saved."""
 
 
 def log(*a):
@@ -772,6 +778,7 @@ class Gemini:
         self.dead = set()
         self.plain = set()                    # models that refuse the JSON answer mode: asked in plain text, the JSON is cut out
         self.last = {}                        # model -> when it was last asked
+        self.deadline = 0                     # the clock time after which no new question is asked (0: none)
         self.families = list(families)
         self.models = self._models()
 
@@ -839,9 +846,13 @@ class Gemini:
         return [m for m in alive if not self.gap(m)] + sorted((m for m in alive if self.gap(m)), key=lambda m: self.last.get(m, 0))
 
     def ask(self, prompt):
-        """One question. When only the helpers are left and all of them are busy, it waits and asks again, twice; after that
-        the run stops (Busy) and the episode waits for the next run: nothing is counted as failed."""
-        for wait in (45, 90, 0):
+        """One question. When only the helpers are left and all of them are busy, it waits and asks again, five times over about
+        a quarter of an hour (on 31 Dec 2026 two waits of 45 and 90 seconds lost an episode that was half read, twice); after
+        that the run stops (Busy) and the episode waits for the next run: nothing is counted as failed. No question is asked
+        after the run's deadline: the service cuts a run off at 150 minutes, and a run cut off saves nothing."""
+        for wait in BUSY_WAITS + (0,):
+            if self.deadline and time.time() > self.deadline:
+                raise Late("the run is near its limit of time")
             try:
                 return self._ask(prompt)
             except Busy:
@@ -1282,6 +1293,7 @@ def main():
             return
         run["models"] = llm.models[:8]
         began = time.time()
+        llm.deadline = began + HARD_MINUTES * 60
         for sn in choose(eps, state):
             ep = eps[sn]
             if ep.get("src") == "audio":
@@ -1385,8 +1397,8 @@ def main():
                 run["note"] = ("stopped: the free helper models are busy; the rest waits for the next run" if isinstance(e, Busy) else
                                "stopped: the free models are over their quota; the rest waits for the next run")
                 break
-            except Budget:
-                run["note"] = "stopped: the ceiling on calls for this run"
+            except Budget as e:
+                run["note"] = "stopped: the ceiling on minutes for this run" if isinstance(e, Late) else "stopped: the ceiling on calls for this run"
                 break
             if bad:
                 state["failed"][sn] = state["failed"].get(sn, 0) + 1
