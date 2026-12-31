@@ -737,18 +737,18 @@
   },
   "1181": {
    "date": "2024-07-18",
-   "dave": 35,
-   "items": 71,
-   "parts": 7,
-   "principles": 14,
-   "proven": 71,
-   "read_at": "2026-12-30T01:28Z",
-   "redo": 0,
+   "dave": 34,
+   "items": 73,
+   "parts": 8,
+   "principles": 9,
+   "proven": 72,
+   "read_at": "2026-12-31T20:59Z",
+   "redo": 1,
    "schema": 4,
-   "second_look": 23,
-   "source": "pdf",
-   "speakers_how": "no speaker names",
-   "who_fixed": 0
+   "second_look": 7,
+   "source": "audio",
+   "speakers_how": "a later piece of the audio has a voice of its own; model and counting agree",
+   "who_fixed": 7
   },
   "1182": {
    "date": "2024-07-19",
@@ -767,18 +767,18 @@
   },
   "1183": {
    "date": "2024-07-23",
-   "dave": 18,
-   "items": 53,
-   "parts": 7,
-   "principles": 11,
-   "proven": 51,
-   "read_at": "2026-12-30T01:28Z",
-   "redo": 0,
+   "dave": 6,
+   "items": 47,
+   "parts": 8,
+   "principles": 4,
+   "proven": 46,
+   "read_at": "2026-12-31T20:59Z",
+   "redo": 1,
    "schema": 4,
-   "second_look": 18,
-   "source": "pdf",
-   "speakers_how": "no speaker names",
-   "who_fixed": 0
+   "second_look": 3,
+   "source": "audio",
+   "speakers_how": "UNSURE: the host's voice could not be followed through the whole audio; model (counting was close)",
+   "who_fixed": 5
   },
   "1184": {
    "date": "2024-07-25",
@@ -4130,16 +4130,18 @@
   },
   "1448": {
    "date": "2026-10-22",
-   "dave": 9,
+   "dave": 13,
    "items": 21,
    "parts": 7,
    "principles": 3,
    "proven": 20,
-   "read_at": "2026-12-24T00:39Z",
+   "read_at": "2026-12-31T20:59Z",
+   "redo": 1,
    "schema": 4,
-   "second_look": 2,
-   "speakers_how": "no speaker names",
-   "who_fixed": 0
+   "second_look": 0,
+   "source": "audio",
+   "speakers_how": "a later piece of the audio has a voice of its own; counting only, clear",
+   "who_fixed": 1
   },
   "1449": {
    "date": "2026-10-27",
@@ -6679,11 +6681,7 @@
   }
  },
  "episodes_known": 1689,
- "failed": {
-  "1181": 1,
-  "1183": 1,
-  "1448": 1
- },
+ "failed": {},
  "links": {
   "1127": "https://daveasprey.com/wp-content/uploads/2024/01/Knees-Over-Toes-Fix-Knees-Calves-Shins-Shoulders-Ben-Patrick-1127.pdf",
   "1132": "https://daveasprey.com/wp-content/uploads/2024/02/Save-Face-Non-Surgical-Solutions-From-a-Plastic-Surgeon-Dr.-Rob-Whitfield-1132.pdf",
