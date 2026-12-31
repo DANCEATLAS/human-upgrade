@@ -6662,7 +6662,7 @@
    "who_fixed": 10
   }
  },
- "episodes_known": 1689,
+ "episodes_known": 1690,
  "failed": {
   "1259": 3
  },
@@ -7134,7 +7134,8 @@
   "f240418": "gid://art19-episode-locator/V0/y2b0qW2MZXMKPJ3P8r3mIbEZsSCNn-RUVtqRBvzrw_s",
   "f240509": "gid://art19-episode-locator/V0/K3qijP4ptJpzKJqzz4s-BL2PV3ehKaiKkJvp8mj3qaQ",
   "f240704": "gid://art19-episode-locator/V0/1gUkSgaeGC3g33lzy68e-68JuG5XB-Z8j-WOU9QoOLY",
-  "f240903": "gid://art19-episode-locator/V0/8hdtjVgpaC6zjLi1LOMXi-GUpcg0-SBPX7L3vX5Bfq0"
+  "f240903": "gid://art19-episode-locator/V0/8hdtjVgpaC6zjLi1LOMXi-GUpcg0-SBPX7L3vX5Bfq0",
+  "t1463": "gid://art19-episode-locator/V0/Bqs-AgZX4qnTZyj69FRTLfnVbPG8BY0v7hItdoSw1-4"
  },
  "no_transcript": {
   "1215": "the page links the transcript file of another episode",
@@ -8199,6 +8200,28 @@
     "gemini-flash-lite-latest is over its quota: You exceeded your current quota, please check your plan and billing details. For more information on this erro"
    ],
    "event": "schedule",
+   "models": [
+    "gemini-3.5-flash-lite",
+    "gemini-3.1-flash-lite",
+    "gemini-3.1-flash-lite-preview",
+    "gemini-2.5-flash-lite",
+    "gemini-flash-lite-latest"
+   ],
+   "note": "stopped: the free models are over their quota; the rest waits for the next run"
+  },
+  {
+   "at": "2026-12-31T03:04Z",
+   "audio_calls": 2,
+   "calls": 17,
+   "episodes": [],
+   "errors": [
+    "gemini-3.5-flash-lite is over its quota: You exceeded your current quota, please check your plan and billing details. For more information on this erro",
+    "gemini-3.1-flash-lite is over its quota: You exceeded your current quota, please check your plan and billing details. For more information on this erro",
+    "gemini-3.1-flash-lite-preview is over its quota: You exceeded your current quota, please check your plan and billing details. For more information on this erro",
+    "gemini-2.5-flash-lite answered 404 This model models/gemini-2.5-flash-lite is no longer available to new users. Please update your code to use mo",
+    "gemini-flash-lite-latest is over its quota: You exceeded your current quota, please check your plan and billing details. For more information on this erro"
+   ],
+   "event": "push",
    "models": [
     "gemini-3.5-flash-lite",
     "gemini-3.1-flash-lite",
