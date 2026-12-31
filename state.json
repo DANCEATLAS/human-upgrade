@@ -8230,6 +8230,31 @@
     "gemini-flash-lite-latest"
    ],
    "note": "stopped: the free models are over their quota; the rest waits for the next run"
+  },
+  {
+   "at": "2026-12-31T03:11Z",
+   "audio_calls": 2,
+   "calls": 33,
+   "episodes": [],
+   "errors": [
+    "gemini-3.5-flash-lite is over its quota: You exceeded your current quota, please check your plan and billing details. For more information on this erro",
+    "gemini-3.1-flash-lite is over its quota: You exceeded your current quota, please check your plan and billing details. For more information on this erro",
+    "gemini-3.1-flash-lite-preview is over its quota: You exceeded your current quota, please check your plan and billing details. For more information on this erro",
+    "gemini-2.5-flash-lite answered 404 This model models/gemini-2.5-flash-lite is no longer available to new users. Please update your code to use mo",
+    "gemini-flash-lite-latest is over its quota: You exceeded your current quota, please check your plan and billing details. For more information on this erro",
+    "the helper models stayed busy: the run stops here"
+   ],
+   "event": "push",
+   "models": [
+    "gemini-3.5-flash-lite",
+    "gemini-3.1-flash-lite",
+    "gemini-3.1-flash-lite-preview",
+    "gemini-2.5-flash-lite",
+    "gemini-flash-lite-latest",
+    "gemma-4-31b-it",
+    "gemma-4-26b-a4b-it"
+   ],
+   "note": "stopped: the free helper models are busy; the rest waits for the next run"
   }
  ]
 }
