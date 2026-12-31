@@ -8354,6 +8354,42 @@
     "gemma-4-26b-a4b-it"
    ],
    "note": ""
+  },
+  {
+   "at": "2026-12-31T16:40Z",
+   "audio_calls": 26,
+   "calls": 59,
+   "episodes": [
+    "1199",
+    "1188",
+    "1259"
+   ],
+   "errors": [
+    "gemini-transcribe-1 failed: 503 This model is currently experiencing high demand. Spikes in demand are usually t",
+    "1206 its audio was not heard: RuntimeError the audio was not transcribed",
+    "gemini-transcribe-1 failed: 503 This model is currently experiencing high demand. Spikes in demand are usually t",
+    "1196 its audio was not heard: RuntimeError the audio was not transcribed",
+    "gemini-transcribe-1 failed: 503 This model is currently experiencing high demand. Spikes in demand are usually t",
+    "1190 its audio was not heard: RuntimeError the audio was not transcribed",
+    "gemini-transcribe-1 failed: 503 This model is currently experiencing high demand. Spikes in demand are usually t",
+    "1183 its audio was not heard: RuntimeError the audio was not transcribed",
+    "gemini-transcribe-1 failed: 503 This model is currently experiencing high demand. Spikes in demand are usually t",
+    "1181 its audio was not heard: RuntimeError the audio was not transcribed",
+    "gemini-transcribe-1 failed: 503 This model is currently experiencing high demand. Spikes in demand are usually t",
+    "1448 its audio was not heard: RuntimeError the audio was not transcribed",
+    "audio is left for the next run: three episodes in a row were not heard"
+   ],
+   "event": "schedule",
+   "models": [
+    "gemini-3.5-flash-lite",
+    "gemini-3.1-flash-lite",
+    "gemini-3.1-flash-lite-preview",
+    "gemini-2.5-flash-lite",
+    "gemini-flash-lite-latest",
+    "gemma-4-31b-it",
+    "gemma-4-26b-a4b-it"
+   ],
+   "note": ""
   }
  ]
 }
