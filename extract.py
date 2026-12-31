@@ -65,7 +65,7 @@ ONLY = [s.strip() for s in (os.environ.get("HU_ONLY") or "").split(",") if re.fu
 # after an upload of this file: one episode I read myself, one whose host was once mistaken, one with no speaker names
 AUDIO_ALT = {}                # episode -> its entry in the feed, for a written transcript that does not say who speaks (audio.json "fallback")
 AGAIN = {"1259": 6}           # 31 Dec 2026: its page writes the transcript's address twice; read_episode now repairs that. Up to 6 failures.
-PUSH_TEST = ["1127", "1211"]           # two episodes whose written transcript has ONE label for every line: they are heard instead
+PUSH_TEST = ["1213"]                   # an episode whose written transcript has ONE label for every line: it is heard instead
 # episodes whose host I checked by hand: the start of the title -> the label that is Dave Asprey
 SPEAKER_FIX = {"1413.": "Speaker 2"}      # the guest there is also called Dave
 REDO = {"1413": 1}                        # read these again once, although they are marked done
@@ -1339,8 +1339,9 @@ def main():
             try:
                 who, how = name_speakers(llm, title, paras)
                 alt = AUDIO_ALT.get(sn) if not who and ep.get("src") != "audio" else None
-                if alt and state["failed"].get(sn, 0) < 2:
-                    # the written transcript does not say who speaks: the episode is heard, and the voices tell host and guest apart
+                if alt and (sn in state["done"] or state["failed"].get(sn, 0) < 2):
+                    # the written transcript does not say who speaks: the episode is heard, and the voices tell host and guest apart.
+                    # An episode read before keeps that reading until its audio is heard; a new one is read as written after two failures.
                     if deaf:
                         continue              # no audio in this run: it waits for a run that can hear it
                     if scribe is None:
@@ -1353,9 +1354,14 @@ def main():
                         llm.note("audio waits: the free transcription model is over its quota for today")
                         continue
                     except Exception as e:  # noqa: BLE001
-                        state["failed"][sn] = state["failed"].get(sn, 0) + 1     # after two such failures the written text is read as it is
+                        state["failed"][sn] = state["failed"].get(sn, 0) + 1
                         llm.note(sn, "its audio was not heard:", type(e).__name__, str(e)[:80])
+                        audio_fails += 1
+                        if audio_fails >= 3:  # three in a row: the audio road itself is in trouble, so no more episodes are spent on it
+                            deaf = True
+                            llm.note("audio is left for the next run: three episodes in a row were not heard")
                         continue
+                    audio_fails = 0
                     if same_talk(paras, spoken):
                         ep.update(src="audio", heard=told["heard"], written="no speaker names")
                         paras = spoken
