@@ -30,6 +30,21 @@
    "speakers_how": "named in the transcript",
    "who_fixed": 7
   },
+  "1109": {
+   "date": "2023-11-21",
+   "dave": 16,
+   "items": 60,
+   "parts": 12,
+   "principles": 18,
+   "proven": 59,
+   "read_at": "2027-01-01T16:53Z",
+   "redo": 0,
+   "schema": 4,
+   "second_look": 26,
+   "source": "audio",
+   "speakers_how": "a later piece of the audio has a voice of its own; model and counting agree",
+   "who_fixed": 13
+  },
   "1110": {
    "date": "2023-11-28",
    "dave": 31,
@@ -44,6 +59,36 @@
    "source": "audio",
    "speakers_how": "a later piece of the audio has a voice of its own; model and counting agree",
    "who_fixed": 3
+  },
+  "1111": {
+   "date": "2023-11-30",
+   "dave": 32,
+   "items": 67,
+   "parts": 9,
+   "principles": 14,
+   "proven": 67,
+   "read_at": "2027-01-01T16:53Z",
+   "redo": 0,
+   "schema": 4,
+   "second_look": 19,
+   "source": "audio",
+   "speakers_how": "a later piece of the audio has a voice of its own; model and counting agree",
+   "who_fixed": 18
+  },
+  "1112": {
+   "date": "2023-12-05",
+   "dave": 30,
+   "items": 42,
+   "parts": 9,
+   "principles": 16,
+   "proven": 42,
+   "read_at": "2027-01-01T16:53Z",
+   "redo": 0,
+   "schema": 4,
+   "second_look": 16,
+   "source": "audio",
+   "speakers_how": "a later piece of the audio has a voice of its own; model and counting agree",
+   "who_fixed": 2
   },
   "1114": {
    "date": "2023-12-22",
@@ -7054,7 +7099,10 @@
  "links": {
   "1088": "",
   "1092": "",
+  "1109": "gid://art19-episode-locator/V0/RE1E9RWZW3uIWuXqYq6Zb3s9yuV4eX_d_cWaWR0gIko",
   "1110": "https://daveasprey.com/wp-content/uploads/2024/02/Making-Billions-Lessons-Learned-From-the-King-of-the-Thrill-Pill-Cult-ShaahinCheyene-1110.pdf",
+  "1111": "https://daveasprey.com/wp-content/uploads/2024/02/Build-A-Better-Brain-Strategies-for-Strengthening-Cognitive-Function-Jim-Kwik-1111.pdf",
+  "1112": "https://daveasprey.com/wp-content/uploads/2024/01/Beyond-the-Bedroom-Hacking-Your-Erotic-Blueprint-Jaiya-1112.pdf",
   "1114": "https://daveasprey.com/wp-content/uploads/2024/01/From-Michelin-Stars-to-Mental-Clarity-The-Nootropic-Revolution-Dan-Freed-1114.pdf",
   "1115": "https://daveasprey.com/wp-content/uploads/2024/01/Reversing-Age-The-Quest-for-Immortality-Bryan-Johnson-1115.pdf",
   "1116": "https://daveasprey.com/wp-content/uploads/2024/01/The-Equinox-Effect-Innovating-Fitness-Lavinia-Errico-1116.pdf",
