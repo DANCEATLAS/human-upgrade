@@ -7676,25 +7676,6 @@
  "no_transcript": {},
  "runs": [
   {
-   "at": "2026-12-23T03:43Z",
-   "calls": 41,
-   "episodes": [
-    "1463",
-    "1453",
-    "1446"
-   ],
-   "errors": [],
-   "event": "push",
-   "models": [
-    "gemini-3.5-flash-lite",
-    "gemini-3.1-flash-lite",
-    "gemini-3.1-flash-lite-preview",
-    "gemini-2.5-flash-lite",
-    "gemini-flash-lite-latest"
-   ],
-   "note": ""
-  },
-  {
    "at": "2026-12-23T03:51Z",
    "calls": 44,
    "episodes": [
@@ -8997,6 +8978,44 @@
     "gemini-3.1-flash-lite is over its quota: You exceeded your current quota, please check your plan and billing details. For more information on this erro",
     "gemini-3.1-flash-lite-preview is over its quota: You exceeded your current quota, please check your plan and billing details. For more information on this erro",
     "gemini-flash-lite-latest is over its quota: You exceeded your current quota, please check your plan and billing details. For more information on this erro"
+   ],
+   "event": "schedule",
+   "models": [
+    "gemini-3.5-flash-lite",
+    "gemini-3.1-flash-lite",
+    "gemini-3.1-flash-lite-preview",
+    "gemini-2.5-flash-lite",
+    "gemini-flash-lite-latest",
+    "gemma-4-31b-it",
+    "gemma-4-26b-a4b-it"
+   ],
+   "note": "stopped: the ceiling on minutes for this run"
+  },
+  {
+   "at": "2027-01-01T21:26Z",
+   "audio_calls": 0,
+   "calls": 96,
+   "episodes": [
+    "1083",
+    "1082",
+    "1076"
+   ],
+   "errors": [
+    "gemini-3.5-flash-lite is over its quota: You exceeded your current quota, please check your plan and billing details. For more information on this erro",
+    "gemini-3.1-flash-lite is over its quota: You exceeded your current quota, please check your plan and billing details. For more information on this erro",
+    "gemini-3.1-flash-lite-preview is over its quota: You exceeded your current quota, please check your plan and billing details. For more information on this erro",
+    "gemini-2.5-flash-lite answered 404 This model models/gemini-2.5-flash-lite is no longer available to new users. Please update your code to use mo",
+    "gemini-flash-lite-latest is over its quota: You exceeded your current quota, please check your plan and billing details. For more information on this erro",
+    "gemma-4-31b-it failed: TimeoutError",
+    "1083 part 6 second look not done: RuntimeError",
+    "gemma-4-31b-it failed: TimeoutError",
+    "1082 part 4 second look not done: RuntimeError",
+    "gemma-4-31b-it failed: TimeoutError",
+    "gemma-4-31b-it failed: TimeoutError",
+    "gemma-4-31b-it failed: TimeoutError",
+    "gemma-4-31b-it failed: TimeoutError",
+    "gemma-4-31b-it failed: TimeoutError",
+    "1076 part 4 second look not done: RuntimeError"
    ],
    "event": "schedule",
    "models": [
