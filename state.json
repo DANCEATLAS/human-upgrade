@@ -15,6 +15,36 @@
    "speakers_how": "a later piece of the audio has a voice of its own; model and counting agree",
    "who_fixed": 3
   },
+  "1129": {
+   "date": "2024-01-30",
+   "dave": 8,
+   "items": 56,
+   "parts": 9,
+   "principles": 16,
+   "proven": 55,
+   "read_at": "2027-01-01T09:58Z",
+   "redo": 0,
+   "schema": 4,
+   "second_look": 15,
+   "source": "audio",
+   "speakers_how": "the guest addresses Dave by name (the model said spk:0)",
+   "who_fixed": 37
+  },
+  "1130": {
+   "date": "2024-02-01",
+   "dave": 40,
+   "items": 74,
+   "parts": 10,
+   "principles": 19,
+   "proven": 70,
+   "read_at": "2027-01-01T09:58Z",
+   "redo": 0,
+   "schema": 4,
+   "second_look": 21,
+   "source": "audio",
+   "speakers_how": "a later piece of the audio has a voice of its own; model and counting agree",
+   "who_fixed": 16
+  },
   "1131": {
    "date": "2024-02-06",
    "dave": 37,
@@ -6753,6 +6783,8 @@
  "failed": {},
  "links": {
   "1127": "https://daveasprey.com/wp-content/uploads/2024/01/Knees-Over-Toes-Fix-Knees-Calves-Shins-Shoulders-Ben-Patrick-1127.pdf",
+  "1129": "https://daveasprey.com/wp-content/uploads/2024/01/The-New-Fountain-of-Youth-Plant-Based-Stem-Cells-Christian-Drapeau-1129.pdf",
+  "1130": "https://daveasprey.com/wp-content/uploads/2024/01/Change-Your-Morning-Change-Your-Life-Hal-Elrod-1130.pdf",
   "1131": "https://daveasprey.com/wp-content/uploads/2024/02/Insidious-Inflammation-How-To-Fight-It-Maggie-Berghoff-1131.pdf",
   "1132": "https://daveasprey.com/wp-content/uploads/2024/02/Save-Face-Non-Surgical-Solutions-From-a-Plastic-Surgeon-Dr.-Rob-Whitfield-1132.pdf",
   "1133": "https://daveasprey.com/wp-content/uploads/2024/02/The-Art-of-Deep-Rest-Tracee-Stanley-1133.pdf",
@@ -7226,24 +7258,6 @@
  },
  "no_transcript": {},
  "runs": [
-  {
-   "at": "2026-12-22T03:46Z",
-   "calls": 31,
-   "episodes": [
-    "1463",
-    "1464"
-   ],
-   "errors": [],
-   "event": "push",
-   "models": [
-    "gemini-3.5-flash-lite",
-    "gemini-3.1-flash-lite",
-    "gemini-3.1-flash-lite-preview",
-    "gemini-2.5-flash-lite",
-    "gemini-flash-lite-latest"
-   ],
-   "note": ""
-  },
   {
    "at": "2026-12-23T00:39Z",
    "calls": 438,
@@ -8504,6 +8518,59 @@
     "gemma-4-26b-a4b-it gave no usable JSON",
     "1160 part 8 not done: no free model gave a usable answer",
     "1160 left for another run: 1 of 9 parts gave nothing"
+   ],
+   "event": "schedule",
+   "models": [
+    "gemini-3.5-flash-lite",
+    "gemini-3.1-flash-lite",
+    "gemini-3.1-flash-lite-preview",
+    "gemini-2.5-flash-lite",
+    "gemini-flash-lite-latest",
+    "gemma-4-31b-it",
+    "gemma-4-26b-a4b-it"
+   ],
+   "note": "stopped: the ceiling on minutes for this run"
+  },
+  {
+   "at": "2027-01-01T09:58Z",
+   "audio_calls": 61,
+   "calls": 581,
+   "episodes": [
+    "1127",
+    "1160",
+    "1159",
+    "1158",
+    "1157",
+    "1156",
+    "1155",
+    "1154",
+    "1153",
+    "1152",
+    "1151",
+    "1150",
+    "1149",
+    "1148",
+    "1146",
+    "1145",
+    "1144",
+    "1143",
+    "1142",
+    "1141",
+    "1140",
+    "1139",
+    "1138",
+    "1137",
+    "1136",
+    "1135",
+    "1134",
+    "1133",
+    "1132",
+    "1131",
+    "1130",
+    "1129"
+   ],
+   "errors": [
+    "gemini-3.5-flash-lite is over its quota: You exceeded your current quota, please check your plan and billing details. For more information on this erro"
    ],
    "event": "schedule",
    "models": [
