@@ -45,6 +45,21 @@
    "speakers_how": "a later piece of the audio has a voice of its own; model and counting agree",
    "who_fixed": 3
   },
+  "1114": {
+   "date": "2023-12-22",
+   "dave": 14,
+   "items": 39,
+   "parts": 7,
+   "principles": 13,
+   "proven": 39,
+   "read_at": "2027-01-01T16:53Z",
+   "redo": 0,
+   "schema": 4,
+   "second_look": 10,
+   "source": "pdf",
+   "speakers_how": "named in the transcript",
+   "who_fixed": 5
+  },
   "1115": {
    "date": "2023-12-22",
    "dave": 34,
@@ -4678,6 +4693,21 @@
    "speakers_how": "named in the transcript",
    "who_fixed": 3
   },
+  "f1117": {
+   "date": "2023-12-21",
+   "dave": 20,
+   "items": 35,
+   "parts": 8,
+   "principles": 15,
+   "proven": 34,
+   "read_at": "2027-01-01T16:53Z",
+   "redo": 0,
+   "schema": 4,
+   "second_look": 11,
+   "source": "audio",
+   "speakers_how": "a later piece of the audio has a voice of its own; model and counting agree",
+   "who_fixed": 5
+  },
   "f1118": {
    "date": "2023-12-26",
    "dave": 17,
@@ -6928,6 +6958,21 @@
    "speakers_how": "model and counting agree",
    "who_fixed": 1
   },
+  "f231207": {
+   "date": "2023-12-07",
+   "dave": 10,
+   "items": 71,
+   "parts": 8,
+   "principles": 15,
+   "proven": 71,
+   "read_at": "2027-01-01T16:53Z",
+   "redo": 0,
+   "schema": 4,
+   "second_look": 29,
+   "source": "audio",
+   "speakers_how": "a later piece of the audio has a voice of its own; model and counting agree",
+   "who_fixed": 15
+  },
   "f240404": {
    "date": "2024-04-04",
    "dave": 15,
@@ -7010,6 +7055,7 @@
   "1088": "",
   "1092": "",
   "1110": "https://daveasprey.com/wp-content/uploads/2024/02/Making-Billions-Lessons-Learned-From-the-King-of-the-Thrill-Pill-Cult-ShaahinCheyene-1110.pdf",
+  "1114": "https://daveasprey.com/wp-content/uploads/2024/01/From-Michelin-Stars-to-Mental-Clarity-The-Nootropic-Revolution-Dan-Freed-1114.pdf",
   "1115": "https://daveasprey.com/wp-content/uploads/2024/01/Reversing-Age-The-Quest-for-Immortality-Bryan-Johnson-1115.pdf",
   "1116": "https://daveasprey.com/wp-content/uploads/2024/01/The-Equinox-Effect-Innovating-Fitness-Lavinia-Errico-1116.pdf",
   "1121": "https://daveasprey.com/wp-content/uploads/2024/01/How-to-Relentlessly-Prioritize-Your-Life-Jesse-Itzler-1121.pdf",
@@ -7339,6 +7385,7 @@
   "1467": "https://daveasprey.com/wp-content/uploads/2026/09/1438-JJ-Virgin-Transcript.docx",
   "61": "https://daveasprey.com/wp-content/uploads/2014/03/61-Dr.-OBryan-Transcript1.pdf",
   "847": "https://daveasprey.com/wp-content/uploads/2021/08/5-Ways-to-Find-Meaning-and-Trust-in-a-Skeptical-World-\u2013-Jamie-Wheal-Part-3-with-Dave-Asprey-\u2013-847.pdf",
+  "f1117": "gid://art19-episode-locator/V0/TW2qQ0pIIripkZ_GCjwlW_pxNG3wd1N5P4kjSNaj8PM",
   "f1118": "gid://art19-episode-locator/V0/gTT5t3uhNRSfcc4mYDaHE3yI2kAiANLkj_u5pp6_jgs",
   "f1119": "gid://art19-episode-locator/V0/qKnV2fHD4eg6WFaQWktdz1cSaVHoyzQQltdM6QEDAiE",
   "f1120": "gid://art19-episode-locator/V0/Nkteiedjbe_wTXFoX0cQkXjAO0TVSaJWCw1BrwAR2G8",
@@ -7489,6 +7536,7 @@
   "f1588": "gid://art19-episode-locator/V0/kHCU_xijpZz1dfdtIgSRrwO5EeVv48THjOjqHvFYa30",
   "f1591": "gid://art19-episode-locator/V0/QDlTgwBSq5Z6J6vjYwRX1hJlqdp8fH2V6263bKjZExQ",
   "f1592": "gid://art19-episode-locator/V0/QRUd9za_gizrK1510HyyQeCAYVA-X6QhA5n_DT0mvno",
+  "f231207": "gid://art19-episode-locator/V0/BWvWYGVcQI1DpdSoDUZAPP3gWg8Csrd2lWeNrWeSQ0E",
   "f240404": "gid://art19-episode-locator/V0/oKaXf3Vk0UCOob_QpUDbXWOiRZgpwrY2kwCbzhu6Czk",
   "f240418": "gid://art19-episode-locator/V0/y2b0qW2MZXMKPJ3P8r3mIbEZsSCNn-RUVtqRBvzrw_s",
   "f240509": "gid://art19-episode-locator/V0/K3qijP4ptJpzKJqzz4s-BL2PV3ehKaiKkJvp8mj3qaQ",
