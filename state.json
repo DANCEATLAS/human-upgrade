@@ -1,5 +1,50 @@
 {
  "done": {
+  "1076": {
+   "date": "2023-08-04",
+   "dave": 27,
+   "items": 45,
+   "parts": 4,
+   "principles": 8,
+   "proven": 45,
+   "read_at": "2027-01-01T21:26Z",
+   "redo": 0,
+   "schema": 4,
+   "second_look": 16,
+   "source": "inline",
+   "speakers_how": "named in the transcript",
+   "who_fixed": 3
+  },
+  "1082": {
+   "date": "2023-08-24",
+   "dave": 68,
+   "items": 133,
+   "parts": 8,
+   "principles": 14,
+   "proven": 128,
+   "read_at": "2027-01-01T21:26Z",
+   "redo": 0,
+   "schema": 4,
+   "second_look": 32,
+   "source": "inline",
+   "speakers_how": "named in the transcript",
+   "who_fixed": 8
+  },
+  "1083": {
+   "date": "2023-08-29",
+   "dave": 50,
+   "items": 64,
+   "parts": 8,
+   "principles": 14,
+   "proven": 64,
+   "read_at": "2027-01-01T21:26Z",
+   "redo": 0,
+   "schema": 4,
+   "second_look": 17,
+   "source": "inline",
+   "speakers_how": "named in the transcript",
+   "who_fixed": 6
+  },
   "1088": {
    "date": "2023-09-14",
    "dave": 24,
@@ -7127,6 +7172,9 @@
  "episodes_known": 1689,
  "failed": {},
  "links": {
+  "1076": "",
+  "1082": "",
+  "1083": "",
   "1088": "",
   "1092": "",
   "1106": "https://daveasprey.com/wp-content/uploads/2024/02/Human-2.0-The-Cyborg-Revolution-Is-Here-Kevin-Warwick-1106.pdf",
