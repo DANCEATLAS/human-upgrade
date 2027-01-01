@@ -15,20 +15,50 @@
    "speakers_how": "a later piece of the audio has a voice of its own; model and counting agree",
    "who_fixed": 3
   },
-  "1133": {
-   "date": "2024-02-13",
-   "dave": 59,
+  "1131": {
+   "date": "2024-02-06",
+   "dave": 37,
    "items": 59,
-   "parts": 7,
-   "principles": 14,
+   "parts": 9,
+   "principles": 18,
    "proven": 59,
-   "read_at": "2026-12-31T01:15Z",
+   "read_at": "2027-01-01T09:58Z",
    "redo": 0,
    "schema": 4,
-   "second_look": 23,
-   "source": "pdf",
-   "speakers_how": "one speaker",
-   "who_fixed": 24
+   "second_look": 12,
+   "source": "audio",
+   "speakers_how": "a later piece of the audio has a voice of its own; model (counting was close)",
+   "who_fixed": 5
+  },
+  "1132": {
+   "date": "2024-02-08",
+   "dave": 1,
+   "items": 73,
+   "parts": 7,
+   "principles": 14,
+   "proven": 71,
+   "read_at": "2027-01-01T09:58Z",
+   "redo": 0,
+   "schema": 4,
+   "second_look": 17,
+   "source": "audio",
+   "speakers_how": "UNSURE: the host's voice could not be followed through the whole audio; UNSURE: model said spk:0, counting said p2/spk:3",
+   "who_fixed": 44
+  },
+  "1133": {
+   "date": "2024-02-13",
+   "dave": 19,
+   "items": 42,
+   "parts": 8,
+   "principles": 6,
+   "proven": 42,
+   "read_at": "2027-01-01T09:58Z",
+   "redo": 1,
+   "schema": 4,
+   "second_look": 2,
+   "source": "audio",
+   "speakers_how": "a later piece of the audio has a voice of its own; model and counting agree",
+   "who_fixed": 2
   },
   "1134": {
    "date": "2024-02-15",
@@ -6723,6 +6753,7 @@
  "failed": {},
  "links": {
   "1127": "https://daveasprey.com/wp-content/uploads/2024/01/Knees-Over-Toes-Fix-Knees-Calves-Shins-Shoulders-Ben-Patrick-1127.pdf",
+  "1131": "https://daveasprey.com/wp-content/uploads/2024/02/Insidious-Inflammation-How-To-Fight-It-Maggie-Berghoff-1131.pdf",
   "1132": "https://daveasprey.com/wp-content/uploads/2024/02/Save-Face-Non-Surgical-Solutions-From-a-Plastic-Surgeon-Dr.-Rob-Whitfield-1132.pdf",
   "1133": "https://daveasprey.com/wp-content/uploads/2024/02/The-Art-of-Deep-Rest-Tracee-Stanley-1133.pdf",
   "1134": "https://daveasprey.com/wp-content/uploads/2024/02/What-Youre-Getting-Wrong-About-Exercise-Sal-di-Stefano-1134.pdf",
