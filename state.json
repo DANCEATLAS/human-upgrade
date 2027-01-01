@@ -1,5 +1,50 @@
 {
  "done": {
+  "1088": {
+   "date": "2023-09-14",
+   "dave": 24,
+   "items": 34,
+   "parts": 5,
+   "principles": 7,
+   "proven": 34,
+   "read_at": "2027-01-01T16:53Z",
+   "redo": 0,
+   "schema": 4,
+   "second_look": 9,
+   "source": "inline",
+   "speakers_how": "named in the transcript",
+   "who_fixed": 5
+  },
+  "1092": {
+   "date": "2023-09-28",
+   "dave": 26,
+   "items": 66,
+   "parts": 7,
+   "principles": 13,
+   "proven": 65,
+   "read_at": "2027-01-01T16:53Z",
+   "redo": 0,
+   "schema": 4,
+   "second_look": 13,
+   "source": "inline",
+   "speakers_how": "named in the transcript",
+   "who_fixed": 7
+  },
+  "1110": {
+   "date": "2023-11-28",
+   "dave": 31,
+   "items": 39,
+   "parts": 9,
+   "principles": 13,
+   "proven": 38,
+   "read_at": "2027-01-01T16:53Z",
+   "redo": 0,
+   "schema": 4,
+   "second_look": 9,
+   "source": "audio",
+   "speakers_how": "a later piece of the audio has a voice of its own; model and counting agree",
+   "who_fixed": 3
+  },
   "1127": {
    "date": "2024-01-23",
    "dave": 24,
@@ -6782,6 +6827,9 @@
  "episodes_known": 1689,
  "failed": {},
  "links": {
+  "1088": "",
+  "1092": "",
+  "1110": "https://daveasprey.com/wp-content/uploads/2024/02/Making-Billions-Lessons-Learned-From-the-King-of-the-Thrill-Pill-Cult-ShaahinCheyene-1110.pdf",
   "1127": "https://daveasprey.com/wp-content/uploads/2024/01/Knees-Over-Toes-Fix-Knees-Calves-Shins-Shoulders-Ben-Patrick-1127.pdf",
   "1129": "https://daveasprey.com/wp-content/uploads/2024/01/The-New-Fountain-of-Youth-Plant-Based-Stem-Cells-Christian-Drapeau-1129.pdf",
   "1130": "https://daveasprey.com/wp-content/uploads/2024/01/Change-Your-Morning-Change-Your-Life-Hal-Elrod-1130.pdf",
