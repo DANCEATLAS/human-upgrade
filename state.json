@@ -6720,7 +6720,9 @@
   }
  },
  "episodes_known": 1689,
- "failed": {},
+ "failed": {
+  "1160": 1
+ },
  "links": {
   "1127": "https://daveasprey.com/wp-content/uploads/2024/01/Knees-Over-Toes-Fix-Knees-Calves-Shins-Shoulders-Ben-Patrick-1127.pdf",
   "1132": "https://daveasprey.com/wp-content/uploads/2024/02/Save-Face-Non-Surgical-Solutions-From-a-Plastic-Surgeon-Dr.-Rob-Whitfield-1132.pdf",
@@ -7195,43 +7197,6 @@
  },
  "no_transcript": {},
  "runs": [
-  {
-   "at": "2026-12-22T02:40Z",
-   "calls": 214,
-   "episodes": [
-    "1464",
-    "1463",
-    "1441",
-    "1440",
-    "1437",
-    "1462",
-    "1461",
-    "1460",
-    "1458",
-    "1457",
-    "1456",
-    "1455b",
-    "1455",
-    "1453",
-    "1452",
-    "1451",
-    "1450"
-   ],
-   "errors": [
-    "gemini-3.5-flash-lite gave no usable JSON",
-    "gemini-3.5-flash-lite answered 503 This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again lat",
-    "gemini-3.5-flash-lite answered 503 This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again lat"
-   ],
-   "event": "workflow_dispatch",
-   "models": [
-    "gemini-3.5-flash-lite",
-    "gemini-3.1-flash-lite",
-    "gemini-3.1-flash-lite-preview",
-    "gemini-2.5-flash-lite",
-    "gemini-flash-lite-latest"
-   ],
-   "note": "stopped: the ceiling on calls for this run"
-  },
   {
    "at": "2026-12-22T03:46Z",
    "calls": 31,
@@ -8456,6 +8421,60 @@
     "gemini-3.5-flash-lite gave no usable JSON",
     "gemini-3.5-flash-lite gave no usable JSON",
     "gemini-3.5-flash-lite is over its quota: You exceeded your current quota, please check your plan and billing details. For more information on this erro"
+   ],
+   "event": "schedule",
+   "models": [
+    "gemini-3.5-flash-lite",
+    "gemini-3.1-flash-lite",
+    "gemini-3.1-flash-lite-preview",
+    "gemini-2.5-flash-lite",
+    "gemini-flash-lite-latest",
+    "gemma-4-31b-it",
+    "gemma-4-26b-a4b-it"
+   ],
+   "note": "stopped: the ceiling on minutes for this run"
+  },
+  {
+   "at": "2027-01-01T01:31Z",
+   "audio_calls": 45,
+   "calls": 418,
+   "episodes": [
+    "1186",
+    "1185",
+    "1184",
+    "1182",
+    "1180",
+    "1179",
+    "1178",
+    "1177",
+    "1176",
+    "1175",
+    "1174",
+    "1173",
+    "1172",
+    "1171",
+    "1170",
+    "1169",
+    "1168",
+    "1167",
+    "1166",
+    "1165",
+    "1164",
+    "1163",
+    "1162",
+    "1161"
+   ],
+   "errors": [
+    "gemini-3.5-flash-lite is over its quota: You exceeded your current quota, please check your plan and billing details. For more information on this erro",
+    "gemini-3.1-flash-lite is over its quota: You exceeded your current quota, please check your plan and billing details. For more information on this erro",
+    "gemini-3.1-flash-lite-preview is over its quota: You exceeded your current quota, please check your plan and billing details. For more information on this erro",
+    "gemini-2.5-flash-lite answered 404 This model models/gemini-2.5-flash-lite is no longer available to new users. Please update your code to use mo",
+    "gemini-flash-lite-latest is over its quota: You exceeded your current quota, please check your plan and billing details. For more information on this erro",
+    "gemma-4-26b-a4b-it gave no usable JSON",
+    "gemma-4-26b-a4b-it gave no usable JSON",
+    "gemma-4-26b-a4b-it gave no usable JSON",
+    "1160 part 8 not done: no free model gave a usable answer",
+    "1160 left for another run: 1 of 9 parts gave nothing"
    ],
    "event": "schedule",
    "models": [
