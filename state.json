@@ -30,6 +30,36 @@
    "speakers_how": "named in the transcript",
    "who_fixed": 7
   },
+  "1107": {
+   "date": "2023-11-14",
+   "dave": 10,
+   "items": 29,
+   "parts": 7,
+   "principles": 11,
+   "proven": 27,
+   "read_at": "2027-01-01T16:53Z",
+   "redo": 0,
+   "schema": 4,
+   "second_look": 7,
+   "source": "audio",
+   "speakers_how": "a later piece of the audio has a voice of its own; model and counting agree",
+   "who_fixed": 0
+  },
+  "1108": {
+   "date": "2023-11-16",
+   "dave": 23,
+   "items": 36,
+   "parts": 8,
+   "principles": 14,
+   "proven": 35,
+   "read_at": "2027-01-01T16:53Z",
+   "redo": 0,
+   "schema": 4,
+   "second_look": 11,
+   "source": "audio",
+   "speakers_how": "a later piece of the audio has a voice of its own; model and counting agree",
+   "who_fixed": 2
+  },
   "1109": {
    "date": "2023-11-21",
    "dave": 16,
@@ -7099,6 +7129,9 @@
  "links": {
   "1088": "",
   "1092": "",
+  "1106": "https://daveasprey.com/wp-content/uploads/2024/02/Human-2.0-The-Cyborg-Revolution-Is-Here-Kevin-Warwick-1106.pdf",
+  "1107": "https://daveasprey.com/wp-content/uploads/2024/02/Falling-Down-Getting-Up-Exploring-the-Path-to-Resilience-Mark-Nepo-1107.pdf",
+  "1108": "https://daveasprey.com/wp-content/uploads/2024/02/Navigating-the-Quantum-Field-Healing-Connection-Lynne-McTaggart-1108.pdf",
   "1109": "gid://art19-episode-locator/V0/RE1E9RWZW3uIWuXqYq6Zb3s9yuV4eX_d_cWaWR0gIko",
   "1110": "https://daveasprey.com/wp-content/uploads/2024/02/Making-Billions-Lessons-Learned-From-the-King-of-the-Thrill-Pill-Cult-ShaahinCheyene-1110.pdf",
   "1111": "https://daveasprey.com/wp-content/uploads/2024/02/Build-A-Better-Brain-Strategies-for-Strengthening-Cognitive-Function-Jim-Kwik-1111.pdf",
@@ -7594,48 +7627,6 @@
  },
  "no_transcript": {},
  "runs": [
-  {
-   "at": "2026-12-23T00:39Z",
-   "calls": 438,
-   "episodes": [
-    "1441",
-    "1440",
-    "1437",
-    "1465",
-    "1462",
-    "1461",
-    "1460",
-    "1458",
-    "1457",
-    "1456",
-    "1455b",
-    "1455",
-    "1453",
-    "1452",
-    "1451",
-    "1450",
-    "1449",
-    "1448",
-    "1446",
-    "1445",
-    "1444",
-    "1443",
-    "1442",
-    "1439",
-    "1436",
-    "1435"
-   ],
-   "errors": [],
-   "event": "schedule",
-   "models": [
-    "gemini-3.5-flash-lite",
-    "gemini-3.1-flash-lite",
-    "gemini-3.1-flash-lite-preview",
-    "gemini-2.5-flash-lite",
-    "gemini-flash-lite-latest"
-   ],
-   "note": "stopped: the ceiling on calls for this run"
-  },
   {
    "at": "2026-12-23T03:43Z",
    "calls": 41,
@@ -8907,6 +8898,57 @@
    ],
    "errors": [
     "gemini-3.5-flash-lite is over its quota: You exceeded your current quota, please check your plan and billing details. For more information on this erro"
+   ],
+   "event": "schedule",
+   "models": [
+    "gemini-3.5-flash-lite",
+    "gemini-3.1-flash-lite",
+    "gemini-3.1-flash-lite-preview",
+    "gemini-2.5-flash-lite",
+    "gemini-flash-lite-latest",
+    "gemma-4-31b-it",
+    "gemma-4-26b-a4b-it"
+   ],
+   "note": "stopped: the ceiling on minutes for this run"
+  },
+  {
+   "at": "2027-01-01T16:53Z",
+   "audio_calls": 46,
+   "calls": 467,
+   "episodes": [
+    "1110",
+    "1092",
+    "1088",
+    "1128",
+    "1126",
+    "1125",
+    "1124",
+    "1123",
+    "1122",
+    "1121",
+    "f1120",
+    "f1119",
+    "f1118",
+    "1116",
+    "1115",
+    "1114",
+    "f1117",
+    "f231207",
+    "1112",
+    "1111",
+    "1109",
+    "1108",
+    "1107"
+   ],
+   "errors": [
+    "gemini-3.5-flash-lite is over its quota: You exceeded your current quota, please check your plan and billing details. For more information on this erro",
+    "gemini-3.1-flash-lite gave no usable JSON",
+    "gemini-3.1-flash-lite gave no usable JSON",
+    "gemini-3.1-flash-lite-preview gave no usable JSON",
+    "gemini-2.5-flash-lite answered 404 This model models/gemini-2.5-flash-lite is no longer available to new users. Please update your code to use mo",
+    "gemini-3.1-flash-lite is over its quota: You exceeded your current quota, please check your plan and billing details. For more information on this erro",
+    "gemini-3.1-flash-lite-preview is over its quota: You exceeded your current quota, please check your plan and billing details. For more information on this erro",
+    "gemini-flash-lite-latest is over its quota: You exceeded your current quota, please check your plan and billing details. For more information on this erro"
    ],
    "event": "schedule",
    "models": [
