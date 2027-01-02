@@ -1,5 +1,50 @@
 {
  "done": {
+  "1048": {
+   "date": "2023-05-05",
+   "dave": 13,
+   "items": 20,
+   "parts": 4,
+   "principles": 5,
+   "proven": 15,
+   "read_at": "2027-01-02T15:42Z",
+   "redo": 0,
+   "schema": 4,
+   "second_look": 4,
+   "source": "pdf",
+   "speakers_how": "named in the transcript",
+   "who_fixed": 4
+  },
+  "1050": {
+   "date": "2023-05-11",
+   "dave": 0,
+   "items": 25,
+   "parts": 5,
+   "principles": 8,
+   "proven": 25,
+   "read_at": "2027-01-02T15:42Z",
+   "redo": 0,
+   "schema": 4,
+   "second_look": 7,
+   "source": "pdf",
+   "speakers_how": "named in the transcript",
+   "who_fixed": 1
+  },
+  "1055": {
+   "date": "2023-05-25",
+   "dave": 15,
+   "items": 21,
+   "parts": 5,
+   "principles": 5,
+   "proven": 21,
+   "read_at": "2027-01-02T15:42Z",
+   "redo": 0,
+   "schema": 4,
+   "second_look": 5,
+   "source": "pdf",
+   "speakers_how": "named in the transcript",
+   "who_fixed": 4
+  },
   "1066": {
    "date": "2023-06-29",
    "dave": 35,
@@ -7729,6 +7774,9 @@
   "1084": 1
  },
  "links": {
+  "1048": "https://daveasprey.com/wp-content/uploads/2023/05/Upgrade-Spotlight-How-to-Avoid-EMFs-Raise-Your-Quantum-Energy-Field-\u2013-Quantum-Upgrade-\u2013-1048.pdf",
+  "1050": "https://daveasprey.com/wp-content/uploads/2023/05/HumanUpgrade-Frank-Zane-Ben-Pakulski.pdf",
+  "1055": "https://daveasprey.com/wp-content/uploads/2023/05/HU-MarioBrainovic-annalemma.pdf",
   "1066": "",
   "1069": "",
   "1070": "",
