@@ -135,6 +135,21 @@
    "speakers_how": "named in the transcript",
    "who_fixed": 4
   },
+  "1063": {
+   "date": "2023-06-20",
+   "dave": 34,
+   "items": 57,
+   "parts": 8,
+   "principles": 15,
+   "proven": 54,
+   "read_at": "2027-01-02T15:42Z",
+   "redo": 0,
+   "schema": 4,
+   "second_look": 22,
+   "source": "inline",
+   "speakers_how": "named in the transcript",
+   "who_fixed": 2
+  },
   "1066": {
    "date": "2023-06-29",
    "dave": 35,
@@ -5353,6 +5368,36 @@
    "speakers_how": "named in the transcript",
    "who_fixed": 3
   },
+  "f1060": {
+   "date": "2023-06-13",
+   "dave": 12,
+   "items": 15,
+   "parts": 3,
+   "principles": 2,
+   "proven": 15,
+   "read_at": "2027-01-02T15:42Z",
+   "redo": 0,
+   "schema": 4,
+   "second_look": 3,
+   "source": "audio",
+   "speakers_how": "model and counting agree",
+   "who_fixed": 0
+  },
+  "f1061": {
+   "date": "2023-06-14",
+   "dave": 19,
+   "items": 27,
+   "parts": 3,
+   "principles": 5,
+   "proven": 24,
+   "read_at": "2027-01-02T15:42Z",
+   "redo": 0,
+   "schema": 4,
+   "second_look": 8,
+   "source": "audio",
+   "speakers_how": "model and counting agree",
+   "who_fixed": 3
+  },
   "f1064": {
    "date": "2023-06-22",
    "dave": 23,
@@ -7861,7 +7906,8 @@
  },
  "episodes_known": 1689,
  "failed": {
-  "1084": 1
+  "1084": 2,
+  "f1062": 1
  },
  "links": {
   "1028": "https://daveasprey.com/wp-content/uploads/2023/02/Upgrade-Spotlight-Breathe-Sleep-Upgrade-Your-Health-\u2013-Michael-Johnson-CEO-of-Rhinomed-\u2013-1027.pdf",
@@ -7873,6 +7919,7 @@
   "1048": "https://daveasprey.com/wp-content/uploads/2023/05/Upgrade-Spotlight-How-to-Avoid-EMFs-Raise-Your-Quantum-Energy-Field-\u2013-Quantum-Upgrade-\u2013-1048.pdf",
   "1050": "https://daveasprey.com/wp-content/uploads/2023/05/HumanUpgrade-Frank-Zane-Ben-Pakulski.pdf",
   "1055": "https://daveasprey.com/wp-content/uploads/2023/05/HU-MarioBrainovic-annalemma.pdf",
+  "1063": "",
   "1066": "",
   "1069": "",
   "1070": "",
@@ -8241,6 +8288,8 @@
   "1467": "https://daveasprey.com/wp-content/uploads/2026/09/1438-JJ-Virgin-Transcript.docx",
   "61": "https://daveasprey.com/wp-content/uploads/2014/03/61-Dr.-OBryan-Transcript1.pdf",
   "847": "https://daveasprey.com/wp-content/uploads/2021/08/5-Ways-to-Find-Meaning-and-Trust-in-a-Skeptical-World-\u2013-Jamie-Wheal-Part-3-with-Dave-Asprey-\u2013-847.pdf",
+  "f1060": "gid://art19-episode-locator/V0/gizU_dtgK3lZZ4-OVQlZRrEP1_SmU9gGFYEUw7vd5lo",
+  "f1061": "gid://art19-episode-locator/V0/wXCrAUExqiAzt2EXyIalTrvoEknEtpgdqysiUamOz7Q",
   "f1064": "gid://art19-episode-locator/V0/Yhw-bsIp5mmaDor23EsxHcBvCrRB5P8JlncoNc76F-I",
   "f1065": "gid://art19-episode-locator/V0/rVF-21BWb0gzLUIgDPZL_JcRUIz2f40MFpGkOv13xOc",
   "f1067": "gid://art19-episode-locator/V0/od3V-GvpcRyP7B3VSzGfQ9IJKGDN-IQTYta5oUCG2JY",
