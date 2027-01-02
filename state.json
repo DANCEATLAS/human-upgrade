@@ -1,5 +1,50 @@
 {
  "done": {
+  "1028": {
+   "date": "2023-03-03",
+   "dave": 10,
+   "items": 18,
+   "parts": 4,
+   "principles": 7,
+   "proven": 18,
+   "read_at": "2027-01-02T15:42Z",
+   "redo": 0,
+   "schema": 4,
+   "second_look": 7,
+   "source": "pdf",
+   "speakers_how": "named in the transcript",
+   "who_fixed": 3
+  },
+  "1031": {
+   "date": "2023-03-14",
+   "dave": 13,
+   "items": 18,
+   "parts": 5,
+   "principles": 6,
+   "proven": 17,
+   "read_at": "2027-01-02T15:42Z",
+   "redo": 0,
+   "schema": 4,
+   "second_look": 4,
+   "source": "pdf",
+   "speakers_how": "named in the transcript",
+   "who_fixed": 0
+  },
+  "1032": {
+   "date": "2023-03-16",
+   "dave": 14,
+   "items": 34,
+   "parts": 5,
+   "principles": 8,
+   "proven": 34,
+   "read_at": "2027-01-02T15:42Z",
+   "redo": 0,
+   "schema": 4,
+   "second_look": 9,
+   "source": "pdf",
+   "speakers_how": "named in the transcript",
+   "who_fixed": 3
+  },
   "1035": {
    "date": "2023-03-29",
    "dave": 26,
@@ -7819,6 +7864,9 @@
   "1084": 1
  },
  "links": {
+  "1028": "https://daveasprey.com/wp-content/uploads/2023/02/Upgrade-Spotlight-Breathe-Sleep-Upgrade-Your-Health-\u2013-Michael-Johnson-CEO-of-Rhinomed-\u2013-1027.pdf",
+  "1031": "https://daveasprey.com/wp-content/uploads/2023/03/How-to-Increase-Neuroplasticity-and-Strengthen-Your-Brain-\u2013-Moha-Bensofia-\u2013-1031.pdf",
+  "1032": "https://daveasprey.com/wp-content/uploads/2023/03/Daily-Habits-That-Power-Up-Change-Your-Brain-\u2013-Daniel-Amen-M.D.-\u2013-1032.pdf",
   "1035": "https://daveasprey.com/wp-content/uploads/2023/03/Unexpected-Ways-to-Deal-with-Medical-Gaslighting-Biotoxins-Trauma-\u2013-Jill-Carnahan-M.D.-\u2013-1035.pdf",
   "1036": "gid://art19-episode-locator/V0/maSy5n0dz9Uroeas1U143OHpAADpGbd4y6Q-Hz_jBRo",
   "1042": "https://daveasprey.com/wp-content/uploads/2023/04/A-Guide-to-Strengthening-Healing-Your-Adrenals-\u2013-Izabella-Wentz-PharmD.-\u2013-1042.pdf",
