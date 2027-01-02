@@ -1,5 +1,35 @@
 {
  "done": {
+  "1066": {
+   "date": "2023-06-29",
+   "dave": 35,
+   "items": 55,
+   "parts": 8,
+   "principles": 11,
+   "proven": 55,
+   "read_at": "2027-01-02T01:27Z",
+   "redo": 0,
+   "schema": 4,
+   "second_look": 14,
+   "source": "inline",
+   "speakers_how": "named in the transcript",
+   "who_fixed": 3
+  },
+  "1075": {
+   "date": "2023-08-03",
+   "dave": 53,
+   "items": 65,
+   "parts": 6,
+   "principles": 8,
+   "proven": 64,
+   "read_at": "2027-01-02T01:27Z",
+   "redo": 0,
+   "schema": 4,
+   "second_look": 14,
+   "source": "inline",
+   "speakers_how": "named in the transcript",
+   "who_fixed": 1
+  },
   "1076": {
    "date": "2023-08-04",
    "dave": 27,
@@ -74,6 +104,21 @@
    "source": "inline",
    "speakers_how": "named in the transcript",
    "who_fixed": 7
+  },
+  "1106": {
+   "date": "2023-11-09",
+   "dave": 13,
+   "items": 39,
+   "parts": 7,
+   "principles": 12,
+   "proven": 37,
+   "read_at": "2027-01-02T01:27Z",
+   "redo": 0,
+   "schema": 4,
+   "second_look": 15,
+   "source": "audio",
+   "speakers_how": "a later piece of the audio has a voice of its own; model and counting agree",
+   "who_fixed": 1
   },
   "1107": {
    "date": "2023-11-14",
@@ -7172,6 +7217,8 @@
  "episodes_known": 1689,
  "failed": {},
  "links": {
+  "1066": "",
+  "1075": "",
   "1076": "",
   "1082": "",
   "1083": "",
