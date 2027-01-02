@@ -135,6 +135,21 @@
    "speakers_how": "named in the transcript",
    "who_fixed": 4
   },
+  "1058": {
+   "date": "2023-06-08",
+   "dave": 23,
+   "items": 34,
+   "parts": 9,
+   "principles": 14,
+   "proven": 34,
+   "read_at": "2027-01-02T15:42Z",
+   "redo": 0,
+   "schema": 4,
+   "second_look": 13,
+   "source": "pdf",
+   "speakers_how": "named in the transcript",
+   "who_fixed": 5
+  },
   "1063": {
    "date": "2023-06-20",
    "dave": 34,
@@ -5368,6 +5383,36 @@
    "speakers_how": "named in the transcript",
    "who_fixed": 3
   },
+  "f1056": {
+   "date": "2023-06-01",
+   "dave": 14,
+   "items": 18,
+   "parts": 4,
+   "principles": 5,
+   "proven": 17,
+   "read_at": "2027-01-02T15:42Z",
+   "redo": 0,
+   "schema": 4,
+   "second_look": 6,
+   "source": "audio",
+   "speakers_how": "model and counting agree",
+   "who_fixed": 1
+  },
+  "f1059": {
+   "date": "2023-06-12",
+   "dave": 5,
+   "items": 13,
+   "parts": 2,
+   "principles": 4,
+   "proven": 13,
+   "read_at": "2027-01-02T15:42Z",
+   "redo": 0,
+   "schema": 4,
+   "second_look": 5,
+   "source": "audio",
+   "speakers_how": "model and counting agree",
+   "who_fixed": 0
+  },
   "f1060": {
    "date": "2023-06-13",
    "dave": 12,
@@ -7907,6 +7952,7 @@
  "episodes_known": 1689,
  "failed": {
   "1084": 2,
+  "f1057": 1,
   "f1062": 1
  },
  "links": {
@@ -7919,6 +7965,7 @@
   "1048": "https://daveasprey.com/wp-content/uploads/2023/05/Upgrade-Spotlight-How-to-Avoid-EMFs-Raise-Your-Quantum-Energy-Field-\u2013-Quantum-Upgrade-\u2013-1048.pdf",
   "1050": "https://daveasprey.com/wp-content/uploads/2023/05/HumanUpgrade-Frank-Zane-Ben-Pakulski.pdf",
   "1055": "https://daveasprey.com/wp-content/uploads/2023/05/HU-MarioBrainovic-annalemma.pdf",
+  "1058": "https://daveasprey.com/wp-content/uploads/2023/06/Stem-Cell-Therapy-and-Personal-Stem-Cell-Banking-with-Sean-Berman-Kevin-Ferber-1058.pdf",
   "1063": "",
   "1066": "",
   "1069": "",
@@ -8288,6 +8335,8 @@
   "1467": "https://daveasprey.com/wp-content/uploads/2026/09/1438-JJ-Virgin-Transcript.docx",
   "61": "https://daveasprey.com/wp-content/uploads/2014/03/61-Dr.-OBryan-Transcript1.pdf",
   "847": "https://daveasprey.com/wp-content/uploads/2021/08/5-Ways-to-Find-Meaning-and-Trust-in-a-Skeptical-World-\u2013-Jamie-Wheal-Part-3-with-Dave-Asprey-\u2013-847.pdf",
+  "f1056": "gid://art19-episode-locator/V0/c7M3svYCrY7zU57hKhg5NwI3IRK-6Z6_ri9NDauAbV8",
+  "f1059": "gid://art19-episode-locator/V0/r_xPeQNLTPXvfa-Gmz57Cetv1sZyBioSaqWDnTpLZcY",
   "f1060": "gid://art19-episode-locator/V0/gizU_dtgK3lZZ4-OVQlZRrEP1_SmU9gGFYEUw7vd5lo",
   "f1061": "gid://art19-episode-locator/V0/wXCrAUExqiAzt2EXyIalTrvoEknEtpgdqysiUamOz7Q",
   "f1064": "gid://art19-episode-locator/V0/Yhw-bsIp5mmaDor23EsxHcBvCrRB5P8JlncoNc76F-I",
