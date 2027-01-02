@@ -7224,6 +7224,7 @@
   "1083": "",
   "1088": "",
   "1092": "",
+  "1105": "https://daveasprey.com/wp-content/uploads/2024/02/From-Fog-to-Focus-The-Hormone-Hierarchy-Dr-Franchesca-Leblanc-1105.pdf",
   "1106": "https://daveasprey.com/wp-content/uploads/2024/02/Human-2.0-The-Cyborg-Revolution-Is-Here-Kevin-Warwick-1106.pdf",
   "1107": "https://daveasprey.com/wp-content/uploads/2024/02/Falling-Down-Getting-Up-Exploring-the-Path-to-Resilience-Mark-Nepo-1107.pdf",
   "1108": "https://daveasprey.com/wp-content/uploads/2024/02/Navigating-the-Quantum-Field-Healing-Connection-Lynne-McTaggart-1108.pdf",
@@ -7722,27 +7723,6 @@
  },
  "no_transcript": {},
  "runs": [
-  {
-   "at": "2026-12-23T03:51Z",
-   "calls": 44,
-   "episodes": [
-    "1463",
-    "1453",
-    "1446"
-   ],
-   "errors": [
-    "gemini-3.5-flash-lite is over its quota: You exceeded your current quota, please check your plan and billing details. For more information on this erro"
-   ],
-   "event": "push",
-   "models": [
-    "gemini-3.5-flash-lite",
-    "gemini-3.1-flash-lite",
-    "gemini-3.1-flash-lite-preview",
-    "gemini-2.5-flash-lite",
-    "gemini-flash-lite-latest"
-   ],
-   "note": ""
-  },
   {
    "at": "2026-12-23T04:03Z",
    "calls": 46,
@@ -9063,6 +9043,38 @@
     "gemma-4-31b-it failed: TimeoutError",
     "gemma-4-31b-it failed: TimeoutError",
     "1076 part 4 second look not done: RuntimeError"
+   ],
+   "event": "schedule",
+   "models": [
+    "gemini-3.5-flash-lite",
+    "gemini-3.1-flash-lite",
+    "gemini-3.1-flash-lite-preview",
+    "gemini-2.5-flash-lite",
+    "gemini-flash-lite-latest",
+    "gemma-4-31b-it",
+    "gemma-4-26b-a4b-it"
+   ],
+   "note": "stopped: the ceiling on minutes for this run"
+  },
+  {
+   "at": "2027-01-02T01:27Z",
+   "audio_calls": 4,
+   "calls": 109,
+   "episodes": [
+    "1075",
+    "1066",
+    "1106"
+   ],
+   "errors": [
+    "gemini-3.5-flash-lite is over its quota: You exceeded your current quota, please check your plan and billing details. For more information on this erro",
+    "gemini-3.1-flash-lite is over its quota: You exceeded your current quota, please check your plan and billing details. For more information on this erro",
+    "gemini-3.1-flash-lite-preview is over its quota: You exceeded your current quota, please check your plan and billing details. For more information on this erro",
+    "gemini-2.5-flash-lite answered 404 This model models/gemini-2.5-flash-lite is no longer available to new users. Please update your code to use mo",
+    "gemini-flash-lite-latest is over its quota: You exceeded your current quota, please check your plan and billing details. For more information on this erro",
+    "gemma-4-31b-it failed: TimeoutError",
+    "gemma-4-31b-it failed: TimeoutError",
+    "gemma-4-31b-it failed: TimeoutError",
+    "1066 part 7 second look not done: RuntimeError"
    ],
    "event": "schedule",
    "models": [
